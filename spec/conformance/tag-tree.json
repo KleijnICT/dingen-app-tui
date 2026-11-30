@@ -1,6 +1,6 @@
 {
   "suite": "tag-tree",
-  "version": 3,
+  "version": 4,
   "description": "Tags as a tree: the order, which parents a tag may get, names, counts and deleting.",
   "cases": [
     {

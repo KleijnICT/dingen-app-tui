@@ -255,3 +255,33 @@ fn an_arrival_and_a_departure() {
     replica.sync(&server).unwrap();
     assert_eq!(title(&replica), None);
 }
+
+#[test]
+fn a_record_is_uniform_until_a_field_is_written_again() {
+    // entities.md §9.2: "untouched" looks at the fieldTs of the record.
+    let mut replica = Replica::in_memory().unwrap();
+    let id = ids::ulid();
+    let entity = entities::new_entity(
+        "task",
+        &id,
+        "2026-11-30T10:00:00.000Z",
+        &fields(json!({ "title": "Water the plants" })),
+    )
+    .unwrap();
+    replica
+        .write(&[Write::Create {
+            entity_type: "task".into(),
+            entity,
+        }])
+        .unwrap();
+    assert!(replica.account().unwrap().uniform.contains(&id));
+    // The same value written again still counts as written.
+    replica
+        .write(&[Write::Change {
+            entity_type: "task".into(),
+            entity_id: id.clone(),
+            fields: fields(json!({ "title": "Water the plants" })),
+        }])
+        .unwrap();
+    assert!(!replica.account().unwrap().uniform.contains(&id));
+}

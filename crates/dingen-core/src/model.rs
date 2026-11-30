@@ -312,6 +312,20 @@ pub struct Account {
     pub tasks: Vec<Task>,
     pub checklist: Vec<ChecklistItem>,
     pub tags: Vec<Tag>,
+    /// The ids of the records whose `fieldTs` entries are all one and the
+    /// same timestamp: no field was written since the change that created
+    /// them (entities.md §9.2, "untouched"). A record whose `fieldTs` is not
+    /// known is not in it.
+    pub uniform: std::collections::HashSet<String>,
+}
+
+/// Whether the entries of a record's `fieldTs` are all one timestamp (and
+/// there is at least one).
+pub fn uniform_stamps<'a>(mut stamps: impl Iterator<Item = &'a String>) -> bool {
+    match stamps.next() {
+        Some(first) => stamps.all(|ts| ts == first),
+        None => false,
+    }
 }
 
 impl Account {
@@ -324,6 +338,31 @@ impl Account {
             "task" => self.tasks.push(Task::read(data)),
             "checklistItem" => self.checklist.push(ChecklistItem::read(data)),
             "tag" => self.tags.push(Tag::read(data)),
+            _ => {}
+        }
+    }
+
+    /// Writes changed fields into an existing entity, as a change does.
+    pub fn change(&mut self, entity_type: &str, id: &str, fields: &Obj) {
+        fn merge(raw: &Obj, fields: &Obj) -> Obj {
+            let mut raw = raw.clone();
+            raw.extend(fields.iter().map(|(k, v)| (k.clone(), v.clone())));
+            raw
+        }
+        macro_rules! update {
+            ($list:expr, $kind:ty) => {
+                if let Some(entity) = $list.iter_mut().find(|e| e.id == id) {
+                    *entity = <$kind>::read(&merge(&entity.raw, fields));
+                }
+            };
+        }
+        match entity_type {
+            "area" => update!(self.areas, Area),
+            "project" => update!(self.projects, Project),
+            "heading" => update!(self.headings, Heading),
+            "task" => update!(self.tasks, Task),
+            "checklistItem" => update!(self.checklist, ChecklistItem),
+            "tag" => update!(self.tags, Tag),
             _ => {}
         }
     }

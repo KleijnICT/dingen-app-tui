@@ -1,6 +1,6 @@
 {
   "suite": "today",
-  "version": 3,
+  "version": 4,
   "description": "Today's layout: daypart groups with calendar events, Next week, and what is new in Today.",
   "cases": [
     {

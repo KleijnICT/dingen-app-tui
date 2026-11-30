@@ -39,6 +39,18 @@ fn object(v: &Value) -> Obj {
 
 fn account(input: &Value) -> Account {
     let mut account = Account::default();
+    // `fieldTs` per entity id, for the rule that looks at it (§9.2).
+    for (id, stamps) in input["fieldTs"].as_object().into_iter().flatten() {
+        let stamps: Vec<String> = stamps
+            .as_object()
+            .into_iter()
+            .flatten()
+            .filter_map(|(_, ts)| ts.as_str().map(str::to_string))
+            .collect();
+        if dingen_core::model::uniform_stamps(stamps.iter()) {
+            account.uniform.insert(id.clone());
+        }
+    }
     for (key, entity_type) in [
         ("areas", "area"),
         ("projects", "project"),
@@ -82,9 +94,21 @@ fn same(a: &Value, b: &Value) -> bool {
 
 fn action(v: &Value) -> Action {
     let task_id = v["taskId"].as_str().unwrap_or_default().to_string();
+    let ids = || -> Vec<String> {
+        v["taskIds"]
+            .as_array()
+            .into_iter()
+            .flatten()
+            .filter_map(|id| id.as_str().map(str::to_string))
+            .collect()
+    };
     match s(&v["kind"]) {
         "toggleTask" => Action::ToggleTask { task_id },
         "deleteTask" => Action::DeleteTask { task_id },
+        "cancelTask" => Action::CancelTask { task_id },
+        "toggleTasks" => Action::ToggleTasks { task_ids: ids() },
+        "cancelTasks" => Action::CancelTasks { task_ids: ids() },
+        "deleteTasks" => Action::DeleteTasks { task_ids: ids() },
         "changeTask" => Action::ChangeTask {
             task_id,
             fields: object(&v["fields"]),

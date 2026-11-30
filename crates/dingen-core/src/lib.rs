@@ -28,4 +28,4 @@ pub const SYNC_PROTOCOL: u32 = 4;
 
 /// The version of the conformance test set this crate passes
 /// (`spec/conformance/manifest.json`).
-pub const CONFORMANCE_VERSION: u32 = 3;
+pub const CONFORMANCE_VERSION: u32 = 4;

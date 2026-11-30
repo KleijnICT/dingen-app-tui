@@ -230,11 +230,25 @@ impl Replica {
     /// Everything in the replica, deleted entities included.
     pub fn account(&self) -> Result<Account> {
         let mut account = Account::default();
-        let mut statement = self.db.prepare("SELECT entity_type, data FROM records")?;
-        let rows = statement.query_map([], |row| Ok((row.get::<_, String>(0)?, row.get::<_, String>(1)?)))?;
+        let mut statement = self
+            .db
+            .prepare("SELECT entity_type, data, field_ts FROM records")?;
+        let rows = statement.query_map([], |row| {
+            Ok((
+                row.get::<_, String>(0)?,
+                row.get::<_, String>(1)?,
+                row.get::<_, String>(2)?,
+            ))
+        })?;
         for row in rows {
-            let (entity_type, data) = row?;
+            let (entity_type, data, stamps) = row?;
             if let Ok(data) = serde_json::from_str::<Obj>(&data) {
+                let stamps: BTreeMap<String, String> = serde_json::from_str(&stamps).unwrap_or_default();
+                if crate::model::uniform_stamps(stamps.values()) {
+                    if let Some(id) = data.get("id").and_then(Value::as_str) {
+                        account.uniform.insert(id.to_string());
+                    }
+                }
                 account.add(&entity_type, &data);
             }
         }

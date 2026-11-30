@@ -45,8 +45,22 @@ pub enum Action {
     ToggleTask {
         task_id: String,
     },
+    /// `ToggleTask` for several tasks in one go (entities.md §9.3).
+    ToggleTasks {
+        task_ids: Vec<String>,
+    },
+    /// Cancel an open task.
+    CancelTask {
+        task_id: String,
+    },
+    CancelTasks {
+        task_ids: Vec<String>,
+    },
     DeleteTask {
         task_id: String,
+    },
+    DeleteTasks {
+        task_ids: Vec<String>,
     },
     ChangeTask {
         task_id: String,
@@ -247,18 +261,56 @@ impl Run<'_> {
 
     fn toggle_task(&mut self, task: &Task) {
         if task.is_open() {
-            self.change(
-                "task",
-                &task.id,
-                obj(json!({ "status": "completed", "completedAt": self.now })),
-            );
-            self.next_instance(task);
+            self.close_task(task, "completed");
         } else {
             self.change(
                 "task",
                 &task.id,
                 obj(json!({ "status": "open", "completedAt": null })),
             );
+            self.take_back_next(task);
+        }
+    }
+
+    /// Completes or cancels an open task; an instance makes the next one,
+    /// created at the very instant written as `completedAt` (§9.1).
+    fn close_task(&mut self, task: &Task, status: &str) {
+        if !task.is_open() {
+            return;
+        }
+        self.change(
+            "task",
+            &task.id,
+            obj(json!({ "status": status, "completedAt": self.now })),
+        );
+        self.next_instance(task);
+    }
+
+    /// Reopening instance `reopened` deletes the next instance its completion
+    /// made, when that one is untouched (entities.md §9.2).
+    fn take_back_next(&mut self, reopened: &Task) {
+        let (Some(template), Some(completed_at)) = (&reopened.template_id, &reopened.completed_at) else {
+            return;
+        };
+        let account = self.account;
+        let Some(next) = account.tasks.iter().find(|t| {
+            t.template_id.as_ref() == Some(template)
+                && t.repeat.is_none()
+                && !t.is_template()
+                && t.id != reopened.id
+                && &t.created_at == completed_at
+        }) else {
+            return;
+        };
+        let items_untouched = account
+            .checklist
+            .iter()
+            .filter(|c| c.task_id == next.id)
+            .all(|c| c.created_at == next.created_at && account.uniform.contains(&c.id));
+        let untouched =
+            next.is_open() && !next.deleted && account.uniform.contains(&next.id) && items_untouched;
+        if untouched {
+            self.change("task", &next.id, obj(json!({ "deleted": true })));
         }
     }
 
@@ -551,6 +603,55 @@ fn deadline_for(rule: &RepeatRule, date: &str) -> Value {
     json!(rule.deadline_days.and_then(|days| dates::add_days(date, days)))
 }
 
+/// The account as a list of writes leaves it. A created record has one
+/// timestamp for all its fields; a changed one no longer does.
+pub fn apply(account: &mut Account, writes: &[Write]) {
+    for write in writes {
+        match write {
+            Write::Create { entity_type, entity } => {
+                if let Some(id) = entity.get("id").and_then(Value::as_str) {
+                    account.uniform.insert(id.to_string());
+                }
+                account.add(entity_type, entity);
+            }
+            Write::Change {
+                entity_type,
+                entity_id,
+                fields,
+            } => {
+                account.uniform.remove(entity_id);
+                account.change(entity_type, entity_id, fields);
+            }
+        }
+    }
+}
+
+/// Several tasks in one go (entities.md §9.3): one after another in the
+/// order given, each against the account as the ones before left it, with
+/// one `now`. A task listed twice is taken once; one deleted by an earlier
+/// step is left out.
+fn perform_each(
+    account: &Account,
+    today: &str,
+    now: &str,
+    task_ids: &[String],
+    one: impl Fn(String) -> Action,
+    new_id: &mut dyn FnMut() -> String,
+) -> Vec<Write> {
+    let mut current = account.clone();
+    let mut writes = vec![];
+    let mut seen = std::collections::HashSet::new();
+    for id in task_ids {
+        if !seen.insert(id.clone()) {
+            continue;
+        }
+        let step = perform(&current, today, now, &one(id.clone()), new_id);
+        apply(&mut current, &step);
+        writes.extend(step);
+    }
+    writes
+}
+
 /// The writes for one user action. `new_id` gives the id of each new entity.
 pub fn perform(
     account: &Account,
@@ -569,7 +670,40 @@ pub fn perform(
     let task = |id: &str| account.task(id).filter(|t| !t.deleted);
     match action {
         Action::ToggleTask { task_id } => task(task_id).into_iter().for_each(|t| run.toggle_task(t)),
+        Action::CancelTask { task_id } => task(task_id)
+            .into_iter()
+            .for_each(|t| run.close_task(t, "canceled")),
         Action::DeleteTask { task_id } => task(task_id).into_iter().for_each(|t| run.delete_task(t)),
+        Action::ToggleTasks { task_ids } => {
+            return perform_each(
+                account,
+                today,
+                now,
+                task_ids,
+                |task_id| Action::ToggleTask { task_id },
+                run.new_id,
+            )
+        }
+        Action::CancelTasks { task_ids } => {
+            return perform_each(
+                account,
+                today,
+                now,
+                task_ids,
+                |task_id| Action::CancelTask { task_id },
+                run.new_id,
+            )
+        }
+        Action::DeleteTasks { task_ids } => {
+            return perform_each(
+                account,
+                today,
+                now,
+                task_ids,
+                |task_id| Action::DeleteTask { task_id },
+                run.new_id,
+            )
+        }
         Action::ChangeTask { task_id, fields } => {
             task(task_id).into_iter().for_each(|t| run.change_task(t, fields))
         }
