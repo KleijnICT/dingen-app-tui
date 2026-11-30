@@ -1,6 +1,6 @@
 {
   "suite": "hlc",
-  "version": 2,
+  "version": 3,
   "description": "Timestamps of the hybrid logical clock.",
   "cases": [
     {

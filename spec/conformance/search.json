@@ -1,6 +1,6 @@
 {
   "suite": "search",
-  "version": 2,
+  "version": 3,
   "description": "Searching areas, open projects and open tasks.",
   "cases": [
     {

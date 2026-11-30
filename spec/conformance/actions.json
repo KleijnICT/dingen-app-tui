@@ -1,6 +1,6 @@
 {
   "suite": "actions",
-  "version": 2,
+  "version": 3,
   "description": "What the app writes when the user does something: completing, deleting, moving, repeating.",
   "cases": [
     {
@@ -2164,6 +2164,718 @@
       ]
     },
     {
+      "name": "complete a reopened instance while the next one is open: no second next",
+      "op": "toggleTask",
+      "input": {
+        "now": "2026-03-10T09:30:00.000Z",
+        "today": "2026-03-10",
+        "tasks": [
+          {
+            "id": "0000000000000000000000T001",
+            "createdAt": "2026-01-05T08:00:00.000Z",
+            "deleted": false,
+            "notes": "Not the cactus",
+            "status": "open",
+            "projectId": null,
+            "headingId": null,
+            "areaId": "0000000000000000000000A001",
+            "when": {
+              "kind": "anytime"
+            },
+            "daypart": "morning",
+            "duration": 10,
+            "reminder": {
+              "daysBefore": 0,
+              "time": "08:00"
+            },
+            "deadline": null,
+            "tagIds": [
+              "0000000000000000000000G001"
+            ],
+            "repeat": {
+              "unit": "day",
+              "every": 1,
+              "basis": "schedule",
+              "weekdays": [],
+              "start": "2026-03-02",
+              "until": null,
+              "deadlineDays": null
+            },
+            "templateId": null,
+            "order": "a1",
+            "todayOrder": null,
+            "completedAt": null,
+            "assigneeId": null,
+            "title": "Water the plants"
+          },
+          {
+            "id": "0000000000000000000000T002",
+            "createdAt": "2026-01-05T08:00:00.000Z",
+            "deleted": false,
+            "notes": "Not the cactus",
+            "status": "open",
+            "projectId": null,
+            "headingId": null,
+            "areaId": "0000000000000000000000A001",
+            "when": {
+              "kind": "date",
+              "date": "2026-03-10"
+            },
+            "daypart": "morning",
+            "duration": 10,
+            "reminder": {
+              "daysBefore": 0,
+              "time": "08:00"
+            },
+            "deadline": null,
+            "tagIds": [
+              "0000000000000000000000G001"
+            ],
+            "repeat": null,
+            "templateId": "0000000000000000000000T001",
+            "order": "a2",
+            "todayOrder": "a0",
+            "completedAt": null,
+            "assigneeId": null,
+            "title": "Water the plants"
+          },
+          {
+            "id": "0000000000000000000000T003",
+            "createdAt": "2026-01-05T08:00:00.000Z",
+            "deleted": false,
+            "notes": "",
+            "status": "open",
+            "projectId": null,
+            "headingId": null,
+            "areaId": "0000000000000000000000A001",
+            "when": {
+              "kind": "anytime"
+            },
+            "daypart": null,
+            "duration": null,
+            "reminder": null,
+            "deadline": null,
+            "tagIds": [],
+            "repeat": null,
+            "templateId": null,
+            "order": "a7",
+            "todayOrder": null,
+            "completedAt": null,
+            "assigneeId": null,
+            "title": "Task 3"
+          },
+          {
+            "id": "0000000000000000000000T003",
+            "createdAt": "2026-01-05T08:00:00.000Z",
+            "deleted": false,
+            "notes": "",
+            "status": "open",
+            "projectId": null,
+            "headingId": null,
+            "areaId": "0000000000000000000000A001",
+            "when": {
+              "kind": "date",
+              "date": "2026-03-11"
+            },
+            "daypart": null,
+            "duration": null,
+            "reminder": null,
+            "deadline": null,
+            "tagIds": [],
+            "repeat": null,
+            "templateId": "0000000000000000000000T001",
+            "order": "a2",
+            "todayOrder": null,
+            "completedAt": null,
+            "assigneeId": null,
+            "title": "Water the plants"
+          }
+        ],
+        "projects": [],
+        "areas": [
+          {
+            "id": "0000000000000000000000A001",
+            "createdAt": "2026-01-05T08:00:00.000Z",
+            "deleted": false,
+            "order": "a1",
+            "icon": null,
+            "color": null,
+            "reviewedAt": null,
+            "reviewEvery": null,
+            "title": "Area 1"
+          }
+        ],
+        "headings": [],
+        "tags": [
+          {
+            "id": "0000000000000000000000G001",
+            "createdAt": "2026-01-05T08:00:00.000Z",
+            "deleted": false,
+            "parentId": null,
+            "order": "a1",
+            "title": "tag 1"
+          }
+        ],
+        "checklist": [
+          {
+            "id": "0000000000000000000000C001",
+            "createdAt": "2026-01-05T08:00:00.000Z",
+            "deleted": false,
+            "done": false,
+            "order": "a1",
+            "title": "Item 1",
+            "taskId": "0000000000000000000000T001"
+          },
+          {
+            "id": "0000000000000000000000C002",
+            "createdAt": "2026-01-05T08:00:00.000Z",
+            "deleted": false,
+            "done": false,
+            "order": "a0",
+            "title": "Item 2",
+            "taskId": "0000000000000000000000T001"
+          },
+          {
+            "id": "0000000000000000000000C003",
+            "createdAt": "2026-01-05T08:00:00.000Z",
+            "deleted": true,
+            "done": false,
+            "order": "a3",
+            "title": "Item 3",
+            "taskId": "0000000000000000000000T001"
+          },
+          {
+            "id": "0000000000000000000000C004",
+            "createdAt": "2026-01-05T08:00:00.000Z",
+            "deleted": false,
+            "done": true,
+            "order": "a4",
+            "title": "Item 4",
+            "taskId": "0000000000000000000000T002"
+          },
+          {
+            "id": "0000000000000000000000C005",
+            "createdAt": "2026-01-05T08:00:00.000Z",
+            "deleted": false,
+            "done": true,
+            "order": "a0",
+            "title": "Item 5",
+            "taskId": "0000000000000000000000T002"
+          }
+        ],
+        "action": {
+          "kind": "toggleTask",
+          "taskId": "0000000000000000000000T002"
+        }
+      },
+      "expected": [
+        {
+          "write": "change",
+          "entityType": "task",
+          "entityId": "0000000000000000000000T002",
+          "fields": {
+            "status": "completed",
+            "completedAt": "2026-03-10T09:30:00.000Z"
+          }
+        }
+      ]
+    },
+    {
+      "name": "complete the next instance while the reopened one is open: no new instance either",
+      "op": "toggleTask",
+      "input": {
+        "now": "2026-03-10T09:30:00.000Z",
+        "today": "2026-03-10",
+        "tasks": [
+          {
+            "id": "0000000000000000000000T001",
+            "createdAt": "2026-01-05T08:00:00.000Z",
+            "deleted": false,
+            "notes": "Not the cactus",
+            "status": "open",
+            "projectId": null,
+            "headingId": null,
+            "areaId": "0000000000000000000000A001",
+            "when": {
+              "kind": "anytime"
+            },
+            "daypart": "morning",
+            "duration": 10,
+            "reminder": {
+              "daysBefore": 0,
+              "time": "08:00"
+            },
+            "deadline": null,
+            "tagIds": [
+              "0000000000000000000000G001"
+            ],
+            "repeat": {
+              "unit": "day",
+              "every": 1,
+              "basis": "schedule",
+              "weekdays": [],
+              "start": "2026-03-02",
+              "until": null,
+              "deadlineDays": null
+            },
+            "templateId": null,
+            "order": "a1",
+            "todayOrder": null,
+            "completedAt": null,
+            "assigneeId": null,
+            "title": "Water the plants"
+          },
+          {
+            "id": "0000000000000000000000T002",
+            "createdAt": "2026-01-05T08:00:00.000Z",
+            "deleted": false,
+            "notes": "Not the cactus",
+            "status": "open",
+            "projectId": null,
+            "headingId": null,
+            "areaId": "0000000000000000000000A001",
+            "when": {
+              "kind": "date",
+              "date": "2026-03-10"
+            },
+            "daypart": "morning",
+            "duration": 10,
+            "reminder": {
+              "daysBefore": 0,
+              "time": "08:00"
+            },
+            "deadline": null,
+            "tagIds": [
+              "0000000000000000000000G001"
+            ],
+            "repeat": null,
+            "templateId": "0000000000000000000000T001",
+            "order": "a2",
+            "todayOrder": "a0",
+            "completedAt": null,
+            "assigneeId": null,
+            "title": "Water the plants"
+          },
+          {
+            "id": "0000000000000000000000T003",
+            "createdAt": "2026-01-05T08:00:00.000Z",
+            "deleted": false,
+            "notes": "",
+            "status": "open",
+            "projectId": null,
+            "headingId": null,
+            "areaId": "0000000000000000000000A001",
+            "when": {
+              "kind": "anytime"
+            },
+            "daypart": null,
+            "duration": null,
+            "reminder": null,
+            "deadline": null,
+            "tagIds": [],
+            "repeat": null,
+            "templateId": null,
+            "order": "a7",
+            "todayOrder": null,
+            "completedAt": null,
+            "assigneeId": null,
+            "title": "Task 3"
+          },
+          {
+            "id": "0000000000000000000000T003",
+            "createdAt": "2026-01-05T08:00:00.000Z",
+            "deleted": false,
+            "notes": "",
+            "status": "open",
+            "projectId": null,
+            "headingId": null,
+            "areaId": "0000000000000000000000A001",
+            "when": {
+              "kind": "date",
+              "date": "2026-03-11"
+            },
+            "daypart": null,
+            "duration": null,
+            "reminder": null,
+            "deadline": null,
+            "tagIds": [],
+            "repeat": null,
+            "templateId": "0000000000000000000000T001",
+            "order": "a2",
+            "todayOrder": null,
+            "completedAt": null,
+            "assigneeId": null,
+            "title": "Water the plants"
+          }
+        ],
+        "projects": [],
+        "areas": [
+          {
+            "id": "0000000000000000000000A001",
+            "createdAt": "2026-01-05T08:00:00.000Z",
+            "deleted": false,
+            "order": "a1",
+            "icon": null,
+            "color": null,
+            "reviewedAt": null,
+            "reviewEvery": null,
+            "title": "Area 1"
+          }
+        ],
+        "headings": [],
+        "tags": [
+          {
+            "id": "0000000000000000000000G001",
+            "createdAt": "2026-01-05T08:00:00.000Z",
+            "deleted": false,
+            "parentId": null,
+            "order": "a1",
+            "title": "tag 1"
+          }
+        ],
+        "checklist": [
+          {
+            "id": "0000000000000000000000C001",
+            "createdAt": "2026-01-05T08:00:00.000Z",
+            "deleted": false,
+            "done": false,
+            "order": "a1",
+            "title": "Item 1",
+            "taskId": "0000000000000000000000T001"
+          },
+          {
+            "id": "0000000000000000000000C002",
+            "createdAt": "2026-01-05T08:00:00.000Z",
+            "deleted": false,
+            "done": false,
+            "order": "a0",
+            "title": "Item 2",
+            "taskId": "0000000000000000000000T001"
+          },
+          {
+            "id": "0000000000000000000000C003",
+            "createdAt": "2026-01-05T08:00:00.000Z",
+            "deleted": true,
+            "done": false,
+            "order": "a3",
+            "title": "Item 3",
+            "taskId": "0000000000000000000000T001"
+          },
+          {
+            "id": "0000000000000000000000C004",
+            "createdAt": "2026-01-05T08:00:00.000Z",
+            "deleted": false,
+            "done": true,
+            "order": "a4",
+            "title": "Item 4",
+            "taskId": "0000000000000000000000T002"
+          },
+          {
+            "id": "0000000000000000000000C005",
+            "createdAt": "2026-01-05T08:00:00.000Z",
+            "deleted": false,
+            "done": true,
+            "order": "a0",
+            "title": "Item 5",
+            "taskId": "0000000000000000000000T002"
+          }
+        ],
+        "action": {
+          "kind": "toggleTask",
+          "taskId": "0000000000000000000000T003"
+        }
+      },
+      "expected": [
+        {
+          "write": "change",
+          "entityType": "task",
+          "entityId": "0000000000000000000000T003",
+          "fields": {
+            "status": "completed",
+            "completedAt": "2026-03-10T09:30:00.000Z"
+          }
+        }
+      ]
+    },
+    {
+      "name": "complete an instance while the other one is done: the next one appears",
+      "op": "toggleTask",
+      "input": {
+        "now": "2026-03-10T09:30:00.000Z",
+        "today": "2026-03-10",
+        "tasks": [
+          {
+            "id": "0000000000000000000000T001",
+            "createdAt": "2026-01-05T08:00:00.000Z",
+            "deleted": false,
+            "notes": "Not the cactus",
+            "status": "open",
+            "projectId": null,
+            "headingId": null,
+            "areaId": "0000000000000000000000A001",
+            "when": {
+              "kind": "anytime"
+            },
+            "daypart": "morning",
+            "duration": 10,
+            "reminder": {
+              "daysBefore": 0,
+              "time": "08:00"
+            },
+            "deadline": null,
+            "tagIds": [
+              "0000000000000000000000G001"
+            ],
+            "repeat": {
+              "unit": "day",
+              "every": 1,
+              "basis": "schedule",
+              "weekdays": [],
+              "start": "2026-03-02",
+              "until": null,
+              "deadlineDays": null
+            },
+            "templateId": null,
+            "order": "a1",
+            "todayOrder": null,
+            "completedAt": null,
+            "assigneeId": null,
+            "title": "Water the plants"
+          },
+          {
+            "id": "0000000000000000000000T002",
+            "createdAt": "2026-01-05T08:00:00.000Z",
+            "deleted": false,
+            "notes": "Not the cactus",
+            "status": "open",
+            "projectId": null,
+            "headingId": null,
+            "areaId": "0000000000000000000000A001",
+            "when": {
+              "kind": "date",
+              "date": "2026-03-10"
+            },
+            "daypart": "morning",
+            "duration": 10,
+            "reminder": {
+              "daysBefore": 0,
+              "time": "08:00"
+            },
+            "deadline": null,
+            "tagIds": [
+              "0000000000000000000000G001"
+            ],
+            "repeat": null,
+            "templateId": "0000000000000000000000T001",
+            "order": "a2",
+            "todayOrder": "a0",
+            "completedAt": null,
+            "assigneeId": null,
+            "title": "Water the plants"
+          },
+          {
+            "id": "0000000000000000000000T003",
+            "createdAt": "2026-01-05T08:00:00.000Z",
+            "deleted": false,
+            "notes": "",
+            "status": "completed",
+            "projectId": null,
+            "headingId": null,
+            "areaId": "0000000000000000000000A001",
+            "when": {
+              "kind": "anytime"
+            },
+            "daypart": null,
+            "duration": null,
+            "reminder": null,
+            "deadline": null,
+            "tagIds": [],
+            "repeat": null,
+            "templateId": null,
+            "order": "a7",
+            "todayOrder": null,
+            "completedAt": "2026-03-10T08:00:00.000Z",
+            "assigneeId": null,
+            "title": "Task 3"
+          },
+          {
+            "id": "0000000000000000000000T003",
+            "createdAt": "2026-01-05T08:00:00.000Z",
+            "deleted": false,
+            "notes": "",
+            "status": "completed",
+            "projectId": null,
+            "headingId": null,
+            "areaId": "0000000000000000000000A001",
+            "when": {
+              "kind": "date",
+              "date": "2026-03-11"
+            },
+            "daypart": null,
+            "duration": null,
+            "reminder": null,
+            "deadline": null,
+            "tagIds": [],
+            "repeat": null,
+            "templateId": "0000000000000000000000T001",
+            "order": "a2",
+            "todayOrder": null,
+            "completedAt": "2026-03-10T08:00:00.000Z",
+            "assigneeId": null,
+            "title": "Water the plants"
+          }
+        ],
+        "projects": [],
+        "areas": [
+          {
+            "id": "0000000000000000000000A001",
+            "createdAt": "2026-01-05T08:00:00.000Z",
+            "deleted": false,
+            "order": "a1",
+            "icon": null,
+            "color": null,
+            "reviewedAt": null,
+            "reviewEvery": null,
+            "title": "Area 1"
+          }
+        ],
+        "headings": [],
+        "tags": [
+          {
+            "id": "0000000000000000000000G001",
+            "createdAt": "2026-01-05T08:00:00.000Z",
+            "deleted": false,
+            "parentId": null,
+            "order": "a1",
+            "title": "tag 1"
+          }
+        ],
+        "checklist": [
+          {
+            "id": "0000000000000000000000C001",
+            "createdAt": "2026-01-05T08:00:00.000Z",
+            "deleted": false,
+            "done": false,
+            "order": "a1",
+            "title": "Item 1",
+            "taskId": "0000000000000000000000T001"
+          },
+          {
+            "id": "0000000000000000000000C002",
+            "createdAt": "2026-01-05T08:00:00.000Z",
+            "deleted": false,
+            "done": false,
+            "order": "a0",
+            "title": "Item 2",
+            "taskId": "0000000000000000000000T001"
+          },
+          {
+            "id": "0000000000000000000000C003",
+            "createdAt": "2026-01-05T08:00:00.000Z",
+            "deleted": true,
+            "done": false,
+            "order": "a3",
+            "title": "Item 3",
+            "taskId": "0000000000000000000000T001"
+          },
+          {
+            "id": "0000000000000000000000C004",
+            "createdAt": "2026-01-05T08:00:00.000Z",
+            "deleted": false,
+            "done": true,
+            "order": "a4",
+            "title": "Item 4",
+            "taskId": "0000000000000000000000T002"
+          },
+          {
+            "id": "0000000000000000000000C005",
+            "createdAt": "2026-01-05T08:00:00.000Z",
+            "deleted": false,
+            "done": true,
+            "order": "a0",
+            "title": "Item 5",
+            "taskId": "0000000000000000000000T002"
+          }
+        ],
+        "action": {
+          "kind": "toggleTask",
+          "taskId": "0000000000000000000000T002"
+        }
+      },
+      "expected": [
+        {
+          "write": "change",
+          "entityType": "task",
+          "entityId": "0000000000000000000000T002",
+          "fields": {
+            "status": "completed",
+            "completedAt": "2026-03-10T09:30:00.000Z"
+          }
+        },
+        {
+          "write": "create",
+          "entityType": "task",
+          "entity": {
+            "id": "$1",
+            "createdAt": "2026-03-10T09:30:00.000Z",
+            "deleted": false,
+            "notes": "Not the cactus",
+            "status": "open",
+            "projectId": null,
+            "headingId": null,
+            "areaId": "0000000000000000000000A001",
+            "when": {
+              "kind": "date",
+              "date": "2026-03-11"
+            },
+            "daypart": "morning",
+            "duration": 10,
+            "reminder": {
+              "daysBefore": 0,
+              "time": "08:00"
+            },
+            "deadline": null,
+            "tagIds": [
+              "0000000000000000000000G001"
+            ],
+            "repeat": null,
+            "templateId": "0000000000000000000000T001",
+            "order": "a8",
+            "todayOrder": null,
+            "completedAt": null,
+            "assigneeId": null,
+            "title": "Water the plants"
+          }
+        },
+        {
+          "write": "create",
+          "entityType": "checklistItem",
+          "entity": {
+            "id": "$2",
+            "createdAt": "2026-03-10T09:30:00.000Z",
+            "deleted": false,
+            "done": false,
+            "order": "a0",
+            "title": "Item 2",
+            "taskId": "$1"
+          }
+        },
+        {
+          "write": "create",
+          "entityType": "checklistItem",
+          "entity": {
+            "id": "$3",
+            "createdAt": "2026-03-10T09:30:00.000Z",
+            "deleted": false,
+            "done": false,
+            "order": "a1",
+            "title": "Item 1",
+            "taskId": "$1"
+          }
+        }
+      ]
+    },
+    {
       "name": "delete a plain task",
       "op": "deleteTask",
       "input": {
@@ -2715,6 +3427,222 @@
             "order": "a1",
             "title": "Item 1",
             "taskId": "$1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "delete an open instance while another one is open: nothing takes its place",
+      "op": "deleteTask",
+      "input": {
+        "now": "2026-03-10T09:30:00.000Z",
+        "today": "2026-03-10",
+        "tasks": [
+          {
+            "id": "0000000000000000000000T001",
+            "createdAt": "2026-01-05T08:00:00.000Z",
+            "deleted": false,
+            "notes": "Not the cactus",
+            "status": "open",
+            "projectId": null,
+            "headingId": null,
+            "areaId": "0000000000000000000000A001",
+            "when": {
+              "kind": "anytime"
+            },
+            "daypart": "morning",
+            "duration": 10,
+            "reminder": {
+              "daysBefore": 0,
+              "time": "08:00"
+            },
+            "deadline": null,
+            "tagIds": [
+              "0000000000000000000000G001"
+            ],
+            "repeat": {
+              "unit": "day",
+              "every": 1,
+              "basis": "schedule",
+              "weekdays": [],
+              "start": "2026-03-02",
+              "until": null,
+              "deadlineDays": null
+            },
+            "templateId": null,
+            "order": "a1",
+            "todayOrder": null,
+            "completedAt": null,
+            "assigneeId": null,
+            "title": "Water the plants"
+          },
+          {
+            "id": "0000000000000000000000T002",
+            "createdAt": "2026-01-05T08:00:00.000Z",
+            "deleted": false,
+            "notes": "Not the cactus",
+            "status": "open",
+            "projectId": null,
+            "headingId": null,
+            "areaId": "0000000000000000000000A001",
+            "when": {
+              "kind": "date",
+              "date": "2026-03-10"
+            },
+            "daypart": "morning",
+            "duration": 10,
+            "reminder": {
+              "daysBefore": 0,
+              "time": "08:00"
+            },
+            "deadline": null,
+            "tagIds": [
+              "0000000000000000000000G001"
+            ],
+            "repeat": null,
+            "templateId": "0000000000000000000000T001",
+            "order": "a2",
+            "todayOrder": "a0",
+            "completedAt": null,
+            "assigneeId": null,
+            "title": "Water the plants"
+          },
+          {
+            "id": "0000000000000000000000T003",
+            "createdAt": "2026-01-05T08:00:00.000Z",
+            "deleted": false,
+            "notes": "",
+            "status": "open",
+            "projectId": null,
+            "headingId": null,
+            "areaId": "0000000000000000000000A001",
+            "when": {
+              "kind": "anytime"
+            },
+            "daypart": null,
+            "duration": null,
+            "reminder": null,
+            "deadline": null,
+            "tagIds": [],
+            "repeat": null,
+            "templateId": null,
+            "order": "a7",
+            "todayOrder": null,
+            "completedAt": null,
+            "assigneeId": null,
+            "title": "Task 3"
+          },
+          {
+            "id": "0000000000000000000000T003",
+            "createdAt": "2026-01-05T08:00:00.000Z",
+            "deleted": false,
+            "notes": "",
+            "status": "open",
+            "projectId": null,
+            "headingId": null,
+            "areaId": "0000000000000000000000A001",
+            "when": {
+              "kind": "date",
+              "date": "2026-03-11"
+            },
+            "daypart": null,
+            "duration": null,
+            "reminder": null,
+            "deadline": null,
+            "tagIds": [],
+            "repeat": null,
+            "templateId": "0000000000000000000000T001",
+            "order": "a2",
+            "todayOrder": null,
+            "completedAt": null,
+            "assigneeId": null,
+            "title": "Water the plants"
+          }
+        ],
+        "projects": [],
+        "areas": [
+          {
+            "id": "0000000000000000000000A001",
+            "createdAt": "2026-01-05T08:00:00.000Z",
+            "deleted": false,
+            "order": "a1",
+            "icon": null,
+            "color": null,
+            "reviewedAt": null,
+            "reviewEvery": null,
+            "title": "Area 1"
+          }
+        ],
+        "headings": [],
+        "tags": [
+          {
+            "id": "0000000000000000000000G001",
+            "createdAt": "2026-01-05T08:00:00.000Z",
+            "deleted": false,
+            "parentId": null,
+            "order": "a1",
+            "title": "tag 1"
+          }
+        ],
+        "checklist": [
+          {
+            "id": "0000000000000000000000C001",
+            "createdAt": "2026-01-05T08:00:00.000Z",
+            "deleted": false,
+            "done": false,
+            "order": "a1",
+            "title": "Item 1",
+            "taskId": "0000000000000000000000T001"
+          },
+          {
+            "id": "0000000000000000000000C002",
+            "createdAt": "2026-01-05T08:00:00.000Z",
+            "deleted": false,
+            "done": false,
+            "order": "a0",
+            "title": "Item 2",
+            "taskId": "0000000000000000000000T001"
+          },
+          {
+            "id": "0000000000000000000000C003",
+            "createdAt": "2026-01-05T08:00:00.000Z",
+            "deleted": true,
+            "done": false,
+            "order": "a3",
+            "title": "Item 3",
+            "taskId": "0000000000000000000000T001"
+          },
+          {
+            "id": "0000000000000000000000C004",
+            "createdAt": "2026-01-05T08:00:00.000Z",
+            "deleted": false,
+            "done": true,
+            "order": "a4",
+            "title": "Item 4",
+            "taskId": "0000000000000000000000T002"
+          },
+          {
+            "id": "0000000000000000000000C005",
+            "createdAt": "2026-01-05T08:00:00.000Z",
+            "deleted": false,
+            "done": true,
+            "order": "a0",
+            "title": "Item 5",
+            "taskId": "0000000000000000000000T002"
+          }
+        ],
+        "action": {
+          "kind": "deleteTask",
+          "taskId": "0000000000000000000000T002"
+        }
+      },
+      "expected": [
+        {
+          "write": "change",
+          "entityType": "task",
+          "entityId": "0000000000000000000000T002",
+          "fields": {
+            "deleted": true
           }
         }
       ]

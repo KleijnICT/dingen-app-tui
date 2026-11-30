@@ -205,11 +205,22 @@ impl Run<'_> {
         }
     }
 
-    /// The instance leaves its list: the next one appears, if the rule goes on.
+    /// The instance leaves its list: the next one appears, if the rule goes on
+    /// and no other instance of the template is open (one checked off,
+    /// reopened and checked off again makes one next instance, not two).
     fn next_instance(&mut self, instance: &Task) {
         let Some((template, rule)) = self.template_of(instance) else {
             return;
         };
+        let another_open = self.account.tasks.iter().any(|t| {
+            t.id != instance.id
+                && !t.deleted
+                && t.is_open()
+                && t.template_id.as_deref() == Some(template.id.as_str())
+        });
+        if another_open {
+            return;
+        }
         let template = template.clone();
         let after = if rule.basis == "completion" {
             self.today
