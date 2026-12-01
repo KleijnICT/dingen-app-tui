@@ -21,6 +21,29 @@ impl Api {
     }
 
     /// `{ invitations: [Invitation] }`, newest first.
+    /// Where requests for an invitation are mailed (§5.5); `None`: nowhere,
+    /// the sign-in screen does not offer them.
+    pub fn invitation_request_address(&self) -> Result<Option<String>, ApiError> {
+        let body = self.call("GET", "/api/admin/invitation-request", None)?;
+        Ok(body.get("address").and_then(Value::as_str).map(str::to_string))
+    }
+
+    /// Sets (or with `None` clears) that address; `language` is the language
+    /// of the mails about requests. Answers the address as stored.
+    pub fn set_invitation_request_address(
+        &self,
+        address: Option<&str>,
+        language: &str,
+    ) -> Result<Option<String>, ApiError> {
+        let address = address.map(str::trim).filter(|a| !a.is_empty());
+        let body = self.call(
+            "PUT",
+            "/api/admin/invitation-request",
+            Some(&json!({ "address": address, "language": language })),
+        )?;
+        Ok(body.get("address").and_then(Value::as_str).map(str::to_string))
+    }
+
     pub fn invitations(&self) -> Result<Value, ApiError> {
         self.call("GET", "/api/invitations", None)
     }

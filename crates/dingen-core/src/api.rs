@@ -165,6 +165,9 @@ impl Api {
                             .unwrap_or("This app is out of date.")
                             .to_string(),
                     },
+                    // A mail server that refused: the server's own answer, with
+                    // its code (`mail_failed`, api.md §5.5); worth showing.
+                    502 if !error.is_empty() => ApiError::Refused { status, error, body },
                     500..=599 => ApiError::Unreachable(format!("the server answered {status}")),
                     _ => ApiError::Refused { status, error, body },
                 })

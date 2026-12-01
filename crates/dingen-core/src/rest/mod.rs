@@ -10,7 +10,9 @@ mod admin;
 mod agents;
 mod calendars;
 
-pub use account::Status;
+pub use account::{
+    invitation_request_body, Status, REQUEST_EMAIL_MAX, REQUEST_MESSAGE_MAX, REQUEST_NAME_MAX,
+};
 pub use agents::ActivityQuery;
 
 use crate::api::{Api, ApiError};

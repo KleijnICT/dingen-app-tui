@@ -12,6 +12,10 @@ use dingen_core::replica::Replica;
 use dingen_core::{dates, entities, hlc, ids, views};
 use serde_json::json;
 
+/// Tests that change the server's settings (the registration mode, the
+/// address for requests) run one at a time: they share one server.
+static SETTINGS: std::sync::Mutex<()> = std::sync::Mutex::new(());
+
 fn signed_in(server: &str, email: &str, password: &str) -> Api {
     let mut api = Api::new(server, None);
     match api.login(email, password).expect("signing in works") {
@@ -169,6 +173,7 @@ fn the_rest_endpoints_answer() {
 /// it administrator, block it, a reset link, two-step off, delete it; and the
 /// back-ups when the server keeps them.
 fn administration(server: &str, api: &Api, mode: &str) {
+    let _settings = SETTINGS.lock().unwrap_or_else(|e| e.into_inner());
     api.set_registration("invite").expect("invite only");
     let invitation = api.create_invitation().expect("an invitation");
     let token = invitation["token"].as_str().unwrap().to_string();
@@ -255,4 +260,106 @@ fn demo_accounts_sign_in() {
         Login::TwoStep { .. } => panic!("a demo account has no second step"),
     }
     assert_eq!(api.me().expect("the session works").email, email);
+}
+
+/// Requesting an invitation (api.md §5.5). Needs an administrator account,
+/// and DINGEN_TEST_MAIL: `sink` when the server mails to a sink that accepts
+/// (its mails land in DINGEN_TEST_MAIL_DIR, if given), `refuse` when the sink
+/// refuses every mail, `none` when the server has no mail. Puts the
+/// registration mode and the address back as they were. The limit of 5
+/// requests per client address an hour is not tested: it would stay for an
+/// hour.
+#[test]
+fn invitation_requests() {
+    let (Ok(server), Ok(email), Ok(password), Ok(mail)) = (
+        std::env::var("DINGEN_TEST_SERVER"),
+        std::env::var("DINGEN_TEST_EMAIL"),
+        std::env::var("DINGEN_TEST_PASSWORD"),
+        std::env::var("DINGEN_TEST_MAIL"),
+    ) else {
+        eprintln!("skipped: DINGEN_TEST_SERVER or DINGEN_TEST_MAIL is not set");
+        return;
+    };
+    let _settings = SETTINGS.lock().unwrap_or_else(|e| e.into_inner());
+    let admin = signed_in(&server, &email, &password);
+    let anonymous = Api::new(&server, None);
+    let mode = admin.registration().expect("the registration mode");
+    let address = admin.invitation_request_address().expect("the address");
+
+    // Off: no address.
+    assert_eq!(admin.set_invitation_request_address(None, "en"), Ok(None));
+    admin.set_registration("invite").unwrap();
+    assert!(!anonymous.status().unwrap().invitation_request);
+    match anonymous.request_invitation("cas@example.com", "", "") {
+        Err(ApiError::Refused {
+            status: 404, error, ..
+        }) => assert_eq!(error, "not_found"),
+        other => panic!("a server that takes no requests answers not_found, got {other:?}"),
+    }
+
+    // On, when the server has mail.
+    assert_eq!(
+        admin.set_invitation_request_address(Some(" invites@example.com "), "en"),
+        Ok(Some("invites@example.com".into()))
+    );
+    assert_eq!(
+        admin.invitation_request_address(),
+        Ok(Some("invites@example.com".into()))
+    );
+    assert!(matches!(
+        admin.set_invitation_request_address(Some("not an address"), "en"),
+        Err(ApiError::Refused { status: 400, .. })
+    ));
+    let offered = anonymous.status().unwrap().invitation_request;
+    assert_eq!(offered, mail != "none", "invitationRequest with mail {mail}");
+    if offered {
+        match anonymous.request_invitation("not an address", "", "") {
+            Err(ApiError::Refused {
+                status: 400, error, ..
+            }) => assert_eq!(error, "invalid_body"),
+            other => panic!("a bad address answers invalid_body, got {other:?}"),
+        }
+        let before = mails();
+        let answer =
+            anonymous.request_invitation(" cas@example.com ", " Cas de Vries ", " I am your neighbour.\n");
+        match mail.as_str() {
+            "refuse" => match answer {
+                Err(ApiError::Refused {
+                    status: 502, error, ..
+                }) => assert_eq!(error, "mail_failed"),
+                other => panic!("a refused mail answers mail_failed, got {other:?}"),
+            },
+            _ => {
+                assert_eq!(answer, Ok(()));
+                if let Some(after) = mails() {
+                    let new: Vec<_> = after
+                        .iter()
+                        .filter(|m| !before.clone().unwrap_or_default().contains(m))
+                        .collect();
+                    assert_eq!(new.len(), 1, "one mail");
+                    let text = std::fs::read_to_string(new[0]).unwrap();
+                    assert!(text.contains("invites@example.com"), "{text}");
+                    assert!(text.contains("cas@example.com"), "{text}");
+                    assert!(text.contains("> I am your neighbour."), "{text}");
+                }
+            }
+        }
+    }
+
+    // Leave the server as it was.
+    admin
+        .set_invitation_request_address(address.as_deref(), "en")
+        .unwrap();
+    admin.set_registration(&mode).unwrap();
+}
+
+/// The mail files of the sink, when DINGEN_TEST_MAIL_DIR names its directory.
+fn mails() -> Option<Vec<std::path::PathBuf>> {
+    let dir = std::env::var("DINGEN_TEST_MAIL_DIR").ok()?;
+    let mut files: Vec<_> = std::fs::read_dir(dir)
+        .ok()?
+        .filter_map(|e| e.ok().map(|e| e.path()))
+        .collect();
+    files.sort();
+    Some(files)
 }

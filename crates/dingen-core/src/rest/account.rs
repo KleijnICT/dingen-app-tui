@@ -13,6 +13,28 @@ pub struct Status {
     pub registration: String,
     pub password_reset: bool,
     pub demo: bool,
+    /// Invitation only, and the administrator takes requests: offer
+    /// "Request an invitation" (api.md §5.5, protocol.md §10.5).
+    pub invitation_request: bool,
+}
+
+/// The server's limits on a request for an invitation, after trimming
+/// (api.md §5.5).
+pub const REQUEST_EMAIL_MAX: usize = 254;
+pub const REQUEST_NAME_MAX: usize = 100;
+pub const REQUEST_MESSAGE_MAX: usize = 500;
+
+/// The body of `POST /api/auth/invitation-request`: trimmed, with an empty
+/// name or message left out.
+pub fn invitation_request_body(email: &str, name: &str, message: &str) -> Value {
+    let mut body = json!({ "email": email.trim() });
+    if !name.trim().is_empty() {
+        body["name"] = json!(name.trim());
+    }
+    if !message.trim().is_empty() {
+        body["message"] = json!(message.trim());
+    }
+    body
 }
 
 impl Api {
@@ -29,7 +51,15 @@ impl Api {
                 .to_string(),
             password_reset: flag("passwordReset"),
             demo: flag("demo"),
+            invitation_request: flag("invitationRequest"),
         })
+    }
+
+    /// Asks the administrator for an invitation (§5.5). No session needed.
+    pub fn request_invitation(&self, email: &str, name: &str, message: &str) -> Result<(), ApiError> {
+        let body = invitation_request_body(email, name, message);
+        self.call("POST", "/api/auth/invitation-request", Some(&body))
+            .map(|_| ())
     }
 
     /// Makes an account and signs it in (§5.1). `invite` is the secret of an
@@ -123,5 +153,23 @@ impl Api {
         let path = format!("/api/auth/demo/{}", segment(email));
         let (body, token) = Self::finish(self.request("POST", &path).send_json(json!({})))?;
         self.signed_in(body, token)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::invitation_request_body;
+    use serde_json::json;
+
+    #[test]
+    fn a_request_is_sent_trimmed_without_empty_fields() {
+        assert_eq!(
+            invitation_request_body(" cas@example.com ", "  ", "\n"),
+            json!({ "email": "cas@example.com" })
+        );
+        assert_eq!(
+            invitation_request_body("cas@example.com", " Cas de Vries ", " I am your neighbour.\nHi. "),
+            json!({ "email": "cas@example.com", "name": "Cas de Vries", "message": "I am your neighbour.\nHi." })
+        );
     }
 }
