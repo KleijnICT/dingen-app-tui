@@ -1,7 +1,7 @@
 {
   "suite": "today",
-  "version": 4,
-  "description": "Today's layout: daypart groups with calendar events, Next week, and what is new in Today.",
+  "version": 5,
+  "description": "Today's layout: the events of the day, the tasks of the day and This Evening; Next week, and what is new in Today.",
   "cases": [
     {
       "name": "next week from 2026-03-09",
@@ -68,8 +68,8 @@
       "expected": "2027-01-04"
     },
     {
-      "name": "tasks per daypart, in the order given",
-      "op": "tasksByDaypart",
+      "name": "the tasks of the day and This Evening, in the order given; morning and afternoon are of the day",
+      "op": "todaySections",
       "input": {
         "tasks": [
           {
@@ -86,27 +86,40 @@
           },
           {
             "id": "0000000000000000000000T004",
-            "daypart": null
+            "daypart": "afternoon"
           },
           {
             "id": "0000000000000000000000T005",
             "daypart": "evening"
+          },
+          {
+            "id": "0000000000000000000000T006",
+            "daypart": null
           }
         ]
       },
       "expected": {
-        "none": [
+        "day": [
           "0000000000000000000000T002",
-          "0000000000000000000000T004"
+          "0000000000000000000000T003",
+          "0000000000000000000000T004",
+          "0000000000000000000000T006"
         ],
-        "morning": [
-          "0000000000000000000000T003"
-        ],
-        "afternoon": [],
         "evening": [
           "0000000000000000000000T001",
           "0000000000000000000000T005"
         ]
+      }
+    },
+    {
+      "name": "no tasks: two empty sections",
+      "op": "todaySections",
+      "input": {
+        "tasks": []
+      },
+      "expected": {
+        "day": [],
+        "evening": []
       }
     },
     {
@@ -447,164 +460,6 @@
         "00000000000000000000000C01:dinner:2026-03-10",
         "00000000000000000000000C01:flight:2026-03-10"
       ]
-    },
-    {
-      "name": "events per daypart",
-      "op": "eventsByDaypart",
-      "input": {
-        "events": [
-          {
-            "id": "00000000000000000000000C01:dinner:2026-03-10",
-            "calendarId": "00000000000000000000000C01",
-            "title": "dinner",
-            "location": null,
-            "allDay": false,
-            "startTime": "19:00",
-            "endTime": "21:00",
-            "start": "2026-03-10T00:00:00.000Z",
-            "end": "2026-03-10T00:00:00.000Z",
-            "startDate": "2026-03-10",
-            "endDate": "2026-03-10"
-          },
-          {
-            "id": "00000000000000000000000C01:standup:2026-03-10",
-            "calendarId": "00000000000000000000000C01",
-            "title": "standup",
-            "location": null,
-            "allDay": false,
-            "startTime": "09:00",
-            "endTime": "09:15",
-            "start": "2026-03-10T00:00:00.000Z",
-            "end": "2026-03-10T00:00:00.000Z",
-            "startDate": "2026-03-10",
-            "endDate": "2026-03-10"
-          },
-          {
-            "id": "00000000000000000000000C01:lunch:2026-03-10",
-            "calendarId": "00000000000000000000000C01",
-            "title": "lunch",
-            "location": null,
-            "allDay": false,
-            "startTime": "12:00",
-            "endTime": "13:00",
-            "start": "2026-03-10T00:00:00.000Z",
-            "end": "2026-03-10T00:00:00.000Z",
-            "startDate": "2026-03-10",
-            "endDate": "2026-03-10"
-          },
-          {
-            "id": "00000000000000000000000C01:holiday:2026-03-10",
-            "calendarId": "00000000000000000000000C01",
-            "title": "holiday",
-            "location": null,
-            "allDay": true,
-            "startTime": null,
-            "endTime": null,
-            "start": "2026-03-10T00:00:00.000Z",
-            "end": "2026-03-10T00:00:00.000Z",
-            "startDate": "2026-03-10",
-            "endDate": "2026-03-10"
-          },
-          {
-            "id": "00000000000000000000000C01:conference:2026-03-09",
-            "calendarId": "00000000000000000000000C01",
-            "title": "conference",
-            "location": null,
-            "allDay": true,
-            "startTime": null,
-            "endTime": null,
-            "start": "2026-03-09T00:00:00.000Z",
-            "end": "2026-03-11T00:00:00.000Z",
-            "startDate": "2026-03-09",
-            "endDate": "2026-03-11"
-          },
-          {
-            "id": "00000000000000000000000C01:night shift:2026-03-09",
-            "calendarId": "00000000000000000000000C01",
-            "title": "night shift",
-            "location": null,
-            "allDay": false,
-            "startTime": "22:00",
-            "endTime": "06:00",
-            "start": "2026-03-09T00:00:00.000Z",
-            "end": "2026-03-10T00:00:00.000Z",
-            "startDate": "2026-03-09",
-            "endDate": "2026-03-10"
-          },
-          {
-            "id": "00000000000000000000000C01:trip:2026-03-08",
-            "calendarId": "00000000000000000000000C01",
-            "title": "trip",
-            "location": null,
-            "allDay": false,
-            "startTime": "08:00",
-            "endTime": "20:00",
-            "start": "2026-03-08T00:00:00.000Z",
-            "end": "2026-03-12T00:00:00.000Z",
-            "startDate": "2026-03-08",
-            "endDate": "2026-03-12"
-          },
-          {
-            "id": "00000000000000000000000C01:flight:2026-03-10",
-            "calendarId": "00000000000000000000000C01",
-            "title": "flight",
-            "location": null,
-            "allDay": false,
-            "startTime": "23:30",
-            "endTime": "02:00",
-            "start": "2026-03-10T00:00:00.000Z",
-            "end": "2026-03-11T00:00:00.000Z",
-            "startDate": "2026-03-10",
-            "endDate": "2026-03-11"
-          },
-          {
-            "id": "00000000000000000000000C01:alpha:2026-03-10",
-            "calendarId": "00000000000000000000000C01",
-            "title": "alpha",
-            "location": null,
-            "allDay": false,
-            "startTime": "09:00",
-            "endTime": "10:00",
-            "start": "2026-03-10T00:00:00.000Z",
-            "end": "2026-03-10T00:00:00.000Z",
-            "startDate": "2026-03-10",
-            "endDate": "2026-03-10"
-          },
-          {
-            "id": "00000000000000000000000C01:tomorrow:2026-03-11",
-            "calendarId": "00000000000000000000000C01",
-            "title": "tomorrow",
-            "location": null,
-            "allDay": false,
-            "startTime": "09:00",
-            "endTime": "10:00",
-            "start": "2026-03-11T00:00:00.000Z",
-            "end": "2026-03-11T00:00:00.000Z",
-            "startDate": "2026-03-11",
-            "endDate": "2026-03-11"
-          }
-        ],
-        "date": "2026-03-10"
-      },
-      "expected": {
-        "none": [
-          "00000000000000000000000C01:conference:2026-03-09",
-          "00000000000000000000000C01:holiday:2026-03-10",
-          "00000000000000000000000C01:trip:2026-03-08",
-          "00000000000000000000000C01:night shift:2026-03-09"
-        ],
-        "morning": [
-          "00000000000000000000000C01:alpha:2026-03-10",
-          "00000000000000000000000C01:standup:2026-03-10"
-        ],
-        "afternoon": [
-          "00000000000000000000000C01:lunch:2026-03-10"
-        ],
-        "evening": [
-          "00000000000000000000000C01:dinner:2026-03-10",
-          "00000000000000000000000C01:flight:2026-03-10"
-        ]
-      }
     },
     {
       "name": "new in Today, seen on null",

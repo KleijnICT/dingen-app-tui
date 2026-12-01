@@ -16,41 +16,23 @@ pub fn next_week(today: &str) -> String {
     dates::add_days(today, days).unwrap_or_else(|| today.to_string())
 }
 
-/// Ids per group of Today, in the order given.
+/// The tasks of Today in their two sections, each in the order given
+/// (entities.md §6.2): `day`, the tasks of the day, and `evening`, This
+/// Evening. A stored `morning` or `afternoon` is in `day`.
 #[derive(Debug, Clone, Default, PartialEq)]
-pub struct ByDaypart {
-    pub none: Vec<String>,
-    pub morning: Vec<String>,
-    pub afternoon: Vec<String>,
+pub struct TodaySections {
+    pub day: Vec<String>,
     pub evening: Vec<String>,
 }
 
-impl ByDaypart {
-    fn push(&mut self, daypart: Option<&str>, id: String) {
-        match daypart {
-            Some("morning") => self.morning.push(id),
-            Some("afternoon") => self.afternoon.push(id),
-            Some("evening") => self.evening.push(id),
-            _ => self.none.push(id),
-        }
-    }
-
-    /// The group of a daypart (`None`: the group without one).
-    pub fn of(&self, daypart: Option<&str>) -> &[String] {
-        match daypart {
-            Some("morning") => &self.morning,
-            Some("afternoon") => &self.afternoon,
-            Some("evening") => &self.evening,
-            _ => &self.none,
-        }
-    }
-}
-
-/// Tasks (`(id, daypart)`) per daypart, in the order given.
-pub fn tasks_by_daypart<'a>(tasks: impl IntoIterator<Item = (&'a str, Option<&'a str>)>) -> ByDaypart {
-    let mut out = ByDaypart::default();
+/// Tasks (`(id, daypart)`) in the sections of Today, in the order given.
+pub fn today_sections<'a>(tasks: impl IntoIterator<Item = (&'a str, Option<&'a str>)>) -> TodaySections {
+    let mut out = TodaySections::default();
     for (id, daypart) in tasks {
-        out.push(daypart, id.to_string());
+        match misc::evening_only(daypart) {
+            Some(_) => out.evening.push(id.to_string()),
+            None => out.day.push(id.to_string()),
+        }
     }
     out
 }
@@ -149,20 +131,6 @@ pub fn events_on_day<'a>(events: &'a [Event], date: &str) -> Vec<&'a Event> {
             .then_with(|| a.id.cmp(&b.id))
     });
     on
-}
-
-/// The events of a day per daypart: under the daypart of their start time
-/// when they start that day, else without one.
-pub fn events_by_daypart(events: &[Event], date: &str) -> ByDaypart {
-    let mut out = ByDaypart::default();
-    for event in events_on_day(events, date) {
-        let start = match event_span(event, date) {
-            Span::Single | Span::First => event.start_time.as_deref(),
-            _ => None,
-        };
-        out.push(start.map(misc::daypart_of), event.id.clone());
-    }
-    out
 }
 
 /// The tasks new in Today: open, with a date `d` where `seen < d <= today`

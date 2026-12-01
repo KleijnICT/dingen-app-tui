@@ -244,7 +244,8 @@ impl Task {
             heading_id: opt_text(o, "headingId"),
             area_id: opt_text(o, "areaId"),
             when: When::read(o.get("when"), When::Inbox),
-            daypart: opt_text(o, "daypart"),
+            // Only the evening reads as a daypart (entities.md §6.1).
+            daypart: crate::misc::evening_only(opt_text(o, "daypart").as_deref()).map(str::to_string),
             duration: o.get("duration").and_then(Value::as_i64),
             reminder,
             deadline: opt_text(o, "deadline"),

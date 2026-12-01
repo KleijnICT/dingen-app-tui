@@ -193,10 +193,6 @@ fn sorted(v: &Value) -> Value {
     Value::Array(list)
 }
 
-fn by_daypart(groups: &today::ByDaypart) -> Value {
-    json!({ "none": groups.none, "morning": groups.morning, "afternoon": groups.afternoon, "evening": groups.evening })
-}
-
 fn events(v: &Value) -> Vec<today::Event> {
     v.as_array()
         .unwrap()
@@ -348,6 +344,7 @@ fn run(suite: &str, op: &str, i: &Value) -> Value {
                 "checklistByTask": checklists,
             })
         }
+        ("dayparts", "eveningOnly") => json!(misc::evening_only(opt_s(&i["daypart"]))),
         ("dayparts", "daypartOf") => json!(misc::daypart_of(s(&i["time"]))),
         ("dayparts", "startTime") => json!(misc::daypart_start(opt_s(&i["daypart"]))),
         ("duration", "format") => json!(misc::format_duration(int(&i["minutes"]), s(&i["hourUnit"]))),
@@ -453,10 +450,10 @@ fn run(suite: &str, op: &str, i: &Value) -> Value {
             }
         }
         ("today", "nextWeek") => json!(today::next_week(s(&i["today"]))),
-        ("today", "tasksByDaypart") => {
+        ("today", "todaySections") => {
             let tasks = i["tasks"].as_array().unwrap();
-            let groups = today::tasks_by_daypart(tasks.iter().map(|t| (s(&t["id"]), opt_s(&t["daypart"]))));
-            by_daypart(&groups)
+            let sections = today::today_sections(tasks.iter().map(|t| (s(&t["id"]), opt_s(&t["daypart"]))));
+            json!({ "day": sections.day, "evening": sections.evening })
         }
         ("today", "eventSpan") => {
             json!(today::event_span(&today::Event::read(&i["event"]).unwrap(), s(&i["date"])).name())
@@ -467,9 +464,6 @@ fn run(suite: &str, op: &str, i: &Value) -> Value {
                 .iter()
                 .map(|e| e.id.clone())
                 .collect::<Vec<_>>())
-        }
-        ("today", "eventsByDaypart") => {
-            by_daypart(&today::events_by_daypart(&events(&i["events"]), s(&i["date"])))
         }
         ("today", "newInToday") => {
             let set_on: HashMap<String, Option<String>> = serde_json::from_value(i["setOn"].clone()).unwrap();

@@ -1,6 +1,6 @@
 {
   "suite": "repeat",
-  "version": 4,
+  "version": 5,
   "description": "Repeat rules: which dates fit, and the next occurrence.",
   "cases": [
     {

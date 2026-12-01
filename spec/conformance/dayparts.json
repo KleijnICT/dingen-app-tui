@@ -1,15 +1,47 @@
 {
   "suite": "dayparts",
-  "version": 4,
-  "description": "Parts of the day.",
+  "version": 5,
+  "description": "The evening, the one part of the day; morning and afternoon read as none.",
   "cases": [
+    {
+      "name": "morning reads as none",
+      "op": "eveningOnly",
+      "input": {
+        "daypart": "morning"
+      },
+      "expected": null
+    },
+    {
+      "name": "afternoon reads as none",
+      "op": "eveningOnly",
+      "input": {
+        "daypart": "afternoon"
+      },
+      "expected": null
+    },
+    {
+      "name": "evening reads as evening",
+      "op": "eveningOnly",
+      "input": {
+        "daypart": "evening"
+      },
+      "expected": "evening"
+    },
+    {
+      "name": "no daypart reads as none",
+      "op": "eveningOnly",
+      "input": {
+        "daypart": null
+      },
+      "expected": null
+    },
     {
       "name": "the daypart of 00:00",
       "op": "daypartOf",
       "input": {
         "time": "00:00"
       },
-      "expected": "morning"
+      "expected": null
     },
     {
       "name": "the daypart of 08:59",
@@ -17,7 +49,7 @@
       "input": {
         "time": "08:59"
       },
-      "expected": "morning"
+      "expected": null
     },
     {
       "name": "the daypart of 11:59",
@@ -25,7 +57,7 @@
       "input": {
         "time": "11:59"
       },
-      "expected": "morning"
+      "expected": null
     },
     {
       "name": "the daypart of 12:00",
@@ -33,7 +65,7 @@
       "input": {
         "time": "12:00"
       },
-      "expected": "afternoon"
+      "expected": null
     },
     {
       "name": "the daypart of 13:30",
@@ -41,7 +73,7 @@
       "input": {
         "time": "13:30"
       },
-      "expected": "afternoon"
+      "expected": null
     },
     {
       "name": "the daypart of 17:59",
@@ -49,7 +81,7 @@
       "input": {
         "time": "17:59"
       },
-      "expected": "afternoon"
+      "expected": null
     },
     {
       "name": "the daypart of 18:00",
@@ -81,7 +113,7 @@
       "input": {
         "daypart": "afternoon"
       },
-      "expected": "13:00"
+      "expected": "09:00"
     },
     {
       "name": "the start of evening",

@@ -5,23 +5,24 @@ use crate::model::Task;
 use serde_json::{json, Map, Value};
 use std::collections::BTreeMap;
 
-/// The part of the day a time falls in.
-pub fn daypart_of(time: &str) -> &'static str {
-    if time < "12:00" {
-        "morning"
-    } else if time < "18:00" {
-        "afternoon"
-    } else {
-        "evening"
-    }
+/// A stored daypart as it reads (entities.md §6.1): the evening is the only
+/// daypart; `morning` and `afternoon`, written by older clients, read as none.
+pub fn evening_only(daypart: Option<&str>) -> Option<&'static str> {
+    (daypart == Some("evening")).then_some("evening")
 }
 
-/// The suggested reminder time for a daypart.
+/// The daypart of a time of day, for input that still has one (old files
+/// and tools): the evening from 18:00, else none.
+pub fn daypart_of(time: &str) -> Option<&'static str> {
+    (time >= "18:00").then_some("evening")
+}
+
+/// The suggested time for a new reminder: 19:00 for an evening task, else
+/// 09:00. An existing reminder keeps its own exact time.
 pub fn daypart_start(daypart: Option<&str>) -> &'static str {
-    match daypart {
-        Some("afternoon") => "13:00",
-        Some("evening") => "19:00",
-        _ => "09:00",
+    match evening_only(daypart) {
+        Some(_) => "19:00",
+        None => "09:00",
     }
 }
 

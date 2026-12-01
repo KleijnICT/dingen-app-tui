@@ -145,8 +145,22 @@ fn copy_fields(from: &Obj, names: &[&str]) -> Obj {
         .collect()
 }
 
+/// A client writes only `evening` or `null` as a task's daypart
+/// (entities.md §6.1): a `morning` or `afternoon` from a copy, a template or a
+/// caller becomes `null`.
+fn evening_only(entity_type: &str, mut fields: Obj) -> Obj {
+    if entity_type == "task" {
+        if let Some(daypart) = fields.get_mut("daypart") {
+            let read = crate::misc::evening_only(daypart.as_str());
+            *daypart = json!(read);
+        }
+    }
+    fields
+}
+
 impl Run<'_> {
     fn change(&mut self, entity_type: &str, entity_id: &str, fields: Obj) {
+        let fields = evening_only(entity_type, fields);
         if !fields.is_empty() {
             self.writes.push(Write::Change {
                 entity_type: entity_type.into(),
@@ -157,6 +171,7 @@ impl Run<'_> {
     }
 
     fn create(&mut self, entity_type: &str, fields: Obj) -> String {
+        let fields = evening_only(entity_type, fields);
         let id = (self.new_id)();
         if let Some(entity) = entities::new_entity(entity_type, &id, self.now, &fields) {
             self.writes.push(Write::Create {
