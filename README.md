@@ -41,6 +41,34 @@ strict entity shapes, a replica in SQLite (records, queue, cursor) with the
 client algorithm of the protocol, and the HTTP client for signing in and
 syncing.
 
+### Tags of the core
+
+Apps pin the core to a git tag (dingen-app-linux: `tag = "core-v…"` in its
+`Cargo.toml`), so every build of an app version uses the same core. Tag a
+commit only when its tests and the conformance set are green, and never
+move a tag.
+
+From 1.0.0 the tags follow the feature set (decided 2 December 2026):
+`core-v<major>.<minor>.<bugfix>`.
+
+- `major.minor` is the same as Dingen's feature set: `core-v1.1.x` holds the
+  rules of Dingen 1.1 (the spec and conformance set of that feature set).
+- The last number counts the core's own fixes, independent of the apps that
+  use it: `core-v1.0.0`, `core-v1.0.1`, `core-v1.1.0`. A fix-only release of
+  an app may pin a newer `core-v1.0.x`; a new minor of the core goes with
+  the apps' new minor.
+- The versioning rules of all products are in `CONTRIBUTING.md` of
+  [dingen-app](https://github.com/KleijnICT/dingen-app).
+
+Before 1.0.0 the tags named the Dingen version whose rules they held
+(`core-v1.0.0-beta.4`, `core-v1.0.0-beta.4.1`, `core-v1.0.0-beta.5`);
+rc.1 gets `core-v1.0.0-rc.1` if the core changes for it.
+
+```sh
+git tag -a core-v1.0.1 -m "dingen-core 1.0.1: <what it fixes>"
+git push origin core-v1.0.1
+```
+
 ## Rules
 
 - Data goes only through the sync protocol (version 4). Signing in, account,
