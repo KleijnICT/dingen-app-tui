@@ -1,5 +1,6 @@
 {
-  "version": 5,
+  "version": 7,
+  "featureSet": "1.0",
   "syncProtocol": 4,
   "suites": [
     {
@@ -65,7 +66,7 @@
     {
       "suite": "actions",
       "file": "actions.json",
-      "cases": 99
+      "cases": 109
     },
     {
       "suite": "review",

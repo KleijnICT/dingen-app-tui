@@ -1,6 +1,6 @@
 {
   "suite": "today",
-  "version": 5,
+  "version": 7,
   "description": "Today's layout: the events of the day, the tasks of the day and This Evening; Next week, and what is new in Today.",
   "cases": [
     {

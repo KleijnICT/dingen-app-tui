@@ -1,6 +1,6 @@
 {
   "suite": "reminders",
-  "version": 5,
+  "version": 7,
   "description": "When a reminder is due.",
   "cases": [
     {

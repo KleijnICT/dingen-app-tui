@@ -4,8 +4,10 @@ Operations with their input and the output of the reference implementation
 (`@dingen/core`). A client in another language runs every case against its
 own code and compares the result.
 
-- `manifest.json` lists the suites and the `version` of the set. The version
-  goes up with every change to these files.
+- `manifest.json` lists the suites, the `version` of the set and the
+  `featureSet` it describes (`<major>.<minor>` of the product version, see
+  [../README.md](../README.md#versions)). The version goes up with every
+  change to these files; the feature set with every new minor.
 - Each suite is one file: `{ "suite", "version", "description", "cases" }`.
 - A case is `{ "name", "op", "input", "expected" }`. `op` says which
   operation to run; the tables below say what each one means.
