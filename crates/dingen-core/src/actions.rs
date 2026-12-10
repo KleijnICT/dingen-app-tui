@@ -357,9 +357,16 @@ impl Run<'_> {
             return;
         };
         let id = template.id.clone();
+        // A `when` without a date clears the instance's daypart and reminder
+        // (there is no day for them), but the series keeps its own: later
+        // instances that do get a date start with them (entities.md §9).
+        let keeps_schedule = fields
+            .get("when")
+            .is_some_and(|w| w.get("kind") != Some(&json!("date")));
         let shared: Obj = fields
             .iter()
             .filter(|(k, _)| MIRRORED.contains(&k.as_str()))
+            .filter(|(k, _)| !(keeps_schedule && (k.as_str() == "daypart" || k.as_str() == "reminder")))
             .map(|(k, v)| (k.clone(), v.clone()))
             .collect();
         self.change("task", &id, shared);
@@ -417,7 +424,9 @@ impl Run<'_> {
                 if !is_date && task.reminder.is_some() {
                     fields.insert("reminder".into(), Value::Null);
                 }
-                self.change("task", &task.id, fields);
+                // An open instance takes its series along (entities.md §9).
+                self.change("task", &task.id, fields.clone());
+                self.mirror(task, &fields);
                 return;
             }
             MoveTarget::None => {

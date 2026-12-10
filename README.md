@@ -18,8 +18,8 @@ free of terminal code.
 
 ## The core
 
-`dingen-core` passes **version 5** of the conformance test set (sync
-protocol 4): all 655 cases in 17 suites. A copy of the set is in
+`dingen-core` passes **version 7** of the conformance test set (sync
+protocol 4): all 665 cases in 17 suites. A copy of the set is in
 `spec/conformance`; refresh it with `scripts/update-spec.sh` and raise
 `CONFORMANCE_VERSION` in `crates/dingen-core/src/lib.rs` when it changes.
 
