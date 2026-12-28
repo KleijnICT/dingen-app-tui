@@ -148,3 +148,56 @@ fn the_profile_and_the_clock_come_back_when_the_file_is_opened_again() {
     assert!(later > ts, "the clock goes on after the stored timestamps");
     let _ = std::fs::remove_dir_all(file.parent().unwrap());
 }
+
+#[test]
+fn the_export_of_a_local_profile_has_its_live_records_and_one_personal_space() {
+    let mut replica = Replica::in_memory().unwrap();
+    let profile = replica.make_local().unwrap();
+    replica.write(&[new_task("Exported")]).unwrap();
+    let area = "01M83XJA6GPT2FAVXC6RP7S4X4";
+    replica
+        .write(&[Write::Create {
+            entity_type: "area".into(),
+            entity: entities::new_entity(
+                "area",
+                area,
+                "2026-03-10T09:00:00.000Z",
+                &fields(json!({ "title": "Home" })),
+            )
+            .unwrap(),
+        }])
+        .unwrap();
+    replica
+        .write(&[Write::Change {
+            entity_type: "area".into(),
+            entity_id: area.into(),
+            fields: fields(json!({ "deleted": true })),
+        }])
+        .unwrap();
+    let file = replica
+        .export_local("1.0.0-rc.5", "2026-12-28T10:00:00.000Z")
+        .unwrap()
+        .to_json();
+    assert_eq!(
+        file["spaces"],
+        json!([{ "id": profile.space_id, "kind": "personal" }])
+    );
+    assert_eq!(file["entities"]["area"], json!([]), "a tombstone is not exported");
+    let task = &file["entities"]["task"][0];
+    assert_eq!(task["id"], json!(TASK));
+    assert_eq!(task["spaceId"], json!(profile.space_id));
+    assert_eq!(task["data"]["title"], json!("Exported"));
+    let record = &replica.records().unwrap()[1].0;
+    assert_eq!(task["fieldTs"], json!(record.field_ts));
+    // The local user id is in no entity and not in the file.
+    assert!(!file.to_string().contains(&profile.user_id));
+}
+
+#[test]
+fn a_replica_of_an_account_is_not_exported_here() {
+    let replica = Replica::in_memory().unwrap();
+    assert!(matches!(
+        replica.export_local("1.0.0-rc.5", "2026-12-28T10:00:00.000Z"),
+        Err(ReplicaError::NotLocal)
+    ));
+}

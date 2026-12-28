@@ -6,6 +6,7 @@
 
 pub mod actions;
 pub mod api;
+pub mod backup;
 pub mod dates;
 pub mod entities;
 pub mod hlc;

@@ -34,6 +34,8 @@ pub enum ReplicaError {
     /// Only a new, empty replica can become a local profile; one with
     /// records or a cursor belongs to an account.
     NotEmpty,
+    /// Asked of a replica that belongs to an account, not a local profile.
+    NotLocal,
 }
 
 impl std::fmt::Display for ReplicaError {
@@ -44,6 +46,7 @@ impl std::fmt::Display for ReplicaError {
             ReplicaError::InvalidBatch(_) => write!(f, "the server refused the changes as malformed"),
             ReplicaError::NoServer => write!(f, "this profile has no server"),
             ReplicaError::NotEmpty => write!(f, "the replica already holds an account's data"),
+            ReplicaError::NotLocal => write!(f, "this replica belongs to an account on a server"),
         }
     }
 }
