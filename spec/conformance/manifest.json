@@ -1,5 +1,5 @@
 {
-  "version": 8,
+  "version": 9,
   "featureSet": "1.0",
   "syncProtocol": 4,
   "suites": [
@@ -82,6 +82,11 @@
       "suite": "tag-tree",
       "file": "tag-tree.json",
       "cases": 16
+    },
+    {
+      "suite": "backup",
+      "file": "backup.json",
+      "cases": 17
     },
     {
       "suite": "search",

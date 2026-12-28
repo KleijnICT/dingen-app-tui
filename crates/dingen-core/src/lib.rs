@@ -6,10 +6,12 @@
 
 pub mod actions;
 pub mod api;
+pub mod backup;
 pub mod dates;
 pub mod entities;
 pub mod hlc;
 pub mod ids;
+pub mod link;
 pub mod misc;
 pub mod model;
 pub mod order;
@@ -28,4 +30,4 @@ pub const SYNC_PROTOCOL: u32 = 4;
 
 /// The version of the conformance test set this crate passes
 /// (`spec/conformance/manifest.json`).
-pub const CONFORMANCE_VERSION: u32 = 8;
+pub const CONFORMANCE_VERSION: u32 = 9;

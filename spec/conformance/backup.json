@@ -1,0 +1,4974 @@
+{
+  "suite": "backup",
+  "version": 9,
+  "description": "A back-up in a file without a server, the file that links a replica to an account, and new ids for a copy (standalone.md §4, §5, §7).",
+  "cases": [
+    {
+      "name": "a stand-alone replica: its live records, sorted, one personal space",
+      "op": "exportFile",
+      "input": {
+        "records": [
+          {
+            "entityType": "task",
+            "id": "0000000000000000000000T002",
+            "spaceId": "01MAZ0000000000000000LOCAL",
+            "data": {
+              "id": "0000000000000000000000T002",
+              "createdAt": "2026-01-05T08:00:00.000Z",
+              "deleted": false,
+              "notes": "",
+              "status": "open",
+              "projectId": null,
+              "headingId": null,
+              "areaId": "0000000000000000000000A001",
+              "when": {
+                "kind": "anytime"
+              },
+              "daypart": null,
+              "duration": null,
+              "reminder": null,
+              "deadline": null,
+              "tagIds": [],
+              "repeat": null,
+              "templateId": null,
+              "order": "a2",
+              "todayOrder": null,
+              "completedAt": null,
+              "assigneeId": null,
+              "title": "Task 2"
+            },
+            "fieldTs": {
+              "createdAt": "001796115720000:00000:DEVICE",
+              "deleted": "001796115720000:00000:DEVICE",
+              "notes": "001796115720000:00000:DEVICE",
+              "status": "001796115720000:00000:DEVICE",
+              "projectId": "001796115720000:00000:DEVICE",
+              "headingId": "001796115720000:00000:DEVICE",
+              "areaId": "001796115720000:00000:DEVICE",
+              "when": "001796115720000:00000:DEVICE",
+              "daypart": "001796115720000:00000:DEVICE",
+              "duration": "001796115720000:00000:DEVICE",
+              "reminder": "001796115720000:00000:DEVICE",
+              "deadline": "001796115720000:00000:DEVICE",
+              "tagIds": "001796115720000:00000:DEVICE",
+              "repeat": "001796115720000:00000:DEVICE",
+              "templateId": "001796115720000:00000:DEVICE",
+              "order": "001796115720000:00000:DEVICE",
+              "todayOrder": "001796115720000:00000:DEVICE",
+              "completedAt": "001796115720000:00000:DEVICE",
+              "assigneeId": "001796115720000:00000:DEVICE",
+              "title": "001796115720000:00000:DEVICE"
+            }
+          },
+          {
+            "entityType": "area",
+            "id": "0000000000000000000000A001",
+            "spaceId": "01MAZ0000000000000000LOCAL",
+            "data": {
+              "id": "0000000000000000000000A001",
+              "createdAt": "2026-01-05T08:00:00.000Z",
+              "deleted": false,
+              "order": "a1",
+              "icon": null,
+              "color": null,
+              "reviewedAt": null,
+              "reviewEvery": null,
+              "title": "Area 1"
+            },
+            "fieldTs": {
+              "createdAt": "001796115660000:00000:DEVICE",
+              "deleted": "001796115660000:00000:DEVICE",
+              "order": "001796115660000:00000:DEVICE",
+              "icon": "001796115660000:00000:DEVICE",
+              "color": "001796115660000:00000:DEVICE",
+              "reviewedAt": "001796115660000:00000:DEVICE",
+              "reviewEvery": "001796115660000:00000:DEVICE",
+              "title": "001796115660000:00000:DEVICE"
+            }
+          },
+          {
+            "entityType": "task",
+            "id": "0000000000000000000000T001",
+            "spaceId": "01MAZ0000000000000000LOCAL",
+            "data": {
+              "id": "0000000000000000000000T001",
+              "createdAt": "2026-01-05T08:00:00.000Z",
+              "deleted": true,
+              "notes": "",
+              "status": "open",
+              "projectId": null,
+              "headingId": null,
+              "areaId": null,
+              "when": {
+                "kind": "inbox"
+              },
+              "daypart": null,
+              "duration": null,
+              "reminder": null,
+              "deadline": null,
+              "tagIds": [],
+              "repeat": null,
+              "templateId": null,
+              "order": "a1",
+              "todayOrder": null,
+              "completedAt": null,
+              "assigneeId": null,
+              "title": "Task 1"
+            },
+            "fieldTs": {
+              "createdAt": "001796115780000:00000:DEVICE",
+              "deleted": "001796115780000:00000:DEVICE",
+              "notes": "001796115780000:00000:DEVICE",
+              "status": "001796115780000:00000:DEVICE",
+              "projectId": "001796115780000:00000:DEVICE",
+              "headingId": "001796115780000:00000:DEVICE",
+              "areaId": "001796115780000:00000:DEVICE",
+              "when": "001796115780000:00000:DEVICE",
+              "daypart": "001796115780000:00000:DEVICE",
+              "duration": "001796115780000:00000:DEVICE",
+              "reminder": "001796115780000:00000:DEVICE",
+              "deadline": "001796115780000:00000:DEVICE",
+              "tagIds": "001796115780000:00000:DEVICE",
+              "repeat": "001796115780000:00000:DEVICE",
+              "templateId": "001796115780000:00000:DEVICE",
+              "order": "001796115780000:00000:DEVICE",
+              "todayOrder": "001796115780000:00000:DEVICE",
+              "completedAt": "001796115780000:00000:DEVICE",
+              "assigneeId": "001796115780000:00000:DEVICE",
+              "title": "001796115780000:00000:DEVICE"
+            }
+          },
+          {
+            "entityType": "tag",
+            "id": "0000000000000000000000G001",
+            "spaceId": "01MAZ0000000000000000LOCAL",
+            "data": {
+              "id": "0000000000000000000000G001",
+              "createdAt": "2026-01-05T08:00:00.000Z",
+              "deleted": false,
+              "parentId": null,
+              "order": "a1",
+              "title": "tag 1"
+            },
+            "fieldTs": {
+              "createdAt": "001796115660000:00000:DEVICE",
+              "deleted": "001796115660000:00000:DEVICE",
+              "parentId": "001796115660000:00000:DEVICE",
+              "order": "001796115660000:00000:DEVICE",
+              "title": "001796115660000:00000:DEVICE"
+            }
+          },
+          {
+            "entityType": "project",
+            "id": "0000000000000000000000P001",
+            "spaceId": "01MAZ0000000000000000LOCAL",
+            "data": {
+              "id": "0000000000000000000000P001",
+              "createdAt": "2026-01-05T08:00:00.000Z",
+              "deleted": false,
+              "notes": "",
+              "areaId": "0000000000000000000000A001",
+              "status": "open",
+              "when": {
+                "kind": "anytime"
+              },
+              "deadline": null,
+              "tagIds": [],
+              "order": "a1",
+              "completedAt": null,
+              "reviewedAt": null,
+              "reviewEvery": null,
+              "title": "Project 1"
+            },
+            "fieldTs": {
+              "createdAt": "001796115660000:00000:DEVICE",
+              "deleted": "001796115660000:00000:DEVICE",
+              "notes": "001796115660000:00000:DEVICE",
+              "areaId": "001796115660000:00000:DEVICE",
+              "status": "001796115660000:00000:DEVICE",
+              "when": "001796115660000:00000:DEVICE",
+              "deadline": "001796115660000:00000:DEVICE",
+              "tagIds": "001796115660000:00000:DEVICE",
+              "order": "001796115660000:00000:DEVICE",
+              "completedAt": "001796115660000:00000:DEVICE",
+              "reviewedAt": "001796115660000:00000:DEVICE",
+              "reviewEvery": "001796115660000:00000:DEVICE",
+              "title": "001796115660000:00000:DEVICE"
+            }
+          },
+          {
+            "entityType": "heading",
+            "id": "0000000000000000000000H001",
+            "spaceId": "01MAZ0000000000000000LOCAL",
+            "data": {
+              "id": "0000000000000000000000H001",
+              "createdAt": "2026-01-05T08:00:00.000Z",
+              "deleted": false,
+              "order": "a1",
+              "title": "Heading 1",
+              "projectId": "0000000000000000000000P001"
+            },
+            "fieldTs": {
+              "createdAt": "001796115660000:00000:DEVICE",
+              "deleted": "001796115660000:00000:DEVICE",
+              "order": "001796115660000:00000:DEVICE",
+              "title": "001796115660000:00000:DEVICE",
+              "projectId": "001796115660000:00000:DEVICE"
+            }
+          },
+          {
+            "entityType": "checklistItem",
+            "id": "0000000000000000000000C001",
+            "spaceId": "01MAZ0000000000000000LOCAL",
+            "data": {
+              "id": "0000000000000000000000C001",
+              "createdAt": "2026-01-05T08:00:00.000Z",
+              "deleted": false,
+              "done": false,
+              "order": "a1",
+              "title": "Item 1",
+              "taskId": "0000000000000000000000T002"
+            },
+            "fieldTs": {
+              "createdAt": "001796115720000:00000:DEVICE",
+              "deleted": "001796115720000:00000:DEVICE",
+              "done": "001796115720000:00000:DEVICE",
+              "order": "001796115720000:00000:DEVICE",
+              "title": "001796115720000:00000:DEVICE",
+              "taskId": "001796115720000:00000:DEVICE"
+            }
+          }
+        ],
+        "appVersion": "1.0.0",
+        "exportedAt": "2026-12-02T10:00:00.000Z",
+        "spaces": [
+          {
+            "id": "01MAZ0000000000000000LOCAL",
+            "kind": "personal"
+          }
+        ]
+      },
+      "expected": {
+        "format": "dingen-export",
+        "version": 3,
+        "appVersion": "1.0.0",
+        "exportedAt": "2026-12-02T10:00:00.000Z",
+        "spaces": [
+          {
+            "id": "01MAZ0000000000000000LOCAL",
+            "kind": "personal"
+          }
+        ],
+        "entities": {
+          "area": [
+            {
+              "id": "0000000000000000000000A001",
+              "spaceId": "01MAZ0000000000000000LOCAL",
+              "data": {
+                "id": "0000000000000000000000A001",
+                "createdAt": "2026-01-05T08:00:00.000Z",
+                "deleted": false,
+                "order": "a1",
+                "icon": null,
+                "color": null,
+                "reviewedAt": null,
+                "reviewEvery": null,
+                "title": "Area 1"
+              },
+              "fieldTs": {
+                "createdAt": "001796115660000:00000:DEVICE",
+                "deleted": "001796115660000:00000:DEVICE",
+                "order": "001796115660000:00000:DEVICE",
+                "icon": "001796115660000:00000:DEVICE",
+                "color": "001796115660000:00000:DEVICE",
+                "reviewedAt": "001796115660000:00000:DEVICE",
+                "reviewEvery": "001796115660000:00000:DEVICE",
+                "title": "001796115660000:00000:DEVICE"
+              }
+            }
+          ],
+          "project": [
+            {
+              "id": "0000000000000000000000P001",
+              "spaceId": "01MAZ0000000000000000LOCAL",
+              "data": {
+                "id": "0000000000000000000000P001",
+                "createdAt": "2026-01-05T08:00:00.000Z",
+                "deleted": false,
+                "notes": "",
+                "areaId": "0000000000000000000000A001",
+                "status": "open",
+                "when": {
+                  "kind": "anytime"
+                },
+                "deadline": null,
+                "tagIds": [],
+                "order": "a1",
+                "completedAt": null,
+                "reviewedAt": null,
+                "reviewEvery": null,
+                "title": "Project 1"
+              },
+              "fieldTs": {
+                "createdAt": "001796115660000:00000:DEVICE",
+                "deleted": "001796115660000:00000:DEVICE",
+                "notes": "001796115660000:00000:DEVICE",
+                "areaId": "001796115660000:00000:DEVICE",
+                "status": "001796115660000:00000:DEVICE",
+                "when": "001796115660000:00000:DEVICE",
+                "deadline": "001796115660000:00000:DEVICE",
+                "tagIds": "001796115660000:00000:DEVICE",
+                "order": "001796115660000:00000:DEVICE",
+                "completedAt": "001796115660000:00000:DEVICE",
+                "reviewedAt": "001796115660000:00000:DEVICE",
+                "reviewEvery": "001796115660000:00000:DEVICE",
+                "title": "001796115660000:00000:DEVICE"
+              }
+            }
+          ],
+          "heading": [
+            {
+              "id": "0000000000000000000000H001",
+              "spaceId": "01MAZ0000000000000000LOCAL",
+              "data": {
+                "id": "0000000000000000000000H001",
+                "createdAt": "2026-01-05T08:00:00.000Z",
+                "deleted": false,
+                "order": "a1",
+                "title": "Heading 1",
+                "projectId": "0000000000000000000000P001"
+              },
+              "fieldTs": {
+                "createdAt": "001796115660000:00000:DEVICE",
+                "deleted": "001796115660000:00000:DEVICE",
+                "order": "001796115660000:00000:DEVICE",
+                "title": "001796115660000:00000:DEVICE",
+                "projectId": "001796115660000:00000:DEVICE"
+              }
+            }
+          ],
+          "task": [
+            {
+              "id": "0000000000000000000000T002",
+              "spaceId": "01MAZ0000000000000000LOCAL",
+              "data": {
+                "id": "0000000000000000000000T002",
+                "createdAt": "2026-01-05T08:00:00.000Z",
+                "deleted": false,
+                "notes": "",
+                "status": "open",
+                "projectId": null,
+                "headingId": null,
+                "areaId": "0000000000000000000000A001",
+                "when": {
+                  "kind": "anytime"
+                },
+                "daypart": null,
+                "duration": null,
+                "reminder": null,
+                "deadline": null,
+                "tagIds": [],
+                "repeat": null,
+                "templateId": null,
+                "order": "a2",
+                "todayOrder": null,
+                "completedAt": null,
+                "assigneeId": null,
+                "title": "Task 2"
+              },
+              "fieldTs": {
+                "createdAt": "001796115720000:00000:DEVICE",
+                "deleted": "001796115720000:00000:DEVICE",
+                "notes": "001796115720000:00000:DEVICE",
+                "status": "001796115720000:00000:DEVICE",
+                "projectId": "001796115720000:00000:DEVICE",
+                "headingId": "001796115720000:00000:DEVICE",
+                "areaId": "001796115720000:00000:DEVICE",
+                "when": "001796115720000:00000:DEVICE",
+                "daypart": "001796115720000:00000:DEVICE",
+                "duration": "001796115720000:00000:DEVICE",
+                "reminder": "001796115720000:00000:DEVICE",
+                "deadline": "001796115720000:00000:DEVICE",
+                "tagIds": "001796115720000:00000:DEVICE",
+                "repeat": "001796115720000:00000:DEVICE",
+                "templateId": "001796115720000:00000:DEVICE",
+                "order": "001796115720000:00000:DEVICE",
+                "todayOrder": "001796115720000:00000:DEVICE",
+                "completedAt": "001796115720000:00000:DEVICE",
+                "assigneeId": "001796115720000:00000:DEVICE",
+                "title": "001796115720000:00000:DEVICE"
+              }
+            }
+          ],
+          "checklistItem": [
+            {
+              "id": "0000000000000000000000C001",
+              "spaceId": "01MAZ0000000000000000LOCAL",
+              "data": {
+                "id": "0000000000000000000000C001",
+                "createdAt": "2026-01-05T08:00:00.000Z",
+                "deleted": false,
+                "done": false,
+                "order": "a1",
+                "title": "Item 1",
+                "taskId": "0000000000000000000000T002"
+              },
+              "fieldTs": {
+                "createdAt": "001796115720000:00000:DEVICE",
+                "deleted": "001796115720000:00000:DEVICE",
+                "done": "001796115720000:00000:DEVICE",
+                "order": "001796115720000:00000:DEVICE",
+                "title": "001796115720000:00000:DEVICE",
+                "taskId": "001796115720000:00000:DEVICE"
+              }
+            }
+          ],
+          "tag": [
+            {
+              "id": "0000000000000000000000G001",
+              "spaceId": "01MAZ0000000000000000LOCAL",
+              "data": {
+                "id": "0000000000000000000000G001",
+                "createdAt": "2026-01-05T08:00:00.000Z",
+                "deleted": false,
+                "parentId": null,
+                "order": "a1",
+                "title": "tag 1"
+              },
+              "fieldTs": {
+                "createdAt": "001796115660000:00000:DEVICE",
+                "deleted": "001796115660000:00000:DEVICE",
+                "parentId": "001796115660000:00000:DEVICE",
+                "order": "001796115660000:00000:DEVICE",
+                "title": "001796115660000:00000:DEVICE"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "a linked replica: the personal space first, then the shared spaces it owns; others left out",
+      "op": "exportFile",
+      "input": {
+        "records": [
+          {
+            "entityType": "task",
+            "id": "0000000000000000000000T001",
+            "spaceId": "01MAZ0000000000000000LOCAL",
+            "data": {
+              "id": "0000000000000000000000T001",
+              "createdAt": "2026-01-05T08:00:00.000Z",
+              "deleted": false,
+              "notes": "",
+              "status": "open",
+              "projectId": null,
+              "headingId": null,
+              "areaId": null,
+              "when": {
+                "kind": "inbox"
+              },
+              "daypart": null,
+              "duration": null,
+              "reminder": null,
+              "deadline": null,
+              "tagIds": [],
+              "repeat": null,
+              "templateId": null,
+              "order": "a1",
+              "todayOrder": null,
+              "completedAt": null,
+              "assigneeId": null,
+              "title": "Task 1"
+            },
+            "fieldTs": {
+              "createdAt": "001796115660000:00000:DEVICE",
+              "deleted": "001796115660000:00000:DEVICE",
+              "notes": "001796115660000:00000:DEVICE",
+              "status": "001796115660000:00000:DEVICE",
+              "projectId": "001796115660000:00000:DEVICE",
+              "headingId": "001796115660000:00000:DEVICE",
+              "areaId": "001796115660000:00000:DEVICE",
+              "when": "001796115660000:00000:DEVICE",
+              "daypart": "001796115660000:00000:DEVICE",
+              "duration": "001796115660000:00000:DEVICE",
+              "reminder": "001796115660000:00000:DEVICE",
+              "deadline": "001796115660000:00000:DEVICE",
+              "tagIds": "001796115660000:00000:DEVICE",
+              "repeat": "001796115660000:00000:DEVICE",
+              "templateId": "001796115660000:00000:DEVICE",
+              "order": "001796115660000:00000:DEVICE",
+              "todayOrder": "001796115660000:00000:DEVICE",
+              "completedAt": "001796115660000:00000:DEVICE",
+              "assigneeId": "001796115660000:00000:DEVICE",
+              "title": "001796115660000:00000:DEVICE"
+            }
+          },
+          {
+            "entityType": "task",
+            "id": "0000000000000000000000T002",
+            "spaceId": "01MAZ000000000000000SHARED",
+            "data": {
+              "id": "0000000000000000000000T002",
+              "createdAt": "2026-01-05T08:00:00.000Z",
+              "deleted": false,
+              "notes": "",
+              "status": "open",
+              "projectId": null,
+              "headingId": null,
+              "areaId": null,
+              "when": {
+                "kind": "inbox"
+              },
+              "daypart": null,
+              "duration": null,
+              "reminder": null,
+              "deadline": null,
+              "tagIds": [],
+              "repeat": null,
+              "templateId": null,
+              "order": "a2",
+              "todayOrder": null,
+              "completedAt": null,
+              "assigneeId": null,
+              "title": "Task 2"
+            },
+            "fieldTs": {
+              "createdAt": "001796115660000:00000:DEVICE",
+              "deleted": "001796115660000:00000:DEVICE",
+              "notes": "001796115660000:00000:DEVICE",
+              "status": "001796115660000:00000:DEVICE",
+              "projectId": "001796115660000:00000:DEVICE",
+              "headingId": "001796115660000:00000:DEVICE",
+              "areaId": "001796115660000:00000:DEVICE",
+              "when": "001796115660000:00000:DEVICE",
+              "daypart": "001796115660000:00000:DEVICE",
+              "duration": "001796115660000:00000:DEVICE",
+              "reminder": "001796115660000:00000:DEVICE",
+              "deadline": "001796115660000:00000:DEVICE",
+              "tagIds": "001796115660000:00000:DEVICE",
+              "repeat": "001796115660000:00000:DEVICE",
+              "templateId": "001796115660000:00000:DEVICE",
+              "order": "001796115660000:00000:DEVICE",
+              "todayOrder": "001796115660000:00000:DEVICE",
+              "completedAt": "001796115660000:00000:DEVICE",
+              "assigneeId": "001796115660000:00000:DEVICE",
+              "title": "001796115660000:00000:DEVICE"
+            }
+          },
+          {
+            "entityType": "task",
+            "id": "0000000000000000000000T003",
+            "spaceId": "01MAZ0000000000000000OTHER",
+            "data": {
+              "id": "0000000000000000000000T003",
+              "createdAt": "2026-01-05T08:00:00.000Z",
+              "deleted": false,
+              "notes": "",
+              "status": "open",
+              "projectId": null,
+              "headingId": null,
+              "areaId": null,
+              "when": {
+                "kind": "inbox"
+              },
+              "daypart": null,
+              "duration": null,
+              "reminder": null,
+              "deadline": null,
+              "tagIds": [],
+              "repeat": null,
+              "templateId": null,
+              "order": "a3",
+              "todayOrder": null,
+              "completedAt": null,
+              "assigneeId": null,
+              "title": "Task 3"
+            },
+            "fieldTs": {
+              "createdAt": "001796115660000:00000:DEVICE",
+              "deleted": "001796115660000:00000:DEVICE",
+              "notes": "001796115660000:00000:DEVICE",
+              "status": "001796115660000:00000:DEVICE",
+              "projectId": "001796115660000:00000:DEVICE",
+              "headingId": "001796115660000:00000:DEVICE",
+              "areaId": "001796115660000:00000:DEVICE",
+              "when": "001796115660000:00000:DEVICE",
+              "daypart": "001796115660000:00000:DEVICE",
+              "duration": "001796115660000:00000:DEVICE",
+              "reminder": "001796115660000:00000:DEVICE",
+              "deadline": "001796115660000:00000:DEVICE",
+              "tagIds": "001796115660000:00000:DEVICE",
+              "repeat": "001796115660000:00000:DEVICE",
+              "templateId": "001796115660000:00000:DEVICE",
+              "order": "001796115660000:00000:DEVICE",
+              "todayOrder": "001796115660000:00000:DEVICE",
+              "completedAt": "001796115660000:00000:DEVICE",
+              "assigneeId": "001796115660000:00000:DEVICE",
+              "title": "001796115660000:00000:DEVICE"
+            }
+          }
+        ],
+        "appVersion": "1.0.0",
+        "exportedAt": "2026-12-02T10:00:00.000Z",
+        "spaces": [
+          {
+            "id": "01MAZ000000000000000SHARED",
+            "kind": "shared"
+          },
+          {
+            "id": "01MAZ0000000000000000LOCAL",
+            "kind": "personal"
+          }
+        ]
+      },
+      "expected": {
+        "format": "dingen-export",
+        "version": 3,
+        "appVersion": "1.0.0",
+        "exportedAt": "2026-12-02T10:00:00.000Z",
+        "spaces": [
+          {
+            "id": "01MAZ0000000000000000LOCAL",
+            "kind": "personal"
+          },
+          {
+            "id": "01MAZ000000000000000SHARED",
+            "kind": "shared"
+          }
+        ],
+        "entities": {
+          "area": [],
+          "project": [],
+          "heading": [],
+          "task": [
+            {
+              "id": "0000000000000000000000T001",
+              "spaceId": "01MAZ0000000000000000LOCAL",
+              "data": {
+                "id": "0000000000000000000000T001",
+                "createdAt": "2026-01-05T08:00:00.000Z",
+                "deleted": false,
+                "notes": "",
+                "status": "open",
+                "projectId": null,
+                "headingId": null,
+                "areaId": null,
+                "when": {
+                  "kind": "inbox"
+                },
+                "daypart": null,
+                "duration": null,
+                "reminder": null,
+                "deadline": null,
+                "tagIds": [],
+                "repeat": null,
+                "templateId": null,
+                "order": "a1",
+                "todayOrder": null,
+                "completedAt": null,
+                "assigneeId": null,
+                "title": "Task 1"
+              },
+              "fieldTs": {
+                "createdAt": "001796115660000:00000:DEVICE",
+                "deleted": "001796115660000:00000:DEVICE",
+                "notes": "001796115660000:00000:DEVICE",
+                "status": "001796115660000:00000:DEVICE",
+                "projectId": "001796115660000:00000:DEVICE",
+                "headingId": "001796115660000:00000:DEVICE",
+                "areaId": "001796115660000:00000:DEVICE",
+                "when": "001796115660000:00000:DEVICE",
+                "daypart": "001796115660000:00000:DEVICE",
+                "duration": "001796115660000:00000:DEVICE",
+                "reminder": "001796115660000:00000:DEVICE",
+                "deadline": "001796115660000:00000:DEVICE",
+                "tagIds": "001796115660000:00000:DEVICE",
+                "repeat": "001796115660000:00000:DEVICE",
+                "templateId": "001796115660000:00000:DEVICE",
+                "order": "001796115660000:00000:DEVICE",
+                "todayOrder": "001796115660000:00000:DEVICE",
+                "completedAt": "001796115660000:00000:DEVICE",
+                "assigneeId": "001796115660000:00000:DEVICE",
+                "title": "001796115660000:00000:DEVICE"
+              }
+            },
+            {
+              "id": "0000000000000000000000T002",
+              "spaceId": "01MAZ000000000000000SHARED",
+              "data": {
+                "id": "0000000000000000000000T002",
+                "createdAt": "2026-01-05T08:00:00.000Z",
+                "deleted": false,
+                "notes": "",
+                "status": "open",
+                "projectId": null,
+                "headingId": null,
+                "areaId": null,
+                "when": {
+                  "kind": "inbox"
+                },
+                "daypart": null,
+                "duration": null,
+                "reminder": null,
+                "deadline": null,
+                "tagIds": [],
+                "repeat": null,
+                "templateId": null,
+                "order": "a2",
+                "todayOrder": null,
+                "completedAt": null,
+                "assigneeId": null,
+                "title": "Task 2"
+              },
+              "fieldTs": {
+                "createdAt": "001796115660000:00000:DEVICE",
+                "deleted": "001796115660000:00000:DEVICE",
+                "notes": "001796115660000:00000:DEVICE",
+                "status": "001796115660000:00000:DEVICE",
+                "projectId": "001796115660000:00000:DEVICE",
+                "headingId": "001796115660000:00000:DEVICE",
+                "areaId": "001796115660000:00000:DEVICE",
+                "when": "001796115660000:00000:DEVICE",
+                "daypart": "001796115660000:00000:DEVICE",
+                "duration": "001796115660000:00000:DEVICE",
+                "reminder": "001796115660000:00000:DEVICE",
+                "deadline": "001796115660000:00000:DEVICE",
+                "tagIds": "001796115660000:00000:DEVICE",
+                "repeat": "001796115660000:00000:DEVICE",
+                "templateId": "001796115660000:00000:DEVICE",
+                "order": "001796115660000:00000:DEVICE",
+                "todayOrder": "001796115660000:00000:DEVICE",
+                "completedAt": "001796115660000:00000:DEVICE",
+                "assigneeId": "001796115660000:00000:DEVICE",
+                "title": "001796115660000:00000:DEVICE"
+              }
+            }
+          ],
+          "checklistItem": [],
+          "tag": []
+        }
+      }
+    },
+    {
+      "name": "the link file of a replica that was always stand-alone: no tombstones",
+      "op": "linkFile",
+      "input": {
+        "records": [
+          {
+            "entityType": "task",
+            "id": "0000000000000000000000T002",
+            "spaceId": "01MAZ0000000000000000LOCAL",
+            "data": {
+              "id": "0000000000000000000000T002",
+              "createdAt": "2026-01-05T08:00:00.000Z",
+              "deleted": false,
+              "notes": "",
+              "status": "open",
+              "projectId": null,
+              "headingId": null,
+              "areaId": "0000000000000000000000A001",
+              "when": {
+                "kind": "anytime"
+              },
+              "daypart": null,
+              "duration": null,
+              "reminder": null,
+              "deadline": null,
+              "tagIds": [],
+              "repeat": null,
+              "templateId": null,
+              "order": "a2",
+              "todayOrder": null,
+              "completedAt": null,
+              "assigneeId": null,
+              "title": "Task 2"
+            },
+            "fieldTs": {
+              "createdAt": "001796115720000:00000:DEVICE",
+              "deleted": "001796115720000:00000:DEVICE",
+              "notes": "001796115720000:00000:DEVICE",
+              "status": "001796115720000:00000:DEVICE",
+              "projectId": "001796115720000:00000:DEVICE",
+              "headingId": "001796115720000:00000:DEVICE",
+              "areaId": "001796115720000:00000:DEVICE",
+              "when": "001796115720000:00000:DEVICE",
+              "daypart": "001796115720000:00000:DEVICE",
+              "duration": "001796115720000:00000:DEVICE",
+              "reminder": "001796115720000:00000:DEVICE",
+              "deadline": "001796115720000:00000:DEVICE",
+              "tagIds": "001796115720000:00000:DEVICE",
+              "repeat": "001796115720000:00000:DEVICE",
+              "templateId": "001796115720000:00000:DEVICE",
+              "order": "001796115720000:00000:DEVICE",
+              "todayOrder": "001796115720000:00000:DEVICE",
+              "completedAt": "001796115720000:00000:DEVICE",
+              "assigneeId": "001796115720000:00000:DEVICE",
+              "title": "001796115720000:00000:DEVICE"
+            }
+          },
+          {
+            "entityType": "area",
+            "id": "0000000000000000000000A001",
+            "spaceId": "01MAZ0000000000000000LOCAL",
+            "data": {
+              "id": "0000000000000000000000A001",
+              "createdAt": "2026-01-05T08:00:00.000Z",
+              "deleted": false,
+              "order": "a1",
+              "icon": null,
+              "color": null,
+              "reviewedAt": null,
+              "reviewEvery": null,
+              "title": "Area 1"
+            },
+            "fieldTs": {
+              "createdAt": "001796115660000:00000:DEVICE",
+              "deleted": "001796115660000:00000:DEVICE",
+              "order": "001796115660000:00000:DEVICE",
+              "icon": "001796115660000:00000:DEVICE",
+              "color": "001796115660000:00000:DEVICE",
+              "reviewedAt": "001796115660000:00000:DEVICE",
+              "reviewEvery": "001796115660000:00000:DEVICE",
+              "title": "001796115660000:00000:DEVICE"
+            }
+          },
+          {
+            "entityType": "task",
+            "id": "0000000000000000000000T001",
+            "spaceId": "01MAZ0000000000000000LOCAL",
+            "data": {
+              "id": "0000000000000000000000T001",
+              "createdAt": "2026-01-05T08:00:00.000Z",
+              "deleted": true,
+              "notes": "",
+              "status": "open",
+              "projectId": null,
+              "headingId": null,
+              "areaId": null,
+              "when": {
+                "kind": "inbox"
+              },
+              "daypart": null,
+              "duration": null,
+              "reminder": null,
+              "deadline": null,
+              "tagIds": [],
+              "repeat": null,
+              "templateId": null,
+              "order": "a1",
+              "todayOrder": null,
+              "completedAt": null,
+              "assigneeId": null,
+              "title": "Task 1"
+            },
+            "fieldTs": {
+              "createdAt": "001796115780000:00000:DEVICE",
+              "deleted": "001796115780000:00000:DEVICE",
+              "notes": "001796115780000:00000:DEVICE",
+              "status": "001796115780000:00000:DEVICE",
+              "projectId": "001796115780000:00000:DEVICE",
+              "headingId": "001796115780000:00000:DEVICE",
+              "areaId": "001796115780000:00000:DEVICE",
+              "when": "001796115780000:00000:DEVICE",
+              "daypart": "001796115780000:00000:DEVICE",
+              "duration": "001796115780000:00000:DEVICE",
+              "reminder": "001796115780000:00000:DEVICE",
+              "deadline": "001796115780000:00000:DEVICE",
+              "tagIds": "001796115780000:00000:DEVICE",
+              "repeat": "001796115780000:00000:DEVICE",
+              "templateId": "001796115780000:00000:DEVICE",
+              "order": "001796115780000:00000:DEVICE",
+              "todayOrder": "001796115780000:00000:DEVICE",
+              "completedAt": "001796115780000:00000:DEVICE",
+              "assigneeId": "001796115780000:00000:DEVICE",
+              "title": "001796115780000:00000:DEVICE"
+            }
+          },
+          {
+            "entityType": "tag",
+            "id": "0000000000000000000000G001",
+            "spaceId": "01MAZ0000000000000000LOCAL",
+            "data": {
+              "id": "0000000000000000000000G001",
+              "createdAt": "2026-01-05T08:00:00.000Z",
+              "deleted": false,
+              "parentId": null,
+              "order": "a1",
+              "title": "tag 1"
+            },
+            "fieldTs": {
+              "createdAt": "001796115660000:00000:DEVICE",
+              "deleted": "001796115660000:00000:DEVICE",
+              "parentId": "001796115660000:00000:DEVICE",
+              "order": "001796115660000:00000:DEVICE",
+              "title": "001796115660000:00000:DEVICE"
+            }
+          },
+          {
+            "entityType": "project",
+            "id": "0000000000000000000000P001",
+            "spaceId": "01MAZ0000000000000000LOCAL",
+            "data": {
+              "id": "0000000000000000000000P001",
+              "createdAt": "2026-01-05T08:00:00.000Z",
+              "deleted": false,
+              "notes": "",
+              "areaId": "0000000000000000000000A001",
+              "status": "open",
+              "when": {
+                "kind": "anytime"
+              },
+              "deadline": null,
+              "tagIds": [],
+              "order": "a1",
+              "completedAt": null,
+              "reviewedAt": null,
+              "reviewEvery": null,
+              "title": "Project 1"
+            },
+            "fieldTs": {
+              "createdAt": "001796115660000:00000:DEVICE",
+              "deleted": "001796115660000:00000:DEVICE",
+              "notes": "001796115660000:00000:DEVICE",
+              "areaId": "001796115660000:00000:DEVICE",
+              "status": "001796115660000:00000:DEVICE",
+              "when": "001796115660000:00000:DEVICE",
+              "deadline": "001796115660000:00000:DEVICE",
+              "tagIds": "001796115660000:00000:DEVICE",
+              "order": "001796115660000:00000:DEVICE",
+              "completedAt": "001796115660000:00000:DEVICE",
+              "reviewedAt": "001796115660000:00000:DEVICE",
+              "reviewEvery": "001796115660000:00000:DEVICE",
+              "title": "001796115660000:00000:DEVICE"
+            }
+          },
+          {
+            "entityType": "heading",
+            "id": "0000000000000000000000H001",
+            "spaceId": "01MAZ0000000000000000LOCAL",
+            "data": {
+              "id": "0000000000000000000000H001",
+              "createdAt": "2026-01-05T08:00:00.000Z",
+              "deleted": false,
+              "order": "a1",
+              "title": "Heading 1",
+              "projectId": "0000000000000000000000P001"
+            },
+            "fieldTs": {
+              "createdAt": "001796115660000:00000:DEVICE",
+              "deleted": "001796115660000:00000:DEVICE",
+              "order": "001796115660000:00000:DEVICE",
+              "title": "001796115660000:00000:DEVICE",
+              "projectId": "001796115660000:00000:DEVICE"
+            }
+          },
+          {
+            "entityType": "checklistItem",
+            "id": "0000000000000000000000C001",
+            "spaceId": "01MAZ0000000000000000LOCAL",
+            "data": {
+              "id": "0000000000000000000000C001",
+              "createdAt": "2026-01-05T08:00:00.000Z",
+              "deleted": false,
+              "done": false,
+              "order": "a1",
+              "title": "Item 1",
+              "taskId": "0000000000000000000000T002"
+            },
+            "fieldTs": {
+              "createdAt": "001796115720000:00000:DEVICE",
+              "deleted": "001796115720000:00000:DEVICE",
+              "done": "001796115720000:00000:DEVICE",
+              "order": "001796115720000:00000:DEVICE",
+              "title": "001796115720000:00000:DEVICE",
+              "taskId": "001796115720000:00000:DEVICE"
+            }
+          }
+        ],
+        "appVersion": "1.0.0",
+        "exportedAt": "2026-12-02T10:00:00.000Z",
+        "spaces": [
+          {
+            "id": "01MAZ0000000000000000LOCAL",
+            "kind": "personal"
+          }
+        ],
+        "linked": false
+      },
+      "expected": {
+        "format": "dingen-export",
+        "version": 3,
+        "appVersion": "1.0.0",
+        "exportedAt": "2026-12-02T10:00:00.000Z",
+        "spaces": [
+          {
+            "id": "01MAZ0000000000000000LOCAL",
+            "kind": "personal"
+          }
+        ],
+        "entities": {
+          "area": [
+            {
+              "id": "0000000000000000000000A001",
+              "spaceId": "01MAZ0000000000000000LOCAL",
+              "data": {
+                "id": "0000000000000000000000A001",
+                "createdAt": "2026-01-05T08:00:00.000Z",
+                "deleted": false,
+                "order": "a1",
+                "icon": null,
+                "color": null,
+                "reviewedAt": null,
+                "reviewEvery": null,
+                "title": "Area 1"
+              },
+              "fieldTs": {
+                "createdAt": "001796115660000:00000:DEVICE",
+                "deleted": "001796115660000:00000:DEVICE",
+                "order": "001796115660000:00000:DEVICE",
+                "icon": "001796115660000:00000:DEVICE",
+                "color": "001796115660000:00000:DEVICE",
+                "reviewedAt": "001796115660000:00000:DEVICE",
+                "reviewEvery": "001796115660000:00000:DEVICE",
+                "title": "001796115660000:00000:DEVICE"
+              }
+            }
+          ],
+          "project": [
+            {
+              "id": "0000000000000000000000P001",
+              "spaceId": "01MAZ0000000000000000LOCAL",
+              "data": {
+                "id": "0000000000000000000000P001",
+                "createdAt": "2026-01-05T08:00:00.000Z",
+                "deleted": false,
+                "notes": "",
+                "areaId": "0000000000000000000000A001",
+                "status": "open",
+                "when": {
+                  "kind": "anytime"
+                },
+                "deadline": null,
+                "tagIds": [],
+                "order": "a1",
+                "completedAt": null,
+                "reviewedAt": null,
+                "reviewEvery": null,
+                "title": "Project 1"
+              },
+              "fieldTs": {
+                "createdAt": "001796115660000:00000:DEVICE",
+                "deleted": "001796115660000:00000:DEVICE",
+                "notes": "001796115660000:00000:DEVICE",
+                "areaId": "001796115660000:00000:DEVICE",
+                "status": "001796115660000:00000:DEVICE",
+                "when": "001796115660000:00000:DEVICE",
+                "deadline": "001796115660000:00000:DEVICE",
+                "tagIds": "001796115660000:00000:DEVICE",
+                "order": "001796115660000:00000:DEVICE",
+                "completedAt": "001796115660000:00000:DEVICE",
+                "reviewedAt": "001796115660000:00000:DEVICE",
+                "reviewEvery": "001796115660000:00000:DEVICE",
+                "title": "001796115660000:00000:DEVICE"
+              }
+            }
+          ],
+          "heading": [
+            {
+              "id": "0000000000000000000000H001",
+              "spaceId": "01MAZ0000000000000000LOCAL",
+              "data": {
+                "id": "0000000000000000000000H001",
+                "createdAt": "2026-01-05T08:00:00.000Z",
+                "deleted": false,
+                "order": "a1",
+                "title": "Heading 1",
+                "projectId": "0000000000000000000000P001"
+              },
+              "fieldTs": {
+                "createdAt": "001796115660000:00000:DEVICE",
+                "deleted": "001796115660000:00000:DEVICE",
+                "order": "001796115660000:00000:DEVICE",
+                "title": "001796115660000:00000:DEVICE",
+                "projectId": "001796115660000:00000:DEVICE"
+              }
+            }
+          ],
+          "task": [
+            {
+              "id": "0000000000000000000000T002",
+              "spaceId": "01MAZ0000000000000000LOCAL",
+              "data": {
+                "id": "0000000000000000000000T002",
+                "createdAt": "2026-01-05T08:00:00.000Z",
+                "deleted": false,
+                "notes": "",
+                "status": "open",
+                "projectId": null,
+                "headingId": null,
+                "areaId": "0000000000000000000000A001",
+                "when": {
+                  "kind": "anytime"
+                },
+                "daypart": null,
+                "duration": null,
+                "reminder": null,
+                "deadline": null,
+                "tagIds": [],
+                "repeat": null,
+                "templateId": null,
+                "order": "a2",
+                "todayOrder": null,
+                "completedAt": null,
+                "assigneeId": null,
+                "title": "Task 2"
+              },
+              "fieldTs": {
+                "createdAt": "001796115720000:00000:DEVICE",
+                "deleted": "001796115720000:00000:DEVICE",
+                "notes": "001796115720000:00000:DEVICE",
+                "status": "001796115720000:00000:DEVICE",
+                "projectId": "001796115720000:00000:DEVICE",
+                "headingId": "001796115720000:00000:DEVICE",
+                "areaId": "001796115720000:00000:DEVICE",
+                "when": "001796115720000:00000:DEVICE",
+                "daypart": "001796115720000:00000:DEVICE",
+                "duration": "001796115720000:00000:DEVICE",
+                "reminder": "001796115720000:00000:DEVICE",
+                "deadline": "001796115720000:00000:DEVICE",
+                "tagIds": "001796115720000:00000:DEVICE",
+                "repeat": "001796115720000:00000:DEVICE",
+                "templateId": "001796115720000:00000:DEVICE",
+                "order": "001796115720000:00000:DEVICE",
+                "todayOrder": "001796115720000:00000:DEVICE",
+                "completedAt": "001796115720000:00000:DEVICE",
+                "assigneeId": "001796115720000:00000:DEVICE",
+                "title": "001796115720000:00000:DEVICE"
+              }
+            }
+          ],
+          "checklistItem": [
+            {
+              "id": "0000000000000000000000C001",
+              "spaceId": "01MAZ0000000000000000LOCAL",
+              "data": {
+                "id": "0000000000000000000000C001",
+                "createdAt": "2026-01-05T08:00:00.000Z",
+                "deleted": false,
+                "done": false,
+                "order": "a1",
+                "title": "Item 1",
+                "taskId": "0000000000000000000000T002"
+              },
+              "fieldTs": {
+                "createdAt": "001796115720000:00000:DEVICE",
+                "deleted": "001796115720000:00000:DEVICE",
+                "done": "001796115720000:00000:DEVICE",
+                "order": "001796115720000:00000:DEVICE",
+                "title": "001796115720000:00000:DEVICE",
+                "taskId": "001796115720000:00000:DEVICE"
+              }
+            }
+          ],
+          "tag": [
+            {
+              "id": "0000000000000000000000G001",
+              "spaceId": "01MAZ0000000000000000LOCAL",
+              "data": {
+                "id": "0000000000000000000000G001",
+                "createdAt": "2026-01-05T08:00:00.000Z",
+                "deleted": false,
+                "parentId": null,
+                "order": "a1",
+                "title": "tag 1"
+              },
+              "fieldTs": {
+                "createdAt": "001796115660000:00000:DEVICE",
+                "deleted": "001796115660000:00000:DEVICE",
+                "parentId": "001796115660000:00000:DEVICE",
+                "order": "001796115660000:00000:DEVICE",
+                "title": "001796115660000:00000:DEVICE"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "the link file of a copy (a replica that was linked before): with tombstones",
+      "op": "linkFile",
+      "input": {
+        "records": [
+          {
+            "entityType": "task",
+            "id": "0000000000000000000000T002",
+            "spaceId": "01MAZ0000000000000000LOCAL",
+            "data": {
+              "id": "0000000000000000000000T002",
+              "createdAt": "2026-01-05T08:00:00.000Z",
+              "deleted": false,
+              "notes": "",
+              "status": "open",
+              "projectId": null,
+              "headingId": null,
+              "areaId": "0000000000000000000000A001",
+              "when": {
+                "kind": "anytime"
+              },
+              "daypart": null,
+              "duration": null,
+              "reminder": null,
+              "deadline": null,
+              "tagIds": [],
+              "repeat": null,
+              "templateId": null,
+              "order": "a2",
+              "todayOrder": null,
+              "completedAt": null,
+              "assigneeId": null,
+              "title": "Task 2"
+            },
+            "fieldTs": {
+              "createdAt": "001796115720000:00000:DEVICE",
+              "deleted": "001796115720000:00000:DEVICE",
+              "notes": "001796115720000:00000:DEVICE",
+              "status": "001796115720000:00000:DEVICE",
+              "projectId": "001796115720000:00000:DEVICE",
+              "headingId": "001796115720000:00000:DEVICE",
+              "areaId": "001796115720000:00000:DEVICE",
+              "when": "001796115720000:00000:DEVICE",
+              "daypart": "001796115720000:00000:DEVICE",
+              "duration": "001796115720000:00000:DEVICE",
+              "reminder": "001796115720000:00000:DEVICE",
+              "deadline": "001796115720000:00000:DEVICE",
+              "tagIds": "001796115720000:00000:DEVICE",
+              "repeat": "001796115720000:00000:DEVICE",
+              "templateId": "001796115720000:00000:DEVICE",
+              "order": "001796115720000:00000:DEVICE",
+              "todayOrder": "001796115720000:00000:DEVICE",
+              "completedAt": "001796115720000:00000:DEVICE",
+              "assigneeId": "001796115720000:00000:DEVICE",
+              "title": "001796115720000:00000:DEVICE"
+            }
+          },
+          {
+            "entityType": "area",
+            "id": "0000000000000000000000A001",
+            "spaceId": "01MAZ0000000000000000LOCAL",
+            "data": {
+              "id": "0000000000000000000000A001",
+              "createdAt": "2026-01-05T08:00:00.000Z",
+              "deleted": false,
+              "order": "a1",
+              "icon": null,
+              "color": null,
+              "reviewedAt": null,
+              "reviewEvery": null,
+              "title": "Area 1"
+            },
+            "fieldTs": {
+              "createdAt": "001796115660000:00000:DEVICE",
+              "deleted": "001796115660000:00000:DEVICE",
+              "order": "001796115660000:00000:DEVICE",
+              "icon": "001796115660000:00000:DEVICE",
+              "color": "001796115660000:00000:DEVICE",
+              "reviewedAt": "001796115660000:00000:DEVICE",
+              "reviewEvery": "001796115660000:00000:DEVICE",
+              "title": "001796115660000:00000:DEVICE"
+            }
+          },
+          {
+            "entityType": "task",
+            "id": "0000000000000000000000T001",
+            "spaceId": "01MAZ0000000000000000LOCAL",
+            "data": {
+              "id": "0000000000000000000000T001",
+              "createdAt": "2026-01-05T08:00:00.000Z",
+              "deleted": true,
+              "notes": "",
+              "status": "open",
+              "projectId": null,
+              "headingId": null,
+              "areaId": null,
+              "when": {
+                "kind": "inbox"
+              },
+              "daypart": null,
+              "duration": null,
+              "reminder": null,
+              "deadline": null,
+              "tagIds": [],
+              "repeat": null,
+              "templateId": null,
+              "order": "a1",
+              "todayOrder": null,
+              "completedAt": null,
+              "assigneeId": null,
+              "title": "Task 1"
+            },
+            "fieldTs": {
+              "createdAt": "001796115780000:00000:DEVICE",
+              "deleted": "001796115780000:00000:DEVICE",
+              "notes": "001796115780000:00000:DEVICE",
+              "status": "001796115780000:00000:DEVICE",
+              "projectId": "001796115780000:00000:DEVICE",
+              "headingId": "001796115780000:00000:DEVICE",
+              "areaId": "001796115780000:00000:DEVICE",
+              "when": "001796115780000:00000:DEVICE",
+              "daypart": "001796115780000:00000:DEVICE",
+              "duration": "001796115780000:00000:DEVICE",
+              "reminder": "001796115780000:00000:DEVICE",
+              "deadline": "001796115780000:00000:DEVICE",
+              "tagIds": "001796115780000:00000:DEVICE",
+              "repeat": "001796115780000:00000:DEVICE",
+              "templateId": "001796115780000:00000:DEVICE",
+              "order": "001796115780000:00000:DEVICE",
+              "todayOrder": "001796115780000:00000:DEVICE",
+              "completedAt": "001796115780000:00000:DEVICE",
+              "assigneeId": "001796115780000:00000:DEVICE",
+              "title": "001796115780000:00000:DEVICE"
+            }
+          },
+          {
+            "entityType": "tag",
+            "id": "0000000000000000000000G001",
+            "spaceId": "01MAZ0000000000000000LOCAL",
+            "data": {
+              "id": "0000000000000000000000G001",
+              "createdAt": "2026-01-05T08:00:00.000Z",
+              "deleted": false,
+              "parentId": null,
+              "order": "a1",
+              "title": "tag 1"
+            },
+            "fieldTs": {
+              "createdAt": "001796115660000:00000:DEVICE",
+              "deleted": "001796115660000:00000:DEVICE",
+              "parentId": "001796115660000:00000:DEVICE",
+              "order": "001796115660000:00000:DEVICE",
+              "title": "001796115660000:00000:DEVICE"
+            }
+          },
+          {
+            "entityType": "project",
+            "id": "0000000000000000000000P001",
+            "spaceId": "01MAZ0000000000000000LOCAL",
+            "data": {
+              "id": "0000000000000000000000P001",
+              "createdAt": "2026-01-05T08:00:00.000Z",
+              "deleted": false,
+              "notes": "",
+              "areaId": "0000000000000000000000A001",
+              "status": "open",
+              "when": {
+                "kind": "anytime"
+              },
+              "deadline": null,
+              "tagIds": [],
+              "order": "a1",
+              "completedAt": null,
+              "reviewedAt": null,
+              "reviewEvery": null,
+              "title": "Project 1"
+            },
+            "fieldTs": {
+              "createdAt": "001796115660000:00000:DEVICE",
+              "deleted": "001796115660000:00000:DEVICE",
+              "notes": "001796115660000:00000:DEVICE",
+              "areaId": "001796115660000:00000:DEVICE",
+              "status": "001796115660000:00000:DEVICE",
+              "when": "001796115660000:00000:DEVICE",
+              "deadline": "001796115660000:00000:DEVICE",
+              "tagIds": "001796115660000:00000:DEVICE",
+              "order": "001796115660000:00000:DEVICE",
+              "completedAt": "001796115660000:00000:DEVICE",
+              "reviewedAt": "001796115660000:00000:DEVICE",
+              "reviewEvery": "001796115660000:00000:DEVICE",
+              "title": "001796115660000:00000:DEVICE"
+            }
+          },
+          {
+            "entityType": "heading",
+            "id": "0000000000000000000000H001",
+            "spaceId": "01MAZ0000000000000000LOCAL",
+            "data": {
+              "id": "0000000000000000000000H001",
+              "createdAt": "2026-01-05T08:00:00.000Z",
+              "deleted": false,
+              "order": "a1",
+              "title": "Heading 1",
+              "projectId": "0000000000000000000000P001"
+            },
+            "fieldTs": {
+              "createdAt": "001796115660000:00000:DEVICE",
+              "deleted": "001796115660000:00000:DEVICE",
+              "order": "001796115660000:00000:DEVICE",
+              "title": "001796115660000:00000:DEVICE",
+              "projectId": "001796115660000:00000:DEVICE"
+            }
+          },
+          {
+            "entityType": "checklistItem",
+            "id": "0000000000000000000000C001",
+            "spaceId": "01MAZ0000000000000000LOCAL",
+            "data": {
+              "id": "0000000000000000000000C001",
+              "createdAt": "2026-01-05T08:00:00.000Z",
+              "deleted": false,
+              "done": false,
+              "order": "a1",
+              "title": "Item 1",
+              "taskId": "0000000000000000000000T002"
+            },
+            "fieldTs": {
+              "createdAt": "001796115720000:00000:DEVICE",
+              "deleted": "001796115720000:00000:DEVICE",
+              "done": "001796115720000:00000:DEVICE",
+              "order": "001796115720000:00000:DEVICE",
+              "title": "001796115720000:00000:DEVICE",
+              "taskId": "001796115720000:00000:DEVICE"
+            }
+          }
+        ],
+        "appVersion": "1.0.0",
+        "exportedAt": "2026-12-02T10:00:00.000Z",
+        "spaces": [
+          {
+            "id": "01MAZ0000000000000000LOCAL",
+            "kind": "personal"
+          }
+        ],
+        "linked": true
+      },
+      "expected": {
+        "format": "dingen-export",
+        "version": 3,
+        "appVersion": "1.0.0",
+        "exportedAt": "2026-12-02T10:00:00.000Z",
+        "spaces": [
+          {
+            "id": "01MAZ0000000000000000LOCAL",
+            "kind": "personal"
+          }
+        ],
+        "entities": {
+          "area": [
+            {
+              "id": "0000000000000000000000A001",
+              "spaceId": "01MAZ0000000000000000LOCAL",
+              "data": {
+                "id": "0000000000000000000000A001",
+                "createdAt": "2026-01-05T08:00:00.000Z",
+                "deleted": false,
+                "order": "a1",
+                "icon": null,
+                "color": null,
+                "reviewedAt": null,
+                "reviewEvery": null,
+                "title": "Area 1"
+              },
+              "fieldTs": {
+                "createdAt": "001796115660000:00000:DEVICE",
+                "deleted": "001796115660000:00000:DEVICE",
+                "order": "001796115660000:00000:DEVICE",
+                "icon": "001796115660000:00000:DEVICE",
+                "color": "001796115660000:00000:DEVICE",
+                "reviewedAt": "001796115660000:00000:DEVICE",
+                "reviewEvery": "001796115660000:00000:DEVICE",
+                "title": "001796115660000:00000:DEVICE"
+              }
+            }
+          ],
+          "project": [
+            {
+              "id": "0000000000000000000000P001",
+              "spaceId": "01MAZ0000000000000000LOCAL",
+              "data": {
+                "id": "0000000000000000000000P001",
+                "createdAt": "2026-01-05T08:00:00.000Z",
+                "deleted": false,
+                "notes": "",
+                "areaId": "0000000000000000000000A001",
+                "status": "open",
+                "when": {
+                  "kind": "anytime"
+                },
+                "deadline": null,
+                "tagIds": [],
+                "order": "a1",
+                "completedAt": null,
+                "reviewedAt": null,
+                "reviewEvery": null,
+                "title": "Project 1"
+              },
+              "fieldTs": {
+                "createdAt": "001796115660000:00000:DEVICE",
+                "deleted": "001796115660000:00000:DEVICE",
+                "notes": "001796115660000:00000:DEVICE",
+                "areaId": "001796115660000:00000:DEVICE",
+                "status": "001796115660000:00000:DEVICE",
+                "when": "001796115660000:00000:DEVICE",
+                "deadline": "001796115660000:00000:DEVICE",
+                "tagIds": "001796115660000:00000:DEVICE",
+                "order": "001796115660000:00000:DEVICE",
+                "completedAt": "001796115660000:00000:DEVICE",
+                "reviewedAt": "001796115660000:00000:DEVICE",
+                "reviewEvery": "001796115660000:00000:DEVICE",
+                "title": "001796115660000:00000:DEVICE"
+              }
+            }
+          ],
+          "heading": [
+            {
+              "id": "0000000000000000000000H001",
+              "spaceId": "01MAZ0000000000000000LOCAL",
+              "data": {
+                "id": "0000000000000000000000H001",
+                "createdAt": "2026-01-05T08:00:00.000Z",
+                "deleted": false,
+                "order": "a1",
+                "title": "Heading 1",
+                "projectId": "0000000000000000000000P001"
+              },
+              "fieldTs": {
+                "createdAt": "001796115660000:00000:DEVICE",
+                "deleted": "001796115660000:00000:DEVICE",
+                "order": "001796115660000:00000:DEVICE",
+                "title": "001796115660000:00000:DEVICE",
+                "projectId": "001796115660000:00000:DEVICE"
+              }
+            }
+          ],
+          "task": [
+            {
+              "id": "0000000000000000000000T001",
+              "spaceId": "01MAZ0000000000000000LOCAL",
+              "data": {
+                "id": "0000000000000000000000T001",
+                "createdAt": "2026-01-05T08:00:00.000Z",
+                "deleted": true,
+                "notes": "",
+                "status": "open",
+                "projectId": null,
+                "headingId": null,
+                "areaId": null,
+                "when": {
+                  "kind": "inbox"
+                },
+                "daypart": null,
+                "duration": null,
+                "reminder": null,
+                "deadline": null,
+                "tagIds": [],
+                "repeat": null,
+                "templateId": null,
+                "order": "a1",
+                "todayOrder": null,
+                "completedAt": null,
+                "assigneeId": null,
+                "title": "Task 1"
+              },
+              "fieldTs": {
+                "createdAt": "001796115780000:00000:DEVICE",
+                "deleted": "001796115780000:00000:DEVICE",
+                "notes": "001796115780000:00000:DEVICE",
+                "status": "001796115780000:00000:DEVICE",
+                "projectId": "001796115780000:00000:DEVICE",
+                "headingId": "001796115780000:00000:DEVICE",
+                "areaId": "001796115780000:00000:DEVICE",
+                "when": "001796115780000:00000:DEVICE",
+                "daypart": "001796115780000:00000:DEVICE",
+                "duration": "001796115780000:00000:DEVICE",
+                "reminder": "001796115780000:00000:DEVICE",
+                "deadline": "001796115780000:00000:DEVICE",
+                "tagIds": "001796115780000:00000:DEVICE",
+                "repeat": "001796115780000:00000:DEVICE",
+                "templateId": "001796115780000:00000:DEVICE",
+                "order": "001796115780000:00000:DEVICE",
+                "todayOrder": "001796115780000:00000:DEVICE",
+                "completedAt": "001796115780000:00000:DEVICE",
+                "assigneeId": "001796115780000:00000:DEVICE",
+                "title": "001796115780000:00000:DEVICE"
+              }
+            },
+            {
+              "id": "0000000000000000000000T002",
+              "spaceId": "01MAZ0000000000000000LOCAL",
+              "data": {
+                "id": "0000000000000000000000T002",
+                "createdAt": "2026-01-05T08:00:00.000Z",
+                "deleted": false,
+                "notes": "",
+                "status": "open",
+                "projectId": null,
+                "headingId": null,
+                "areaId": "0000000000000000000000A001",
+                "when": {
+                  "kind": "anytime"
+                },
+                "daypart": null,
+                "duration": null,
+                "reminder": null,
+                "deadline": null,
+                "tagIds": [],
+                "repeat": null,
+                "templateId": null,
+                "order": "a2",
+                "todayOrder": null,
+                "completedAt": null,
+                "assigneeId": null,
+                "title": "Task 2"
+              },
+              "fieldTs": {
+                "createdAt": "001796115720000:00000:DEVICE",
+                "deleted": "001796115720000:00000:DEVICE",
+                "notes": "001796115720000:00000:DEVICE",
+                "status": "001796115720000:00000:DEVICE",
+                "projectId": "001796115720000:00000:DEVICE",
+                "headingId": "001796115720000:00000:DEVICE",
+                "areaId": "001796115720000:00000:DEVICE",
+                "when": "001796115720000:00000:DEVICE",
+                "daypart": "001796115720000:00000:DEVICE",
+                "duration": "001796115720000:00000:DEVICE",
+                "reminder": "001796115720000:00000:DEVICE",
+                "deadline": "001796115720000:00000:DEVICE",
+                "tagIds": "001796115720000:00000:DEVICE",
+                "repeat": "001796115720000:00000:DEVICE",
+                "templateId": "001796115720000:00000:DEVICE",
+                "order": "001796115720000:00000:DEVICE",
+                "todayOrder": "001796115720000:00000:DEVICE",
+                "completedAt": "001796115720000:00000:DEVICE",
+                "assigneeId": "001796115720000:00000:DEVICE",
+                "title": "001796115720000:00000:DEVICE"
+              }
+            }
+          ],
+          "checklistItem": [
+            {
+              "id": "0000000000000000000000C001",
+              "spaceId": "01MAZ0000000000000000LOCAL",
+              "data": {
+                "id": "0000000000000000000000C001",
+                "createdAt": "2026-01-05T08:00:00.000Z",
+                "deleted": false,
+                "done": false,
+                "order": "a1",
+                "title": "Item 1",
+                "taskId": "0000000000000000000000T002"
+              },
+              "fieldTs": {
+                "createdAt": "001796115720000:00000:DEVICE",
+                "deleted": "001796115720000:00000:DEVICE",
+                "done": "001796115720000:00000:DEVICE",
+                "order": "001796115720000:00000:DEVICE",
+                "title": "001796115720000:00000:DEVICE",
+                "taskId": "001796115720000:00000:DEVICE"
+              }
+            }
+          ],
+          "tag": [
+            {
+              "id": "0000000000000000000000G001",
+              "spaceId": "01MAZ0000000000000000LOCAL",
+              "data": {
+                "id": "0000000000000000000000G001",
+                "createdAt": "2026-01-05T08:00:00.000Z",
+                "deleted": false,
+                "parentId": null,
+                "order": "a1",
+                "title": "tag 1"
+              },
+              "fieldTs": {
+                "createdAt": "001796115660000:00000:DEVICE",
+                "deleted": "001796115660000:00000:DEVICE",
+                "parentId": "001796115660000:00000:DEVICE",
+                "order": "001796115660000:00000:DEVICE",
+                "title": "001796115660000:00000:DEVICE"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "into an empty replica: everything is created in the local space, tag titles normalized",
+      "op": "importFile",
+      "input": {
+        "records": [],
+        "file": {
+          "format": "dingen-export",
+          "version": 3,
+          "appVersion": "1.0.0",
+          "exportedAt": "2026-12-02T10:00:00.000Z",
+          "spaces": [
+            {
+              "id": "SERVERSPACE",
+              "kind": "personal"
+            }
+          ],
+          "entities": {
+            "area": [
+              {
+                "id": "0000000000000000000000A001",
+                "spaceId": "SERVERSPACE",
+                "data": {
+                  "id": "0000000000000000000000A001",
+                  "createdAt": "2026-01-05T08:00:00.000Z",
+                  "deleted": false,
+                  "order": "a1",
+                  "icon": null,
+                  "color": null,
+                  "reviewedAt": null,
+                  "reviewEvery": null,
+                  "title": "Werk"
+                },
+                "fieldTs": {
+                  "createdAt": "001796116200000:00000:SERVER",
+                  "deleted": "001796116200000:00000:SERVER",
+                  "order": "001796116200000:00000:SERVER",
+                  "icon": "001796116200000:00000:SERVER",
+                  "color": "001796116200000:00000:SERVER",
+                  "reviewedAt": "001796116200000:00000:SERVER",
+                  "reviewEvery": "001796116200000:00000:SERVER",
+                  "title": "001796116200000:00000:SERVER"
+                }
+              }
+            ],
+            "project": [],
+            "heading": [],
+            "task": [
+              {
+                "id": "0000000000000000000000T001",
+                "spaceId": "SERVERSPACE",
+                "data": {
+                  "id": "0000000000000000000000T001",
+                  "createdAt": "2026-01-05T08:00:00.000Z",
+                  "deleted": false,
+                  "notes": "",
+                  "status": "open",
+                  "projectId": null,
+                  "headingId": null,
+                  "areaId": "0000000000000000000000A001",
+                  "when": {
+                    "kind": "anytime"
+                  },
+                  "daypart": null,
+                  "duration": null,
+                  "reminder": null,
+                  "deadline": null,
+                  "tagIds": [],
+                  "repeat": null,
+                  "templateId": null,
+                  "order": "a1",
+                  "todayOrder": null,
+                  "completedAt": null,
+                  "assigneeId": null,
+                  "title": "Task 1"
+                },
+                "fieldTs": {
+                  "createdAt": "001796116200000:00000:SERVER",
+                  "deleted": "001796116200000:00000:SERVER",
+                  "notes": "001796116200000:00000:SERVER",
+                  "status": "001796116200000:00000:SERVER",
+                  "projectId": "001796116200000:00000:SERVER",
+                  "headingId": "001796116200000:00000:SERVER",
+                  "areaId": "001796116200000:00000:SERVER",
+                  "when": "001796116200000:00000:SERVER",
+                  "daypart": "001796116200000:00000:SERVER",
+                  "duration": "001796116200000:00000:SERVER",
+                  "reminder": "001796116200000:00000:SERVER",
+                  "deadline": "001796116200000:00000:SERVER",
+                  "tagIds": "001796116200000:00000:SERVER",
+                  "repeat": "001796116200000:00000:SERVER",
+                  "templateId": "001796116200000:00000:SERVER",
+                  "order": "001796116200000:00000:SERVER",
+                  "todayOrder": "001796116200000:00000:SERVER",
+                  "completedAt": "001796116200000:00000:SERVER",
+                  "assigneeId": "001796116200000:00000:SERVER",
+                  "title": "001796116200000:00000:SERVER"
+                }
+              }
+            ],
+            "checklistItem": [],
+            "tag": [
+              {
+                "id": "0000000000000000000000G001",
+                "spaceId": "SERVERSPACE",
+                "data": {
+                  "id": "0000000000000000000000G001",
+                  "createdAt": "2026-01-05T08:00:00.000Z",
+                  "deleted": false,
+                  "parentId": null,
+                  "order": "a1",
+                  "title": "Te Doen "
+                },
+                "fieldTs": {
+                  "createdAt": "001796116200000:00000:SERVER",
+                  "deleted": "001796116200000:00000:SERVER",
+                  "parentId": "001796116200000:00000:SERVER",
+                  "order": "001796116200000:00000:SERVER",
+                  "title": "001796116200000:00000:SERVER"
+                }
+              }
+            ]
+          }
+        },
+        "spaceId": "01MAZ0000000000000000LOCAL",
+        "stamps": [
+          "001796374800000:00001:DEVICE",
+          "001796374800000:00002:DEVICE",
+          "001796374800000:00003:DEVICE",
+          "001796374800000:00004:DEVICE",
+          "001796374800000:00005:DEVICE"
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "records": [
+          {
+            "entityType": "area",
+            "id": "0000000000000000000000A001",
+            "spaceId": "01MAZ0000000000000000LOCAL",
+            "data": {
+              "id": "0000000000000000000000A001",
+              "createdAt": "2026-01-05T08:00:00.000Z",
+              "deleted": false,
+              "order": "a1",
+              "icon": null,
+              "color": null,
+              "reviewedAt": null,
+              "reviewEvery": null,
+              "title": "Werk"
+            },
+            "fieldTs": {
+              "createdAt": "001796116200000:00000:SERVER",
+              "deleted": "001796116200000:00000:SERVER",
+              "order": "001796116200000:00000:SERVER",
+              "icon": "001796116200000:00000:SERVER",
+              "color": "001796116200000:00000:SERVER",
+              "reviewedAt": "001796116200000:00000:SERVER",
+              "reviewEvery": "001796116200000:00000:SERVER",
+              "title": "001796116200000:00000:SERVER"
+            }
+          },
+          {
+            "entityType": "task",
+            "id": "0000000000000000000000T001",
+            "spaceId": "01MAZ0000000000000000LOCAL",
+            "data": {
+              "id": "0000000000000000000000T001",
+              "createdAt": "2026-01-05T08:00:00.000Z",
+              "deleted": false,
+              "notes": "",
+              "status": "open",
+              "projectId": null,
+              "headingId": null,
+              "areaId": "0000000000000000000000A001",
+              "when": {
+                "kind": "anytime"
+              },
+              "daypart": null,
+              "duration": null,
+              "reminder": null,
+              "deadline": null,
+              "tagIds": [],
+              "repeat": null,
+              "templateId": null,
+              "order": "a1",
+              "todayOrder": null,
+              "completedAt": null,
+              "assigneeId": null,
+              "title": "Task 1"
+            },
+            "fieldTs": {
+              "createdAt": "001796116200000:00000:SERVER",
+              "deleted": "001796116200000:00000:SERVER",
+              "notes": "001796116200000:00000:SERVER",
+              "status": "001796116200000:00000:SERVER",
+              "projectId": "001796116200000:00000:SERVER",
+              "headingId": "001796116200000:00000:SERVER",
+              "areaId": "001796116200000:00000:SERVER",
+              "when": "001796116200000:00000:SERVER",
+              "daypart": "001796116200000:00000:SERVER",
+              "duration": "001796116200000:00000:SERVER",
+              "reminder": "001796116200000:00000:SERVER",
+              "deadline": "001796116200000:00000:SERVER",
+              "tagIds": "001796116200000:00000:SERVER",
+              "repeat": "001796116200000:00000:SERVER",
+              "templateId": "001796116200000:00000:SERVER",
+              "order": "001796116200000:00000:SERVER",
+              "todayOrder": "001796116200000:00000:SERVER",
+              "completedAt": "001796116200000:00000:SERVER",
+              "assigneeId": "001796116200000:00000:SERVER",
+              "title": "001796116200000:00000:SERVER"
+            }
+          },
+          {
+            "entityType": "tag",
+            "id": "0000000000000000000000G001",
+            "spaceId": "01MAZ0000000000000000LOCAL",
+            "data": {
+              "id": "0000000000000000000000G001",
+              "createdAt": "2026-01-05T08:00:00.000Z",
+              "deleted": false,
+              "parentId": null,
+              "order": "a1",
+              "title": "te doen"
+            },
+            "fieldTs": {
+              "createdAt": "001796116200000:00000:SERVER",
+              "deleted": "001796116200000:00000:SERVER",
+              "parentId": "001796116200000:00000:SERVER",
+              "order": "001796116200000:00000:SERVER",
+              "title": "001796116200000:00000:SERVER"
+            }
+          }
+        ],
+        "counts": {
+          "area": {
+            "created": 1,
+            "updated": 0,
+            "unchanged": 0,
+            "skipped": 0
+          },
+          "project": {
+            "created": 0,
+            "updated": 0,
+            "unchanged": 0,
+            "skipped": 0
+          },
+          "heading": {
+            "created": 0,
+            "updated": 0,
+            "unchanged": 0,
+            "skipped": 0
+          },
+          "task": {
+            "created": 1,
+            "updated": 0,
+            "unchanged": 0,
+            "skipped": 0
+          },
+          "checklistItem": {
+            "created": 0,
+            "updated": 0,
+            "unchanged": 0,
+            "skipped": 0
+          },
+          "tag": {
+            "created": 1,
+            "updated": 0,
+            "unchanged": 0,
+            "skipped": 0
+          }
+        },
+        "total": {
+          "created": 3,
+          "updated": 0,
+          "unchanged": 0,
+          "skipped": 0
+        }
+      }
+    },
+    {
+      "name": "the same file twice: nothing changes",
+      "op": "importFile",
+      "input": {
+        "records": [
+          {
+            "entityType": "area",
+            "id": "0000000000000000000000A001",
+            "spaceId": "01MAZ0000000000000000LOCAL",
+            "data": {
+              "id": "0000000000000000000000A001",
+              "createdAt": "2026-01-05T08:00:00.000Z",
+              "deleted": false,
+              "order": "a1",
+              "icon": null,
+              "color": null,
+              "reviewedAt": null,
+              "reviewEvery": null,
+              "title": "Werk"
+            },
+            "fieldTs": {
+              "createdAt": "001796116200000:00000:SERVER",
+              "deleted": "001796116200000:00000:SERVER",
+              "order": "001796116200000:00000:SERVER",
+              "icon": "001796116200000:00000:SERVER",
+              "color": "001796116200000:00000:SERVER",
+              "reviewedAt": "001796116200000:00000:SERVER",
+              "reviewEvery": "001796116200000:00000:SERVER",
+              "title": "001796116200000:00000:SERVER"
+            }
+          },
+          {
+            "entityType": "task",
+            "id": "0000000000000000000000T001",
+            "spaceId": "01MAZ0000000000000000LOCAL",
+            "data": {
+              "id": "0000000000000000000000T001",
+              "createdAt": "2026-01-05T08:00:00.000Z",
+              "deleted": false,
+              "notes": "",
+              "status": "open",
+              "projectId": null,
+              "headingId": null,
+              "areaId": "0000000000000000000000A001",
+              "when": {
+                "kind": "anytime"
+              },
+              "daypart": null,
+              "duration": null,
+              "reminder": null,
+              "deadline": null,
+              "tagIds": [],
+              "repeat": null,
+              "templateId": null,
+              "order": "a1",
+              "todayOrder": null,
+              "completedAt": null,
+              "assigneeId": null,
+              "title": "Task 1"
+            },
+            "fieldTs": {
+              "createdAt": "001796116200000:00000:SERVER",
+              "deleted": "001796116200000:00000:SERVER",
+              "notes": "001796116200000:00000:SERVER",
+              "status": "001796116200000:00000:SERVER",
+              "projectId": "001796116200000:00000:SERVER",
+              "headingId": "001796116200000:00000:SERVER",
+              "areaId": "001796116200000:00000:SERVER",
+              "when": "001796116200000:00000:SERVER",
+              "daypart": "001796116200000:00000:SERVER",
+              "duration": "001796116200000:00000:SERVER",
+              "reminder": "001796116200000:00000:SERVER",
+              "deadline": "001796116200000:00000:SERVER",
+              "tagIds": "001796116200000:00000:SERVER",
+              "repeat": "001796116200000:00000:SERVER",
+              "templateId": "001796116200000:00000:SERVER",
+              "order": "001796116200000:00000:SERVER",
+              "todayOrder": "001796116200000:00000:SERVER",
+              "completedAt": "001796116200000:00000:SERVER",
+              "assigneeId": "001796116200000:00000:SERVER",
+              "title": "001796116200000:00000:SERVER"
+            }
+          },
+          {
+            "entityType": "tag",
+            "id": "0000000000000000000000G001",
+            "spaceId": "01MAZ0000000000000000LOCAL",
+            "data": {
+              "id": "0000000000000000000000G001",
+              "createdAt": "2026-01-05T08:00:00.000Z",
+              "deleted": false,
+              "parentId": null,
+              "order": "a1",
+              "title": "te doen"
+            },
+            "fieldTs": {
+              "createdAt": "001796116200000:00000:SERVER",
+              "deleted": "001796116200000:00000:SERVER",
+              "parentId": "001796116200000:00000:SERVER",
+              "order": "001796116200000:00000:SERVER",
+              "title": "001796116200000:00000:SERVER"
+            }
+          }
+        ],
+        "file": {
+          "format": "dingen-export",
+          "version": 3,
+          "appVersion": "1.0.0",
+          "exportedAt": "2026-12-02T10:00:00.000Z",
+          "spaces": [
+            {
+              "id": "SERVERSPACE",
+              "kind": "personal"
+            }
+          ],
+          "entities": {
+            "area": [
+              {
+                "id": "0000000000000000000000A001",
+                "spaceId": "SERVERSPACE",
+                "data": {
+                  "id": "0000000000000000000000A001",
+                  "createdAt": "2026-01-05T08:00:00.000Z",
+                  "deleted": false,
+                  "order": "a1",
+                  "icon": null,
+                  "color": null,
+                  "reviewedAt": null,
+                  "reviewEvery": null,
+                  "title": "Werk"
+                },
+                "fieldTs": {
+                  "createdAt": "001796116200000:00000:SERVER",
+                  "deleted": "001796116200000:00000:SERVER",
+                  "order": "001796116200000:00000:SERVER",
+                  "icon": "001796116200000:00000:SERVER",
+                  "color": "001796116200000:00000:SERVER",
+                  "reviewedAt": "001796116200000:00000:SERVER",
+                  "reviewEvery": "001796116200000:00000:SERVER",
+                  "title": "001796116200000:00000:SERVER"
+                }
+              }
+            ],
+            "project": [],
+            "heading": [],
+            "task": [
+              {
+                "id": "0000000000000000000000T001",
+                "spaceId": "SERVERSPACE",
+                "data": {
+                  "id": "0000000000000000000000T001",
+                  "createdAt": "2026-01-05T08:00:00.000Z",
+                  "deleted": false,
+                  "notes": "",
+                  "status": "open",
+                  "projectId": null,
+                  "headingId": null,
+                  "areaId": "0000000000000000000000A001",
+                  "when": {
+                    "kind": "anytime"
+                  },
+                  "daypart": null,
+                  "duration": null,
+                  "reminder": null,
+                  "deadline": null,
+                  "tagIds": [],
+                  "repeat": null,
+                  "templateId": null,
+                  "order": "a1",
+                  "todayOrder": null,
+                  "completedAt": null,
+                  "assigneeId": null,
+                  "title": "Task 1"
+                },
+                "fieldTs": {
+                  "createdAt": "001796116200000:00000:SERVER",
+                  "deleted": "001796116200000:00000:SERVER",
+                  "notes": "001796116200000:00000:SERVER",
+                  "status": "001796116200000:00000:SERVER",
+                  "projectId": "001796116200000:00000:SERVER",
+                  "headingId": "001796116200000:00000:SERVER",
+                  "areaId": "001796116200000:00000:SERVER",
+                  "when": "001796116200000:00000:SERVER",
+                  "daypart": "001796116200000:00000:SERVER",
+                  "duration": "001796116200000:00000:SERVER",
+                  "reminder": "001796116200000:00000:SERVER",
+                  "deadline": "001796116200000:00000:SERVER",
+                  "tagIds": "001796116200000:00000:SERVER",
+                  "repeat": "001796116200000:00000:SERVER",
+                  "templateId": "001796116200000:00000:SERVER",
+                  "order": "001796116200000:00000:SERVER",
+                  "todayOrder": "001796116200000:00000:SERVER",
+                  "completedAt": "001796116200000:00000:SERVER",
+                  "assigneeId": "001796116200000:00000:SERVER",
+                  "title": "001796116200000:00000:SERVER"
+                }
+              }
+            ],
+            "checklistItem": [],
+            "tag": [
+              {
+                "id": "0000000000000000000000G001",
+                "spaceId": "SERVERSPACE",
+                "data": {
+                  "id": "0000000000000000000000G001",
+                  "createdAt": "2026-01-05T08:00:00.000Z",
+                  "deleted": false,
+                  "parentId": null,
+                  "order": "a1",
+                  "title": "Te Doen "
+                },
+                "fieldTs": {
+                  "createdAt": "001796116200000:00000:SERVER",
+                  "deleted": "001796116200000:00000:SERVER",
+                  "parentId": "001796116200000:00000:SERVER",
+                  "order": "001796116200000:00000:SERVER",
+                  "title": "001796116200000:00000:SERVER"
+                }
+              }
+            ]
+          }
+        },
+        "spaceId": "01MAZ0000000000000000LOCAL",
+        "stamps": [
+          "001796374800000:00001:DEVICE",
+          "001796374800000:00002:DEVICE",
+          "001796374800000:00003:DEVICE",
+          "001796374800000:00004:DEVICE",
+          "001796374800000:00005:DEVICE"
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "records": [
+          {
+            "entityType": "area",
+            "id": "0000000000000000000000A001",
+            "spaceId": "01MAZ0000000000000000LOCAL",
+            "data": {
+              "id": "0000000000000000000000A001",
+              "createdAt": "2026-01-05T08:00:00.000Z",
+              "deleted": false,
+              "order": "a1",
+              "icon": null,
+              "color": null,
+              "reviewedAt": null,
+              "reviewEvery": null,
+              "title": "Werk"
+            },
+            "fieldTs": {
+              "createdAt": "001796116200000:00000:SERVER",
+              "deleted": "001796116200000:00000:SERVER",
+              "order": "001796116200000:00000:SERVER",
+              "icon": "001796116200000:00000:SERVER",
+              "color": "001796116200000:00000:SERVER",
+              "reviewedAt": "001796116200000:00000:SERVER",
+              "reviewEvery": "001796116200000:00000:SERVER",
+              "title": "001796116200000:00000:SERVER"
+            }
+          },
+          {
+            "entityType": "task",
+            "id": "0000000000000000000000T001",
+            "spaceId": "01MAZ0000000000000000LOCAL",
+            "data": {
+              "id": "0000000000000000000000T001",
+              "createdAt": "2026-01-05T08:00:00.000Z",
+              "deleted": false,
+              "notes": "",
+              "status": "open",
+              "projectId": null,
+              "headingId": null,
+              "areaId": "0000000000000000000000A001",
+              "when": {
+                "kind": "anytime"
+              },
+              "daypart": null,
+              "duration": null,
+              "reminder": null,
+              "deadline": null,
+              "tagIds": [],
+              "repeat": null,
+              "templateId": null,
+              "order": "a1",
+              "todayOrder": null,
+              "completedAt": null,
+              "assigneeId": null,
+              "title": "Task 1"
+            },
+            "fieldTs": {
+              "createdAt": "001796116200000:00000:SERVER",
+              "deleted": "001796116200000:00000:SERVER",
+              "notes": "001796116200000:00000:SERVER",
+              "status": "001796116200000:00000:SERVER",
+              "projectId": "001796116200000:00000:SERVER",
+              "headingId": "001796116200000:00000:SERVER",
+              "areaId": "001796116200000:00000:SERVER",
+              "when": "001796116200000:00000:SERVER",
+              "daypart": "001796116200000:00000:SERVER",
+              "duration": "001796116200000:00000:SERVER",
+              "reminder": "001796116200000:00000:SERVER",
+              "deadline": "001796116200000:00000:SERVER",
+              "tagIds": "001796116200000:00000:SERVER",
+              "repeat": "001796116200000:00000:SERVER",
+              "templateId": "001796116200000:00000:SERVER",
+              "order": "001796116200000:00000:SERVER",
+              "todayOrder": "001796116200000:00000:SERVER",
+              "completedAt": "001796116200000:00000:SERVER",
+              "assigneeId": "001796116200000:00000:SERVER",
+              "title": "001796116200000:00000:SERVER"
+            }
+          },
+          {
+            "entityType": "tag",
+            "id": "0000000000000000000000G001",
+            "spaceId": "01MAZ0000000000000000LOCAL",
+            "data": {
+              "id": "0000000000000000000000G001",
+              "createdAt": "2026-01-05T08:00:00.000Z",
+              "deleted": false,
+              "parentId": null,
+              "order": "a1",
+              "title": "te doen"
+            },
+            "fieldTs": {
+              "createdAt": "001796116200000:00000:SERVER",
+              "deleted": "001796116200000:00000:SERVER",
+              "parentId": "001796116200000:00000:SERVER",
+              "order": "001796116200000:00000:SERVER",
+              "title": "001796116200000:00000:SERVER"
+            }
+          }
+        ],
+        "counts": {
+          "area": {
+            "created": 0,
+            "updated": 0,
+            "unchanged": 1,
+            "skipped": 0
+          },
+          "project": {
+            "created": 0,
+            "updated": 0,
+            "unchanged": 0,
+            "skipped": 0
+          },
+          "heading": {
+            "created": 0,
+            "updated": 0,
+            "unchanged": 0,
+            "skipped": 0
+          },
+          "task": {
+            "created": 0,
+            "updated": 0,
+            "unchanged": 1,
+            "skipped": 0
+          },
+          "checklistItem": {
+            "created": 0,
+            "updated": 0,
+            "unchanged": 0,
+            "skipped": 0
+          },
+          "tag": {
+            "created": 0,
+            "updated": 0,
+            "unchanged": 1,
+            "skipped": 0
+          }
+        },
+        "total": {
+          "created": 0,
+          "updated": 0,
+          "unchanged": 3,
+          "skipped": 0
+        }
+      }
+    },
+    {
+      "name": "field by field: a newer title from the file wins, newer local notes stay",
+      "op": "importFile",
+      "input": {
+        "records": [
+          {
+            "entityType": "task",
+            "id": "0000000000000000000000T001",
+            "spaceId": "01MAZ0000000000000000LOCAL",
+            "data": {
+              "id": "0000000000000000000000T001",
+              "createdAt": "2026-01-05T08:00:00.000Z",
+              "deleted": false,
+              "notes": "local notes",
+              "status": "open",
+              "projectId": null,
+              "headingId": null,
+              "areaId": null,
+              "when": {
+                "kind": "inbox"
+              },
+              "daypart": null,
+              "duration": null,
+              "reminder": null,
+              "deadline": null,
+              "tagIds": [],
+              "repeat": null,
+              "templateId": null,
+              "order": "a1",
+              "todayOrder": null,
+              "completedAt": null,
+              "assigneeId": null,
+              "title": "Mine"
+            },
+            "fieldTs": {
+              "createdAt": "001796115900000:00000:DEVICE",
+              "deleted": "001796115900000:00000:DEVICE",
+              "notes": "001796116800000:00000:DEVICE",
+              "status": "001796115900000:00000:DEVICE",
+              "projectId": "001796115900000:00000:DEVICE",
+              "headingId": "001796115900000:00000:DEVICE",
+              "areaId": "001796115900000:00000:DEVICE",
+              "when": "001796115900000:00000:DEVICE",
+              "daypart": "001796115900000:00000:DEVICE",
+              "duration": "001796115900000:00000:DEVICE",
+              "reminder": "001796115900000:00000:DEVICE",
+              "deadline": "001796115900000:00000:DEVICE",
+              "tagIds": "001796115900000:00000:DEVICE",
+              "repeat": "001796115900000:00000:DEVICE",
+              "templateId": "001796115900000:00000:DEVICE",
+              "order": "001796115900000:00000:DEVICE",
+              "todayOrder": "001796115900000:00000:DEVICE",
+              "completedAt": "001796115900000:00000:DEVICE",
+              "assigneeId": "001796115900000:00000:DEVICE",
+              "title": "001796115900000:00000:DEVICE"
+            }
+          }
+        ],
+        "file": {
+          "format": "dingen-export",
+          "version": 3,
+          "appVersion": "1.0.0",
+          "exportedAt": "2026-12-02T10:00:00.000Z",
+          "spaces": [
+            {
+              "id": "S1",
+              "kind": "personal"
+            }
+          ],
+          "entities": {
+            "area": [],
+            "project": [],
+            "heading": [],
+            "task": [
+              {
+                "id": "0000000000000000000000T001",
+                "spaceId": "S1",
+                "data": {
+                  "id": "0000000000000000000000T001",
+                  "createdAt": "2026-01-05T08:00:00.000Z",
+                  "deleted": false,
+                  "notes": "file notes",
+                  "status": "open",
+                  "projectId": null,
+                  "headingId": null,
+                  "areaId": null,
+                  "when": {
+                    "kind": "inbox"
+                  },
+                  "daypart": null,
+                  "duration": null,
+                  "reminder": null,
+                  "deadline": null,
+                  "tagIds": [],
+                  "repeat": null,
+                  "templateId": null,
+                  "order": "a1",
+                  "todayOrder": null,
+                  "completedAt": null,
+                  "assigneeId": null,
+                  "title": "Theirs"
+                },
+                "fieldTs": {
+                  "createdAt": "001796116200000:00000:SERVER",
+                  "deleted": "001796116200000:00000:SERVER",
+                  "notes": "001796116200000:00000:SERVER",
+                  "status": "001796116200000:00000:SERVER",
+                  "projectId": "001796116200000:00000:SERVER",
+                  "headingId": "001796116200000:00000:SERVER",
+                  "areaId": "001796116200000:00000:SERVER",
+                  "when": "001796116200000:00000:SERVER",
+                  "daypart": "001796116200000:00000:SERVER",
+                  "duration": "001796116200000:00000:SERVER",
+                  "reminder": "001796116200000:00000:SERVER",
+                  "deadline": "001796116200000:00000:SERVER",
+                  "tagIds": "001796116200000:00000:SERVER",
+                  "repeat": "001796116200000:00000:SERVER",
+                  "templateId": "001796116200000:00000:SERVER",
+                  "order": "001796116200000:00000:SERVER",
+                  "todayOrder": "001796116200000:00000:SERVER",
+                  "completedAt": "001796116200000:00000:SERVER",
+                  "assigneeId": "001796116200000:00000:SERVER",
+                  "title": "001796116200000:00000:SERVER"
+                }
+              }
+            ],
+            "checklistItem": [],
+            "tag": []
+          }
+        },
+        "spaceId": "01MAZ0000000000000000LOCAL",
+        "stamps": [
+          "001796374800000:00001:DEVICE",
+          "001796374800000:00002:DEVICE",
+          "001796374800000:00003:DEVICE",
+          "001796374800000:00004:DEVICE",
+          "001796374800000:00005:DEVICE"
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "records": [
+          {
+            "entityType": "task",
+            "id": "0000000000000000000000T001",
+            "spaceId": "01MAZ0000000000000000LOCAL",
+            "data": {
+              "id": "0000000000000000000000T001",
+              "createdAt": "2026-01-05T08:00:00.000Z",
+              "deleted": false,
+              "notes": "local notes",
+              "status": "open",
+              "projectId": null,
+              "headingId": null,
+              "areaId": null,
+              "when": {
+                "kind": "inbox"
+              },
+              "daypart": null,
+              "duration": null,
+              "reminder": null,
+              "deadline": null,
+              "tagIds": [],
+              "repeat": null,
+              "templateId": null,
+              "order": "a1",
+              "todayOrder": null,
+              "completedAt": null,
+              "assigneeId": null,
+              "title": "Theirs"
+            },
+            "fieldTs": {
+              "createdAt": "001796116200000:00000:SERVER",
+              "deleted": "001796116200000:00000:SERVER",
+              "notes": "001796116800000:00000:DEVICE",
+              "status": "001796116200000:00000:SERVER",
+              "projectId": "001796116200000:00000:SERVER",
+              "headingId": "001796116200000:00000:SERVER",
+              "areaId": "001796116200000:00000:SERVER",
+              "when": "001796116200000:00000:SERVER",
+              "daypart": "001796116200000:00000:SERVER",
+              "duration": "001796116200000:00000:SERVER",
+              "reminder": "001796116200000:00000:SERVER",
+              "deadline": "001796116200000:00000:SERVER",
+              "tagIds": "001796116200000:00000:SERVER",
+              "repeat": "001796116200000:00000:SERVER",
+              "templateId": "001796116200000:00000:SERVER",
+              "order": "001796116200000:00000:SERVER",
+              "todayOrder": "001796116200000:00000:SERVER",
+              "completedAt": "001796116200000:00000:SERVER",
+              "assigneeId": "001796116200000:00000:SERVER",
+              "title": "001796116200000:00000:SERVER"
+            }
+          }
+        ],
+        "counts": {
+          "area": {
+            "created": 0,
+            "updated": 0,
+            "unchanged": 0,
+            "skipped": 0
+          },
+          "project": {
+            "created": 0,
+            "updated": 0,
+            "unchanged": 0,
+            "skipped": 0
+          },
+          "heading": {
+            "created": 0,
+            "updated": 0,
+            "unchanged": 0,
+            "skipped": 0
+          },
+          "task": {
+            "created": 0,
+            "updated": 1,
+            "unchanged": 0,
+            "skipped": 0
+          },
+          "checklistItem": {
+            "created": 0,
+            "updated": 0,
+            "unchanged": 0,
+            "skipped": 0
+          },
+          "tag": {
+            "created": 0,
+            "updated": 0,
+            "unchanged": 0,
+            "skipped": 0
+          }
+        },
+        "total": {
+          "created": 0,
+          "updated": 1,
+          "unchanged": 0,
+          "skipped": 0
+        }
+      }
+    },
+    {
+      "name": "a tombstone in the file deletes the task when it is newer",
+      "op": "importFile",
+      "input": {
+        "records": [
+          {
+            "entityType": "task",
+            "id": "0000000000000000000000T001",
+            "spaceId": "01MAZ0000000000000000LOCAL",
+            "data": {
+              "id": "0000000000000000000000T001",
+              "createdAt": "2026-01-05T08:00:00.000Z",
+              "deleted": false,
+              "notes": "",
+              "status": "open",
+              "projectId": null,
+              "headingId": null,
+              "areaId": null,
+              "when": {
+                "kind": "inbox"
+              },
+              "daypart": null,
+              "duration": null,
+              "reminder": null,
+              "deadline": null,
+              "tagIds": [],
+              "repeat": null,
+              "templateId": null,
+              "order": "a1",
+              "todayOrder": null,
+              "completedAt": null,
+              "assigneeId": null,
+              "title": "Task 1"
+            },
+            "fieldTs": {
+              "createdAt": "001796115900000:00000:DEVICE",
+              "deleted": "001796115900000:00000:DEVICE",
+              "notes": "001796115900000:00000:DEVICE",
+              "status": "001796115900000:00000:DEVICE",
+              "projectId": "001796115900000:00000:DEVICE",
+              "headingId": "001796115900000:00000:DEVICE",
+              "areaId": "001796115900000:00000:DEVICE",
+              "when": "001796115900000:00000:DEVICE",
+              "daypart": "001796115900000:00000:DEVICE",
+              "duration": "001796115900000:00000:DEVICE",
+              "reminder": "001796115900000:00000:DEVICE",
+              "deadline": "001796115900000:00000:DEVICE",
+              "tagIds": "001796115900000:00000:DEVICE",
+              "repeat": "001796115900000:00000:DEVICE",
+              "templateId": "001796115900000:00000:DEVICE",
+              "order": "001796115900000:00000:DEVICE",
+              "todayOrder": "001796115900000:00000:DEVICE",
+              "completedAt": "001796115900000:00000:DEVICE",
+              "assigneeId": "001796115900000:00000:DEVICE",
+              "title": "001796115900000:00000:DEVICE"
+            }
+          }
+        ],
+        "file": {
+          "format": "dingen-export",
+          "version": 3,
+          "appVersion": "1.0.0",
+          "exportedAt": "2026-12-02T10:00:00.000Z",
+          "spaces": [
+            {
+              "id": "S1",
+              "kind": "personal"
+            }
+          ],
+          "entities": {
+            "area": [],
+            "project": [],
+            "heading": [],
+            "task": [
+              {
+                "id": "0000000000000000000000T001",
+                "spaceId": "S1",
+                "data": {
+                  "id": "0000000000000000000000T001",
+                  "createdAt": "2026-01-05T08:00:00.000Z",
+                  "deleted": true,
+                  "notes": "",
+                  "status": "open",
+                  "projectId": null,
+                  "headingId": null,
+                  "areaId": null,
+                  "when": {
+                    "kind": "inbox"
+                  },
+                  "daypart": null,
+                  "duration": null,
+                  "reminder": null,
+                  "deadline": null,
+                  "tagIds": [],
+                  "repeat": null,
+                  "templateId": null,
+                  "order": "a1",
+                  "todayOrder": null,
+                  "completedAt": null,
+                  "assigneeId": null,
+                  "title": "Task 1"
+                },
+                "fieldTs": {
+                  "createdAt": "001796115900000:00000:DEVICE",
+                  "deleted": "001796117400000:00000:SERVER",
+                  "notes": "001796115900000:00000:DEVICE",
+                  "status": "001796115900000:00000:DEVICE",
+                  "projectId": "001796115900000:00000:DEVICE",
+                  "headingId": "001796115900000:00000:DEVICE",
+                  "areaId": "001796115900000:00000:DEVICE",
+                  "when": "001796115900000:00000:DEVICE",
+                  "daypart": "001796115900000:00000:DEVICE",
+                  "duration": "001796115900000:00000:DEVICE",
+                  "reminder": "001796115900000:00000:DEVICE",
+                  "deadline": "001796115900000:00000:DEVICE",
+                  "tagIds": "001796115900000:00000:DEVICE",
+                  "repeat": "001796115900000:00000:DEVICE",
+                  "templateId": "001796115900000:00000:DEVICE",
+                  "order": "001796115900000:00000:DEVICE",
+                  "todayOrder": "001796115900000:00000:DEVICE",
+                  "completedAt": "001796115900000:00000:DEVICE",
+                  "assigneeId": "001796115900000:00000:DEVICE",
+                  "title": "001796115900000:00000:DEVICE"
+                }
+              }
+            ],
+            "checklistItem": [],
+            "tag": []
+          }
+        },
+        "spaceId": "01MAZ0000000000000000LOCAL",
+        "stamps": [
+          "001796374800000:00001:DEVICE",
+          "001796374800000:00002:DEVICE",
+          "001796374800000:00003:DEVICE",
+          "001796374800000:00004:DEVICE",
+          "001796374800000:00005:DEVICE"
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "records": [
+          {
+            "entityType": "task",
+            "id": "0000000000000000000000T001",
+            "spaceId": "01MAZ0000000000000000LOCAL",
+            "data": {
+              "id": "0000000000000000000000T001",
+              "createdAt": "2026-01-05T08:00:00.000Z",
+              "deleted": true,
+              "notes": "",
+              "status": "open",
+              "projectId": null,
+              "headingId": null,
+              "areaId": null,
+              "when": {
+                "kind": "inbox"
+              },
+              "daypart": null,
+              "duration": null,
+              "reminder": null,
+              "deadline": null,
+              "tagIds": [],
+              "repeat": null,
+              "templateId": null,
+              "order": "a1",
+              "todayOrder": null,
+              "completedAt": null,
+              "assigneeId": null,
+              "title": "Task 1"
+            },
+            "fieldTs": {
+              "createdAt": "001796115900000:00000:DEVICE",
+              "deleted": "001796117400000:00000:SERVER",
+              "notes": "001796115900000:00000:DEVICE",
+              "status": "001796115900000:00000:DEVICE",
+              "projectId": "001796115900000:00000:DEVICE",
+              "headingId": "001796115900000:00000:DEVICE",
+              "areaId": "001796115900000:00000:DEVICE",
+              "when": "001796115900000:00000:DEVICE",
+              "daypart": "001796115900000:00000:DEVICE",
+              "duration": "001796115900000:00000:DEVICE",
+              "reminder": "001796115900000:00000:DEVICE",
+              "deadline": "001796115900000:00000:DEVICE",
+              "tagIds": "001796115900000:00000:DEVICE",
+              "repeat": "001796115900000:00000:DEVICE",
+              "templateId": "001796115900000:00000:DEVICE",
+              "order": "001796115900000:00000:DEVICE",
+              "todayOrder": "001796115900000:00000:DEVICE",
+              "completedAt": "001796115900000:00000:DEVICE",
+              "assigneeId": "001796115900000:00000:DEVICE",
+              "title": "001796115900000:00000:DEVICE"
+            }
+          }
+        ],
+        "counts": {
+          "area": {
+            "created": 0,
+            "updated": 0,
+            "unchanged": 0,
+            "skipped": 0
+          },
+          "project": {
+            "created": 0,
+            "updated": 0,
+            "unchanged": 0,
+            "skipped": 0
+          },
+          "heading": {
+            "created": 0,
+            "updated": 0,
+            "unchanged": 0,
+            "skipped": 0
+          },
+          "task": {
+            "created": 0,
+            "updated": 1,
+            "unchanged": 0,
+            "skipped": 0
+          },
+          "checklistItem": {
+            "created": 0,
+            "updated": 0,
+            "unchanged": 0,
+            "skipped": 0
+          },
+          "tag": {
+            "created": 0,
+            "updated": 0,
+            "unchanged": 0,
+            "skipped": 0
+          }
+        },
+        "total": {
+          "created": 0,
+          "updated": 1,
+          "unchanged": 0,
+          "skipped": 0
+        }
+      }
+    },
+    {
+      "name": "a tombstone in the file loses against a newer local edit of deleted",
+      "op": "importFile",
+      "input": {
+        "records": [
+          {
+            "entityType": "task",
+            "id": "0000000000000000000000T001",
+            "spaceId": "01MAZ0000000000000000LOCAL",
+            "data": {
+              "id": "0000000000000000000000T001",
+              "createdAt": "2026-01-05T08:00:00.000Z",
+              "deleted": false,
+              "notes": "",
+              "status": "open",
+              "projectId": null,
+              "headingId": null,
+              "areaId": null,
+              "when": {
+                "kind": "inbox"
+              },
+              "daypart": null,
+              "duration": null,
+              "reminder": null,
+              "deadline": null,
+              "tagIds": [],
+              "repeat": null,
+              "templateId": null,
+              "order": "a1",
+              "todayOrder": null,
+              "completedAt": null,
+              "assigneeId": null,
+              "title": "Task 1"
+            },
+            "fieldTs": {
+              "createdAt": "001796115900000:00000:DEVICE",
+              "deleted": "001796118000000:00000:DEVICE",
+              "notes": "001796115900000:00000:DEVICE",
+              "status": "001796115900000:00000:DEVICE",
+              "projectId": "001796115900000:00000:DEVICE",
+              "headingId": "001796115900000:00000:DEVICE",
+              "areaId": "001796115900000:00000:DEVICE",
+              "when": "001796115900000:00000:DEVICE",
+              "daypart": "001796115900000:00000:DEVICE",
+              "duration": "001796115900000:00000:DEVICE",
+              "reminder": "001796115900000:00000:DEVICE",
+              "deadline": "001796115900000:00000:DEVICE",
+              "tagIds": "001796115900000:00000:DEVICE",
+              "repeat": "001796115900000:00000:DEVICE",
+              "templateId": "001796115900000:00000:DEVICE",
+              "order": "001796115900000:00000:DEVICE",
+              "todayOrder": "001796115900000:00000:DEVICE",
+              "completedAt": "001796115900000:00000:DEVICE",
+              "assigneeId": "001796115900000:00000:DEVICE",
+              "title": "001796115900000:00000:DEVICE"
+            }
+          }
+        ],
+        "file": {
+          "format": "dingen-export",
+          "version": 3,
+          "appVersion": "1.0.0",
+          "exportedAt": "2026-12-02T10:00:00.000Z",
+          "spaces": [
+            {
+              "id": "S1",
+              "kind": "personal"
+            }
+          ],
+          "entities": {
+            "area": [],
+            "project": [],
+            "heading": [],
+            "task": [
+              {
+                "id": "0000000000000000000000T001",
+                "spaceId": "S1",
+                "data": {
+                  "id": "0000000000000000000000T001",
+                  "createdAt": "2026-01-05T08:00:00.000Z",
+                  "deleted": true,
+                  "notes": "",
+                  "status": "open",
+                  "projectId": null,
+                  "headingId": null,
+                  "areaId": null,
+                  "when": {
+                    "kind": "inbox"
+                  },
+                  "daypart": null,
+                  "duration": null,
+                  "reminder": null,
+                  "deadline": null,
+                  "tagIds": [],
+                  "repeat": null,
+                  "templateId": null,
+                  "order": "a1",
+                  "todayOrder": null,
+                  "completedAt": null,
+                  "assigneeId": null,
+                  "title": "Task 1"
+                },
+                "fieldTs": {
+                  "createdAt": "001796115900000:00000:DEVICE",
+                  "deleted": "001796117400000:00000:SERVER",
+                  "notes": "001796115900000:00000:DEVICE",
+                  "status": "001796115900000:00000:DEVICE",
+                  "projectId": "001796115900000:00000:DEVICE",
+                  "headingId": "001796115900000:00000:DEVICE",
+                  "areaId": "001796115900000:00000:DEVICE",
+                  "when": "001796115900000:00000:DEVICE",
+                  "daypart": "001796115900000:00000:DEVICE",
+                  "duration": "001796115900000:00000:DEVICE",
+                  "reminder": "001796115900000:00000:DEVICE",
+                  "deadline": "001796115900000:00000:DEVICE",
+                  "tagIds": "001796115900000:00000:DEVICE",
+                  "repeat": "001796115900000:00000:DEVICE",
+                  "templateId": "001796115900000:00000:DEVICE",
+                  "order": "001796115900000:00000:DEVICE",
+                  "todayOrder": "001796115900000:00000:DEVICE",
+                  "completedAt": "001796115900000:00000:DEVICE",
+                  "assigneeId": "001796115900000:00000:DEVICE",
+                  "title": "001796115900000:00000:DEVICE"
+                }
+              }
+            ],
+            "checklistItem": [],
+            "tag": []
+          }
+        },
+        "spaceId": "01MAZ0000000000000000LOCAL",
+        "stamps": [
+          "001796374800000:00001:DEVICE",
+          "001796374800000:00002:DEVICE",
+          "001796374800000:00003:DEVICE",
+          "001796374800000:00004:DEVICE",
+          "001796374800000:00005:DEVICE"
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "records": [
+          {
+            "entityType": "task",
+            "id": "0000000000000000000000T001",
+            "spaceId": "01MAZ0000000000000000LOCAL",
+            "data": {
+              "id": "0000000000000000000000T001",
+              "createdAt": "2026-01-05T08:00:00.000Z",
+              "deleted": false,
+              "notes": "",
+              "status": "open",
+              "projectId": null,
+              "headingId": null,
+              "areaId": null,
+              "when": {
+                "kind": "inbox"
+              },
+              "daypart": null,
+              "duration": null,
+              "reminder": null,
+              "deadline": null,
+              "tagIds": [],
+              "repeat": null,
+              "templateId": null,
+              "order": "a1",
+              "todayOrder": null,
+              "completedAt": null,
+              "assigneeId": null,
+              "title": "Task 1"
+            },
+            "fieldTs": {
+              "createdAt": "001796115900000:00000:DEVICE",
+              "deleted": "001796118000000:00000:DEVICE",
+              "notes": "001796115900000:00000:DEVICE",
+              "status": "001796115900000:00000:DEVICE",
+              "projectId": "001796115900000:00000:DEVICE",
+              "headingId": "001796115900000:00000:DEVICE",
+              "areaId": "001796115900000:00000:DEVICE",
+              "when": "001796115900000:00000:DEVICE",
+              "daypart": "001796115900000:00000:DEVICE",
+              "duration": "001796115900000:00000:DEVICE",
+              "reminder": "001796115900000:00000:DEVICE",
+              "deadline": "001796115900000:00000:DEVICE",
+              "tagIds": "001796115900000:00000:DEVICE",
+              "repeat": "001796115900000:00000:DEVICE",
+              "templateId": "001796115900000:00000:DEVICE",
+              "order": "001796115900000:00000:DEVICE",
+              "todayOrder": "001796115900000:00000:DEVICE",
+              "completedAt": "001796115900000:00000:DEVICE",
+              "assigneeId": "001796115900000:00000:DEVICE",
+              "title": "001796115900000:00000:DEVICE"
+            }
+          }
+        ],
+        "counts": {
+          "area": {
+            "created": 0,
+            "updated": 0,
+            "unchanged": 0,
+            "skipped": 0
+          },
+          "project": {
+            "created": 0,
+            "updated": 0,
+            "unchanged": 0,
+            "skipped": 0
+          },
+          "heading": {
+            "created": 0,
+            "updated": 0,
+            "unchanged": 0,
+            "skipped": 0
+          },
+          "task": {
+            "created": 0,
+            "updated": 0,
+            "unchanged": 1,
+            "skipped": 0
+          },
+          "checklistItem": {
+            "created": 0,
+            "updated": 0,
+            "unchanged": 0,
+            "skipped": 0
+          },
+          "tag": {
+            "created": 0,
+            "updated": 0,
+            "unchanged": 0,
+            "skipped": 0
+          }
+        },
+        "total": {
+          "created": 0,
+          "updated": 0,
+          "unchanged": 1,
+          "skipped": 0
+        }
+      }
+    },
+    {
+      "name": "two tags with the same name become one: the oldest stays, tasks point to it",
+      "op": "importFile",
+      "input": {
+        "records": [
+          {
+            "entityType": "tag",
+            "id": "0000000000000000000000G002",
+            "spaceId": "01MAZ0000000000000000LOCAL",
+            "data": {
+              "id": "0000000000000000000000G002",
+              "createdAt": "2026-12-01T10:00:00.000Z",
+              "deleted": false,
+              "parentId": null,
+              "order": "a2",
+              "title": "werk"
+            },
+            "fieldTs": {
+              "createdAt": "001796115900000:00000:DEVICE",
+              "deleted": "001796115900000:00000:DEVICE",
+              "parentId": "001796115900000:00000:DEVICE",
+              "order": "001796115900000:00000:DEVICE",
+              "title": "001796115900000:00000:DEVICE"
+            }
+          },
+          {
+            "entityType": "task",
+            "id": "0000000000000000000000T002",
+            "spaceId": "01MAZ0000000000000000LOCAL",
+            "data": {
+              "id": "0000000000000000000000T002",
+              "createdAt": "2026-01-05T08:00:00.000Z",
+              "deleted": false,
+              "notes": "",
+              "status": "open",
+              "projectId": null,
+              "headingId": null,
+              "areaId": null,
+              "when": {
+                "kind": "inbox"
+              },
+              "daypart": null,
+              "duration": null,
+              "reminder": null,
+              "deadline": null,
+              "tagIds": [
+                "0000000000000000000000G002"
+              ],
+              "repeat": null,
+              "templateId": null,
+              "order": "a2",
+              "todayOrder": null,
+              "completedAt": null,
+              "assigneeId": null,
+              "title": "Task 2"
+            },
+            "fieldTs": {
+              "createdAt": "001796115900000:00000:DEVICE",
+              "deleted": "001796115900000:00000:DEVICE",
+              "notes": "001796115900000:00000:DEVICE",
+              "status": "001796115900000:00000:DEVICE",
+              "projectId": "001796115900000:00000:DEVICE",
+              "headingId": "001796115900000:00000:DEVICE",
+              "areaId": "001796115900000:00000:DEVICE",
+              "when": "001796115900000:00000:DEVICE",
+              "daypart": "001796115900000:00000:DEVICE",
+              "duration": "001796115900000:00000:DEVICE",
+              "reminder": "001796115900000:00000:DEVICE",
+              "deadline": "001796115900000:00000:DEVICE",
+              "tagIds": "001796115900000:00000:DEVICE",
+              "repeat": "001796115900000:00000:DEVICE",
+              "templateId": "001796115900000:00000:DEVICE",
+              "order": "001796115900000:00000:DEVICE",
+              "todayOrder": "001796115900000:00000:DEVICE",
+              "completedAt": "001796115900000:00000:DEVICE",
+              "assigneeId": "001796115900000:00000:DEVICE",
+              "title": "001796115900000:00000:DEVICE"
+            }
+          },
+          {
+            "entityType": "tag",
+            "id": "0000000000000000000000G003",
+            "spaceId": "01MAZ0000000000000000LOCAL",
+            "data": {
+              "id": "0000000000000000000000G003",
+              "createdAt": "2026-01-05T08:00:00.000Z",
+              "deleted": false,
+              "parentId": "0000000000000000000000G002",
+              "order": "a3",
+              "title": "urgent"
+            },
+            "fieldTs": {
+              "createdAt": "001796115900000:00000:DEVICE",
+              "deleted": "001796115900000:00000:DEVICE",
+              "parentId": "001796115900000:00000:DEVICE",
+              "order": "001796115900000:00000:DEVICE",
+              "title": "001796115900000:00000:DEVICE"
+            }
+          }
+        ],
+        "file": {
+          "format": "dingen-export",
+          "version": 3,
+          "appVersion": "1.0.0",
+          "exportedAt": "2026-12-02T10:00:00.000Z",
+          "spaces": [
+            {
+              "id": "S1",
+              "kind": "personal"
+            }
+          ],
+          "entities": {
+            "area": [],
+            "project": [],
+            "heading": [],
+            "task": [
+              {
+                "id": "0000000000000000000000T001",
+                "spaceId": "S1",
+                "data": {
+                  "id": "0000000000000000000000T001",
+                  "createdAt": "2026-01-05T08:00:00.000Z",
+                  "deleted": false,
+                  "notes": "",
+                  "status": "open",
+                  "projectId": null,
+                  "headingId": null,
+                  "areaId": null,
+                  "when": {
+                    "kind": "inbox"
+                  },
+                  "daypart": null,
+                  "duration": null,
+                  "reminder": null,
+                  "deadline": null,
+                  "tagIds": [
+                    "0000000000000000000000G001"
+                  ],
+                  "repeat": null,
+                  "templateId": null,
+                  "order": "a1",
+                  "todayOrder": null,
+                  "completedAt": null,
+                  "assigneeId": null,
+                  "title": "Task 1"
+                },
+                "fieldTs": {
+                  "createdAt": "001796115660000:00000:SERVER",
+                  "deleted": "001796115660000:00000:SERVER",
+                  "notes": "001796115660000:00000:SERVER",
+                  "status": "001796115660000:00000:SERVER",
+                  "projectId": "001796115660000:00000:SERVER",
+                  "headingId": "001796115660000:00000:SERVER",
+                  "areaId": "001796115660000:00000:SERVER",
+                  "when": "001796115660000:00000:SERVER",
+                  "daypart": "001796115660000:00000:SERVER",
+                  "duration": "001796115660000:00000:SERVER",
+                  "reminder": "001796115660000:00000:SERVER",
+                  "deadline": "001796115660000:00000:SERVER",
+                  "tagIds": "001796115660000:00000:SERVER",
+                  "repeat": "001796115660000:00000:SERVER",
+                  "templateId": "001796115660000:00000:SERVER",
+                  "order": "001796115660000:00000:SERVER",
+                  "todayOrder": "001796115660000:00000:SERVER",
+                  "completedAt": "001796115660000:00000:SERVER",
+                  "assigneeId": "001796115660000:00000:SERVER",
+                  "title": "001796115660000:00000:SERVER"
+                }
+              }
+            ],
+            "checklistItem": [],
+            "tag": [
+              {
+                "id": "0000000000000000000000G001",
+                "spaceId": "S1",
+                "data": {
+                  "id": "0000000000000000000000G001",
+                  "createdAt": "2026-11-01T10:00:00.000Z",
+                  "deleted": false,
+                  "parentId": null,
+                  "order": "a1",
+                  "title": "Werk"
+                },
+                "fieldTs": {
+                  "createdAt": "001796115660000:00000:SERVER",
+                  "deleted": "001796115660000:00000:SERVER",
+                  "parentId": "001796115660000:00000:SERVER",
+                  "order": "001796115660000:00000:SERVER",
+                  "title": "001796115660000:00000:SERVER"
+                }
+              }
+            ]
+          }
+        },
+        "spaceId": "01MAZ0000000000000000LOCAL",
+        "stamps": [
+          "001796374800000:00001:DEVICE",
+          "001796374800000:00002:DEVICE",
+          "001796374800000:00003:DEVICE",
+          "001796374800000:00004:DEVICE",
+          "001796374800000:00005:DEVICE"
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "records": [
+          {
+            "entityType": "task",
+            "id": "0000000000000000000000T001",
+            "spaceId": "01MAZ0000000000000000LOCAL",
+            "data": {
+              "id": "0000000000000000000000T001",
+              "createdAt": "2026-01-05T08:00:00.000Z",
+              "deleted": false,
+              "notes": "",
+              "status": "open",
+              "projectId": null,
+              "headingId": null,
+              "areaId": null,
+              "when": {
+                "kind": "inbox"
+              },
+              "daypart": null,
+              "duration": null,
+              "reminder": null,
+              "deadline": null,
+              "tagIds": [
+                "0000000000000000000000G001"
+              ],
+              "repeat": null,
+              "templateId": null,
+              "order": "a1",
+              "todayOrder": null,
+              "completedAt": null,
+              "assigneeId": null,
+              "title": "Task 1"
+            },
+            "fieldTs": {
+              "createdAt": "001796115660000:00000:SERVER",
+              "deleted": "001796115660000:00000:SERVER",
+              "notes": "001796115660000:00000:SERVER",
+              "status": "001796115660000:00000:SERVER",
+              "projectId": "001796115660000:00000:SERVER",
+              "headingId": "001796115660000:00000:SERVER",
+              "areaId": "001796115660000:00000:SERVER",
+              "when": "001796115660000:00000:SERVER",
+              "daypart": "001796115660000:00000:SERVER",
+              "duration": "001796115660000:00000:SERVER",
+              "reminder": "001796115660000:00000:SERVER",
+              "deadline": "001796115660000:00000:SERVER",
+              "tagIds": "001796115660000:00000:SERVER",
+              "repeat": "001796115660000:00000:SERVER",
+              "templateId": "001796115660000:00000:SERVER",
+              "order": "001796115660000:00000:SERVER",
+              "todayOrder": "001796115660000:00000:SERVER",
+              "completedAt": "001796115660000:00000:SERVER",
+              "assigneeId": "001796115660000:00000:SERVER",
+              "title": "001796115660000:00000:SERVER"
+            }
+          },
+          {
+            "entityType": "task",
+            "id": "0000000000000000000000T002",
+            "spaceId": "01MAZ0000000000000000LOCAL",
+            "data": {
+              "id": "0000000000000000000000T002",
+              "createdAt": "2026-01-05T08:00:00.000Z",
+              "deleted": false,
+              "notes": "",
+              "status": "open",
+              "projectId": null,
+              "headingId": null,
+              "areaId": null,
+              "when": {
+                "kind": "inbox"
+              },
+              "daypart": null,
+              "duration": null,
+              "reminder": null,
+              "deadline": null,
+              "tagIds": [
+                "0000000000000000000000G001"
+              ],
+              "repeat": null,
+              "templateId": null,
+              "order": "a2",
+              "todayOrder": null,
+              "completedAt": null,
+              "assigneeId": null,
+              "title": "Task 2"
+            },
+            "fieldTs": {
+              "createdAt": "001796115900000:00000:DEVICE",
+              "deleted": "001796115900000:00000:DEVICE",
+              "notes": "001796115900000:00000:DEVICE",
+              "status": "001796115900000:00000:DEVICE",
+              "projectId": "001796115900000:00000:DEVICE",
+              "headingId": "001796115900000:00000:DEVICE",
+              "areaId": "001796115900000:00000:DEVICE",
+              "when": "001796115900000:00000:DEVICE",
+              "daypart": "001796115900000:00000:DEVICE",
+              "duration": "001796115900000:00000:DEVICE",
+              "reminder": "001796115900000:00000:DEVICE",
+              "deadline": "001796115900000:00000:DEVICE",
+              "tagIds": "001796374800000:00002:DEVICE",
+              "repeat": "001796115900000:00000:DEVICE",
+              "templateId": "001796115900000:00000:DEVICE",
+              "order": "001796115900000:00000:DEVICE",
+              "todayOrder": "001796115900000:00000:DEVICE",
+              "completedAt": "001796115900000:00000:DEVICE",
+              "assigneeId": "001796115900000:00000:DEVICE",
+              "title": "001796115900000:00000:DEVICE"
+            }
+          },
+          {
+            "entityType": "tag",
+            "id": "0000000000000000000000G001",
+            "spaceId": "01MAZ0000000000000000LOCAL",
+            "data": {
+              "id": "0000000000000000000000G001",
+              "createdAt": "2026-11-01T10:00:00.000Z",
+              "deleted": false,
+              "parentId": null,
+              "order": "a1",
+              "title": "werk"
+            },
+            "fieldTs": {
+              "createdAt": "001796115660000:00000:SERVER",
+              "deleted": "001796115660000:00000:SERVER",
+              "parentId": "001796115660000:00000:SERVER",
+              "order": "001796115660000:00000:SERVER",
+              "title": "001796115660000:00000:SERVER"
+            }
+          },
+          {
+            "entityType": "tag",
+            "id": "0000000000000000000000G002",
+            "spaceId": "01MAZ0000000000000000LOCAL",
+            "data": {
+              "id": "0000000000000000000000G002",
+              "createdAt": "2026-12-01T10:00:00.000Z",
+              "deleted": true,
+              "parentId": null,
+              "order": "a2",
+              "title": "werk"
+            },
+            "fieldTs": {
+              "createdAt": "001796115900000:00000:DEVICE",
+              "deleted": "001796374800000:00003:DEVICE",
+              "parentId": "001796115900000:00000:DEVICE",
+              "order": "001796115900000:00000:DEVICE",
+              "title": "001796115900000:00000:DEVICE"
+            }
+          },
+          {
+            "entityType": "tag",
+            "id": "0000000000000000000000G003",
+            "spaceId": "01MAZ0000000000000000LOCAL",
+            "data": {
+              "id": "0000000000000000000000G003",
+              "createdAt": "2026-01-05T08:00:00.000Z",
+              "deleted": false,
+              "parentId": "0000000000000000000000G001",
+              "order": "a3",
+              "title": "urgent"
+            },
+            "fieldTs": {
+              "createdAt": "001796115900000:00000:DEVICE",
+              "deleted": "001796115900000:00000:DEVICE",
+              "parentId": "001796374800000:00001:DEVICE",
+              "order": "001796115900000:00000:DEVICE",
+              "title": "001796115900000:00000:DEVICE"
+            }
+          }
+        ],
+        "counts": {
+          "area": {
+            "created": 0,
+            "updated": 0,
+            "unchanged": 0,
+            "skipped": 0
+          },
+          "project": {
+            "created": 0,
+            "updated": 0,
+            "unchanged": 0,
+            "skipped": 0
+          },
+          "heading": {
+            "created": 0,
+            "updated": 0,
+            "unchanged": 0,
+            "skipped": 0
+          },
+          "task": {
+            "created": 1,
+            "updated": 0,
+            "unchanged": 0,
+            "skipped": 0
+          },
+          "checklistItem": {
+            "created": 0,
+            "updated": 0,
+            "unchanged": 0,
+            "skipped": 0
+          },
+          "tag": {
+            "created": 1,
+            "updated": 0,
+            "unchanged": 0,
+            "skipped": 0
+          }
+        },
+        "total": {
+          "created": 2,
+          "updated": 0,
+          "unchanged": 0,
+          "skipped": 0
+        }
+      }
+    },
+    {
+      "name": "a shared space in the file maps to the local space as well",
+      "op": "importFile",
+      "input": {
+        "records": [],
+        "file": {
+          "format": "dingen-export",
+          "version": 3,
+          "appVersion": "1.0.0",
+          "exportedAt": "2026-12-02T10:00:00.000Z",
+          "spaces": [
+            {
+              "id": "P",
+              "kind": "personal"
+            },
+            {
+              "id": "SHAREDSPACE",
+              "kind": "shared"
+            }
+          ],
+          "entities": {
+            "area": [],
+            "project": [
+              {
+                "id": "0000000000000000000000P001",
+                "spaceId": "P",
+                "data": {
+                  "id": "0000000000000000000000P001",
+                  "createdAt": "2026-01-05T08:00:00.000Z",
+                  "deleted": false,
+                  "notes": "",
+                  "areaId": null,
+                  "status": "open",
+                  "when": {
+                    "kind": "anytime"
+                  },
+                  "deadline": null,
+                  "tagIds": [],
+                  "order": "a1",
+                  "completedAt": null,
+                  "reviewedAt": null,
+                  "reviewEvery": null,
+                  "title": "Project 1"
+                },
+                "fieldTs": {
+                  "createdAt": "001796115660000:00000:SERVER",
+                  "deleted": "001796115660000:00000:SERVER",
+                  "notes": "001796115660000:00000:SERVER",
+                  "areaId": "001796115660000:00000:SERVER",
+                  "status": "001796115660000:00000:SERVER",
+                  "when": "001796115660000:00000:SERVER",
+                  "deadline": "001796115660000:00000:SERVER",
+                  "tagIds": "001796115660000:00000:SERVER",
+                  "order": "001796115660000:00000:SERVER",
+                  "completedAt": "001796115660000:00000:SERVER",
+                  "reviewedAt": "001796115660000:00000:SERVER",
+                  "reviewEvery": "001796115660000:00000:SERVER",
+                  "title": "001796115660000:00000:SERVER"
+                }
+              }
+            ],
+            "heading": [],
+            "task": [],
+            "checklistItem": [],
+            "tag": []
+          }
+        },
+        "spaceId": "01MAZ0000000000000000LOCAL",
+        "stamps": [
+          "001796374800000:00001:DEVICE",
+          "001796374800000:00002:DEVICE",
+          "001796374800000:00003:DEVICE",
+          "001796374800000:00004:DEVICE",
+          "001796374800000:00005:DEVICE"
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "records": [
+          {
+            "entityType": "project",
+            "id": "0000000000000000000000P001",
+            "spaceId": "01MAZ0000000000000000LOCAL",
+            "data": {
+              "id": "0000000000000000000000P001",
+              "createdAt": "2026-01-05T08:00:00.000Z",
+              "deleted": false,
+              "notes": "",
+              "areaId": null,
+              "status": "open",
+              "when": {
+                "kind": "anytime"
+              },
+              "deadline": null,
+              "tagIds": [],
+              "order": "a1",
+              "completedAt": null,
+              "reviewedAt": null,
+              "reviewEvery": null,
+              "title": "Project 1"
+            },
+            "fieldTs": {
+              "createdAt": "001796115660000:00000:SERVER",
+              "deleted": "001796115660000:00000:SERVER",
+              "notes": "001796115660000:00000:SERVER",
+              "areaId": "001796115660000:00000:SERVER",
+              "status": "001796115660000:00000:SERVER",
+              "when": "001796115660000:00000:SERVER",
+              "deadline": "001796115660000:00000:SERVER",
+              "tagIds": "001796115660000:00000:SERVER",
+              "order": "001796115660000:00000:SERVER",
+              "completedAt": "001796115660000:00000:SERVER",
+              "reviewedAt": "001796115660000:00000:SERVER",
+              "reviewEvery": "001796115660000:00000:SERVER",
+              "title": "001796115660000:00000:SERVER"
+            }
+          }
+        ],
+        "counts": {
+          "area": {
+            "created": 0,
+            "updated": 0,
+            "unchanged": 0,
+            "skipped": 0
+          },
+          "project": {
+            "created": 1,
+            "updated": 0,
+            "unchanged": 0,
+            "skipped": 0
+          },
+          "heading": {
+            "created": 0,
+            "updated": 0,
+            "unchanged": 0,
+            "skipped": 0
+          },
+          "task": {
+            "created": 0,
+            "updated": 0,
+            "unchanged": 0,
+            "skipped": 0
+          },
+          "checklistItem": {
+            "created": 0,
+            "updated": 0,
+            "unchanged": 0,
+            "skipped": 0
+          },
+          "tag": {
+            "created": 0,
+            "updated": 0,
+            "unchanged": 0,
+            "skipped": 0
+          }
+        },
+        "total": {
+          "created": 1,
+          "updated": 0,
+          "unchanged": 0,
+          "skipped": 0
+        }
+      }
+    },
+    {
+      "name": "a format 2 file is refused: a server reads it",
+      "op": "importFile",
+      "input": {
+        "records": [],
+        "file": {
+          "format": "dingen-export",
+          "version": 2,
+          "appVersion": "1.0.0",
+          "exportedAt": "2026-12-02T10:00:00.000Z",
+          "spaces": [
+            {
+              "id": "S1",
+              "kind": "personal"
+            }
+          ],
+          "entities": {
+            "area": [],
+            "project": [],
+            "heading": [],
+            "task": [
+              {
+                "id": "0000000000000000000000T001",
+                "spaceId": "S1",
+                "data": {
+                  "id": "0000000000000000000000T001",
+                  "createdAt": "2026-01-05T08:00:00.000Z",
+                  "deleted": false,
+                  "notes": "",
+                  "status": "open",
+                  "projectId": null,
+                  "headingId": null,
+                  "areaId": null,
+                  "when": {
+                    "kind": "inbox"
+                  },
+                  "daypart": null,
+                  "duration": null,
+                  "reminder": null,
+                  "deadline": null,
+                  "tagIds": [],
+                  "repeat": null,
+                  "templateId": null,
+                  "order": "a1",
+                  "todayOrder": null,
+                  "completedAt": null,
+                  "assigneeId": null,
+                  "title": "Task 1"
+                },
+                "fieldTs": {
+                  "createdAt": "001796115660000:00000:SERVER",
+                  "deleted": "001796115660000:00000:SERVER",
+                  "notes": "001796115660000:00000:SERVER",
+                  "status": "001796115660000:00000:SERVER",
+                  "projectId": "001796115660000:00000:SERVER",
+                  "headingId": "001796115660000:00000:SERVER",
+                  "areaId": "001796115660000:00000:SERVER",
+                  "when": "001796115660000:00000:SERVER",
+                  "daypart": "001796115660000:00000:SERVER",
+                  "duration": "001796115660000:00000:SERVER",
+                  "reminder": "001796115660000:00000:SERVER",
+                  "deadline": "001796115660000:00000:SERVER",
+                  "tagIds": "001796115660000:00000:SERVER",
+                  "repeat": "001796115660000:00000:SERVER",
+                  "templateId": "001796115660000:00000:SERVER",
+                  "order": "001796115660000:00000:SERVER",
+                  "todayOrder": "001796115660000:00000:SERVER",
+                  "completedAt": "001796115660000:00000:SERVER",
+                  "assigneeId": "001796115660000:00000:SERVER",
+                  "title": "001796115660000:00000:SERVER"
+                }
+              }
+            ],
+            "checklistItem": [],
+            "tag": []
+          }
+        },
+        "spaceId": "01MAZ0000000000000000LOCAL",
+        "stamps": [
+          "001796374800000:00001:DEVICE",
+          "001796374800000:00002:DEVICE",
+          "001796374800000:00003:DEVICE",
+          "001796374800000:00004:DEVICE",
+          "001796374800000:00005:DEVICE"
+        ]
+      },
+      "expected": {
+        "ok": false
+      }
+    },
+    {
+      "name": "a record whose data.id differs from its id is refused",
+      "op": "importFile",
+      "input": {
+        "records": [],
+        "file": {
+          "format": "dingen-export",
+          "version": 3,
+          "appVersion": "1.0.0",
+          "exportedAt": "2026-12-02T10:00:00.000Z",
+          "spaces": [
+            {
+              "id": "S1",
+              "kind": "personal"
+            }
+          ],
+          "entities": {
+            "area": [],
+            "project": [],
+            "heading": [],
+            "task": [
+              {
+                "id": "0000000000000000000000T001",
+                "spaceId": "S1",
+                "data": {
+                  "id": "0000000000000000000000T009",
+                  "createdAt": "2026-01-05T08:00:00.000Z",
+                  "deleted": false,
+                  "notes": "",
+                  "status": "open",
+                  "projectId": null,
+                  "headingId": null,
+                  "areaId": null,
+                  "when": {
+                    "kind": "inbox"
+                  },
+                  "daypart": null,
+                  "duration": null,
+                  "reminder": null,
+                  "deadline": null,
+                  "tagIds": [],
+                  "repeat": null,
+                  "templateId": null,
+                  "order": "a1",
+                  "todayOrder": null,
+                  "completedAt": null,
+                  "assigneeId": null,
+                  "title": "Task 1"
+                },
+                "fieldTs": {
+                  "createdAt": "001796115660000:00000:SERVER",
+                  "deleted": "001796115660000:00000:SERVER",
+                  "notes": "001796115660000:00000:SERVER",
+                  "status": "001796115660000:00000:SERVER",
+                  "projectId": "001796115660000:00000:SERVER",
+                  "headingId": "001796115660000:00000:SERVER",
+                  "areaId": "001796115660000:00000:SERVER",
+                  "when": "001796115660000:00000:SERVER",
+                  "daypart": "001796115660000:00000:SERVER",
+                  "duration": "001796115660000:00000:SERVER",
+                  "reminder": "001796115660000:00000:SERVER",
+                  "deadline": "001796115660000:00000:SERVER",
+                  "tagIds": "001796115660000:00000:SERVER",
+                  "repeat": "001796115660000:00000:SERVER",
+                  "templateId": "001796115660000:00000:SERVER",
+                  "order": "001796115660000:00000:SERVER",
+                  "todayOrder": "001796115660000:00000:SERVER",
+                  "completedAt": "001796115660000:00000:SERVER",
+                  "assigneeId": "001796115660000:00000:SERVER",
+                  "title": "001796115660000:00000:SERVER"
+                }
+              }
+            ],
+            "checklistItem": [],
+            "tag": []
+          }
+        },
+        "spaceId": "01MAZ0000000000000000LOCAL",
+        "stamps": [
+          "001796374800000:00001:DEVICE",
+          "001796374800000:00002:DEVICE",
+          "001796374800000:00003:DEVICE",
+          "001796374800000:00004:DEVICE",
+          "001796374800000:00005:DEVICE"
+        ]
+      },
+      "expected": {
+        "ok": false
+      }
+    },
+    {
+      "name": "a field without a timestamp is refused",
+      "op": "importFile",
+      "input": {
+        "records": [
+          {
+            "entityType": "task",
+            "id": "0000000000000000000000T001",
+            "spaceId": "01MAZ0000000000000000LOCAL",
+            "data": {
+              "id": "0000000000000000000000T001",
+              "createdAt": "2026-01-05T08:00:00.000Z",
+              "deleted": false,
+              "notes": "",
+              "status": "open",
+              "projectId": null,
+              "headingId": null,
+              "areaId": null,
+              "when": {
+                "kind": "inbox"
+              },
+              "daypart": null,
+              "duration": null,
+              "reminder": null,
+              "deadline": null,
+              "tagIds": [],
+              "repeat": null,
+              "templateId": null,
+              "order": "a1",
+              "todayOrder": null,
+              "completedAt": null,
+              "assigneeId": null,
+              "title": "Task 1"
+            },
+            "fieldTs": {
+              "createdAt": "001796115660000:00000:DEVICE",
+              "deleted": "001796115660000:00000:DEVICE",
+              "notes": "001796115660000:00000:DEVICE",
+              "status": "001796115660000:00000:DEVICE",
+              "projectId": "001796115660000:00000:DEVICE",
+              "headingId": "001796115660000:00000:DEVICE",
+              "areaId": "001796115660000:00000:DEVICE",
+              "when": "001796115660000:00000:DEVICE",
+              "daypart": "001796115660000:00000:DEVICE",
+              "duration": "001796115660000:00000:DEVICE",
+              "reminder": "001796115660000:00000:DEVICE",
+              "deadline": "001796115660000:00000:DEVICE",
+              "tagIds": "001796115660000:00000:DEVICE",
+              "repeat": "001796115660000:00000:DEVICE",
+              "templateId": "001796115660000:00000:DEVICE",
+              "order": "001796115660000:00000:DEVICE",
+              "todayOrder": "001796115660000:00000:DEVICE",
+              "completedAt": "001796115660000:00000:DEVICE",
+              "assigneeId": "001796115660000:00000:DEVICE",
+              "title": "001796115660000:00000:DEVICE"
+            }
+          }
+        ],
+        "file": {
+          "format": "dingen-export",
+          "version": 3,
+          "appVersion": "1.0.0",
+          "exportedAt": "2026-12-02T10:00:00.000Z",
+          "spaces": [
+            {
+              "id": "S1",
+              "kind": "personal"
+            }
+          ],
+          "entities": {
+            "area": [],
+            "project": [],
+            "heading": [],
+            "task": [
+              {
+                "id": "0000000000000000000000T001",
+                "spaceId": "S1",
+                "data": {
+                  "id": "0000000000000000000000T001",
+                  "createdAt": "2026-01-05T08:00:00.000Z",
+                  "deleted": false,
+                  "notes": "",
+                  "status": "open",
+                  "projectId": null,
+                  "headingId": null,
+                  "areaId": null,
+                  "when": {
+                    "kind": "inbox"
+                  },
+                  "daypart": null,
+                  "duration": null,
+                  "reminder": null,
+                  "deadline": null,
+                  "tagIds": [],
+                  "repeat": null,
+                  "templateId": null,
+                  "order": "a1",
+                  "todayOrder": null,
+                  "completedAt": null,
+                  "assigneeId": null,
+                  "title": "Task 1"
+                },
+                "fieldTs": {
+                  "createdAt": "001796115660000:00000:SERVER",
+                  "deleted": "001796115660000:00000:SERVER",
+                  "notes": "001796115660000:00000:SERVER",
+                  "status": "001796115660000:00000:SERVER",
+                  "projectId": "001796115660000:00000:SERVER",
+                  "headingId": "001796115660000:00000:SERVER",
+                  "areaId": "001796115660000:00000:SERVER",
+                  "when": "001796115660000:00000:SERVER",
+                  "daypart": "001796115660000:00000:SERVER",
+                  "duration": "001796115660000:00000:SERVER",
+                  "reminder": "001796115660000:00000:SERVER",
+                  "deadline": "001796115660000:00000:SERVER",
+                  "tagIds": "001796115660000:00000:SERVER",
+                  "repeat": "001796115660000:00000:SERVER",
+                  "templateId": "001796115660000:00000:SERVER",
+                  "order": "001796115660000:00000:SERVER",
+                  "todayOrder": "001796115660000:00000:SERVER",
+                  "completedAt": "001796115660000:00000:SERVER",
+                  "assigneeId": "001796115660000:00000:SERVER"
+                }
+              }
+            ],
+            "checklistItem": [],
+            "tag": []
+          }
+        },
+        "spaceId": "01MAZ0000000000000000LOCAL",
+        "stamps": [
+          "001796374800000:00001:DEVICE",
+          "001796374800000:00002:DEVICE",
+          "001796374800000:00003:DEVICE",
+          "001796374800000:00004:DEVICE",
+          "001796374800000:00005:DEVICE"
+        ]
+      },
+      "expected": {
+        "ok": false
+      }
+    },
+    {
+      "name": "a record in a space the file does not list is refused",
+      "op": "importFile",
+      "input": {
+        "records": [],
+        "file": {
+          "format": "dingen-export",
+          "version": 3,
+          "appVersion": "1.0.0",
+          "exportedAt": "2026-12-02T10:00:00.000Z",
+          "spaces": [
+            {
+              "id": "S1",
+              "kind": "personal"
+            }
+          ],
+          "entities": {
+            "area": [],
+            "project": [],
+            "heading": [],
+            "task": [
+              {
+                "id": "0000000000000000000000T001",
+                "spaceId": "NOWHERE",
+                "data": {
+                  "id": "0000000000000000000000T001",
+                  "createdAt": "2026-01-05T08:00:00.000Z",
+                  "deleted": false,
+                  "notes": "",
+                  "status": "open",
+                  "projectId": null,
+                  "headingId": null,
+                  "areaId": null,
+                  "when": {
+                    "kind": "inbox"
+                  },
+                  "daypart": null,
+                  "duration": null,
+                  "reminder": null,
+                  "deadline": null,
+                  "tagIds": [],
+                  "repeat": null,
+                  "templateId": null,
+                  "order": "a1",
+                  "todayOrder": null,
+                  "completedAt": null,
+                  "assigneeId": null,
+                  "title": "Task 1"
+                },
+                "fieldTs": {
+                  "createdAt": "001796115660000:00000:SERVER",
+                  "deleted": "001796115660000:00000:SERVER",
+                  "notes": "001796115660000:00000:SERVER",
+                  "status": "001796115660000:00000:SERVER",
+                  "projectId": "001796115660000:00000:SERVER",
+                  "headingId": "001796115660000:00000:SERVER",
+                  "areaId": "001796115660000:00000:SERVER",
+                  "when": "001796115660000:00000:SERVER",
+                  "daypart": "001796115660000:00000:SERVER",
+                  "duration": "001796115660000:00000:SERVER",
+                  "reminder": "001796115660000:00000:SERVER",
+                  "deadline": "001796115660000:00000:SERVER",
+                  "tagIds": "001796115660000:00000:SERVER",
+                  "repeat": "001796115660000:00000:SERVER",
+                  "templateId": "001796115660000:00000:SERVER",
+                  "order": "001796115660000:00000:SERVER",
+                  "todayOrder": "001796115660000:00000:SERVER",
+                  "completedAt": "001796115660000:00000:SERVER",
+                  "assigneeId": "001796115660000:00000:SERVER",
+                  "title": "001796115660000:00000:SERVER"
+                }
+              }
+            ],
+            "checklistItem": [],
+            "tag": []
+          }
+        },
+        "spaceId": "01MAZ0000000000000000LOCAL",
+        "stamps": [
+          "001796374800000:00001:DEVICE",
+          "001796374800000:00002:DEVICE",
+          "001796374800000:00003:DEVICE",
+          "001796374800000:00004:DEVICE",
+          "001796374800000:00005:DEVICE"
+        ]
+      },
+      "expected": {
+        "ok": false
+      }
+    },
+    {
+      "name": "a task that is not a valid entity is refused",
+      "op": "importFile",
+      "input": {
+        "records": [],
+        "file": {
+          "format": "dingen-export",
+          "version": 3,
+          "appVersion": "1.0.0",
+          "exportedAt": "2026-12-02T10:00:00.000Z",
+          "spaces": [
+            {
+              "id": "S1",
+              "kind": "personal"
+            }
+          ],
+          "entities": {
+            "area": [],
+            "project": [],
+            "heading": [],
+            "task": [
+              {
+                "id": "0000000000000000000000T001",
+                "spaceId": "S1",
+                "data": {
+                  "id": "0000000000000000000000T001",
+                  "createdAt": "2026-01-05T08:00:00.000Z",
+                  "deleted": false,
+                  "notes": "",
+                  "status": "open",
+                  "projectId": null,
+                  "headingId": null,
+                  "areaId": null,
+                  "when": {
+                    "kind": "inbox"
+                  },
+                  "daypart": null,
+                  "duration": null,
+                  "reminder": null,
+                  "deadline": null,
+                  "tagIds": [],
+                  "repeat": null,
+                  "templateId": null,
+                  "order": "a1",
+                  "todayOrder": null,
+                  "completedAt": null,
+                  "assigneeId": null,
+                  "title": "Task 1",
+                  "unknownField": 1
+                },
+                "fieldTs": {
+                  "createdAt": "001796115660000:00000:SERVER",
+                  "deleted": "001796115660000:00000:SERVER",
+                  "notes": "001796115660000:00000:SERVER",
+                  "status": "001796115660000:00000:SERVER",
+                  "projectId": "001796115660000:00000:SERVER",
+                  "headingId": "001796115660000:00000:SERVER",
+                  "areaId": "001796115660000:00000:SERVER",
+                  "when": "001796115660000:00000:SERVER",
+                  "daypart": "001796115660000:00000:SERVER",
+                  "duration": "001796115660000:00000:SERVER",
+                  "reminder": "001796115660000:00000:SERVER",
+                  "deadline": "001796115660000:00000:SERVER",
+                  "tagIds": "001796115660000:00000:SERVER",
+                  "repeat": "001796115660000:00000:SERVER",
+                  "templateId": "001796115660000:00000:SERVER",
+                  "order": "001796115660000:00000:SERVER",
+                  "todayOrder": "001796115660000:00000:SERVER",
+                  "completedAt": "001796115660000:00000:SERVER",
+                  "assigneeId": "001796115660000:00000:SERVER",
+                  "title": "001796115660000:00000:SERVER",
+                  "unknownField": "001796115660000:00000:DEVICE"
+                }
+              }
+            ],
+            "checklistItem": [],
+            "tag": []
+          }
+        },
+        "spaceId": "01MAZ0000000000000000LOCAL",
+        "stamps": [
+          "001796374800000:00001:DEVICE",
+          "001796374800000:00002:DEVICE",
+          "001796374800000:00003:DEVICE",
+          "001796374800000:00004:DEVICE",
+          "001796374800000:00005:DEVICE"
+        ]
+      },
+      "expected": {
+        "ok": false
+      }
+    },
+    {
+      "name": "every live entity gets a new id and every reference follows; tombstones go, unknown references stay",
+      "op": "reId",
+      "input": {
+        "records": [
+          {
+            "entityType": "area",
+            "id": "0000000000000000000000A001",
+            "spaceId": "01MAZ0000000000000000LOCAL",
+            "data": {
+              "id": "0000000000000000000000A001",
+              "createdAt": "2026-01-05T08:00:00.000Z",
+              "deleted": false,
+              "order": "a1",
+              "icon": null,
+              "color": null,
+              "reviewedAt": null,
+              "reviewEvery": null,
+              "title": "Area 1"
+            },
+            "fieldTs": {
+              "createdAt": "001796115660000:00000:DEVICE",
+              "deleted": "001796115660000:00000:DEVICE",
+              "order": "001796115660000:00000:DEVICE",
+              "icon": "001796115660000:00000:DEVICE",
+              "color": "001796115660000:00000:DEVICE",
+              "reviewedAt": "001796115660000:00000:DEVICE",
+              "reviewEvery": "001796115660000:00000:DEVICE",
+              "title": "001796115660000:00000:DEVICE"
+            }
+          },
+          {
+            "entityType": "project",
+            "id": "0000000000000000000000P001",
+            "spaceId": "01MAZ0000000000000000LOCAL",
+            "data": {
+              "id": "0000000000000000000000P001",
+              "createdAt": "2026-01-05T08:00:00.000Z",
+              "deleted": false,
+              "notes": "",
+              "areaId": "0000000000000000000000A001",
+              "status": "open",
+              "when": {
+                "kind": "anytime"
+              },
+              "deadline": null,
+              "tagIds": [
+                "0000000000000000000000G001"
+              ],
+              "order": "a1",
+              "completedAt": null,
+              "reviewedAt": null,
+              "reviewEvery": null,
+              "title": "Project 1"
+            },
+            "fieldTs": {
+              "createdAt": "001796115660000:00000:DEVICE",
+              "deleted": "001796115660000:00000:DEVICE",
+              "notes": "001796115660000:00000:DEVICE",
+              "areaId": "001796115660000:00000:DEVICE",
+              "status": "001796115660000:00000:DEVICE",
+              "when": "001796115660000:00000:DEVICE",
+              "deadline": "001796115660000:00000:DEVICE",
+              "tagIds": "001796115660000:00000:DEVICE",
+              "order": "001796115660000:00000:DEVICE",
+              "completedAt": "001796115660000:00000:DEVICE",
+              "reviewedAt": "001796115660000:00000:DEVICE",
+              "reviewEvery": "001796115660000:00000:DEVICE",
+              "title": "001796115660000:00000:DEVICE"
+            }
+          },
+          {
+            "entityType": "heading",
+            "id": "0000000000000000000000H001",
+            "spaceId": "01MAZ0000000000000000LOCAL",
+            "data": {
+              "id": "0000000000000000000000H001",
+              "createdAt": "2026-01-05T08:00:00.000Z",
+              "deleted": false,
+              "order": "a1",
+              "title": "Heading 1",
+              "projectId": "0000000000000000000000P001"
+            },
+            "fieldTs": {
+              "createdAt": "001796115660000:00000:DEVICE",
+              "deleted": "001796115660000:00000:DEVICE",
+              "order": "001796115660000:00000:DEVICE",
+              "title": "001796115660000:00000:DEVICE",
+              "projectId": "001796115660000:00000:DEVICE"
+            }
+          },
+          {
+            "entityType": "task",
+            "id": "0000000000000000000000T001",
+            "spaceId": "01MAZ0000000000000000LOCAL",
+            "data": {
+              "id": "0000000000000000000000T001",
+              "createdAt": "2026-01-05T08:00:00.000Z",
+              "deleted": false,
+              "notes": "",
+              "status": "open",
+              "projectId": "0000000000000000000000P001",
+              "headingId": "0000000000000000000000H001",
+              "areaId": null,
+              "when": {
+                "kind": "inbox"
+              },
+              "daypart": null,
+              "duration": null,
+              "reminder": null,
+              "deadline": null,
+              "tagIds": [
+                "0000000000000000000000G002"
+              ],
+              "repeat": null,
+              "templateId": null,
+              "order": "a1",
+              "todayOrder": null,
+              "completedAt": null,
+              "assigneeId": null,
+              "title": "Task 1"
+            },
+            "fieldTs": {
+              "createdAt": "001796115660000:00000:DEVICE",
+              "deleted": "001796115660000:00000:DEVICE",
+              "notes": "001796115660000:00000:DEVICE",
+              "status": "001796115660000:00000:DEVICE",
+              "projectId": "001796115660000:00000:DEVICE",
+              "headingId": "001796115660000:00000:DEVICE",
+              "areaId": "001796115660000:00000:DEVICE",
+              "when": "001796115660000:00000:DEVICE",
+              "daypart": "001796115660000:00000:DEVICE",
+              "duration": "001796115660000:00000:DEVICE",
+              "reminder": "001796115660000:00000:DEVICE",
+              "deadline": "001796115660000:00000:DEVICE",
+              "tagIds": "001796115660000:00000:DEVICE",
+              "repeat": "001796115660000:00000:DEVICE",
+              "templateId": "001796115660000:00000:DEVICE",
+              "order": "001796115660000:00000:DEVICE",
+              "todayOrder": "001796115660000:00000:DEVICE",
+              "completedAt": "001796115660000:00000:DEVICE",
+              "assigneeId": "001796115660000:00000:DEVICE",
+              "title": "001796115660000:00000:DEVICE"
+            }
+          },
+          {
+            "entityType": "task",
+            "id": "0000000000000000000000T002",
+            "spaceId": "01MAZ0000000000000000LOCAL",
+            "data": {
+              "id": "0000000000000000000000T002",
+              "createdAt": "2026-01-05T08:00:00.000Z",
+              "deleted": false,
+              "notes": "",
+              "status": "open",
+              "projectId": null,
+              "headingId": null,
+              "areaId": "0000000000000000000000A001",
+              "when": {
+                "kind": "inbox"
+              },
+              "daypart": null,
+              "duration": null,
+              "reminder": null,
+              "deadline": null,
+              "tagIds": [],
+              "repeat": {
+                "unit": "day",
+                "every": 1,
+                "basis": "schedule",
+                "weekdays": [],
+                "start": "2026-03-02",
+                "until": null,
+                "deadlineDays": null
+              },
+              "templateId": null,
+              "order": "a2",
+              "todayOrder": null,
+              "completedAt": null,
+              "assigneeId": null,
+              "title": "Task 2"
+            },
+            "fieldTs": {
+              "createdAt": "001796115660000:00000:DEVICE",
+              "deleted": "001796115660000:00000:DEVICE",
+              "notes": "001796115660000:00000:DEVICE",
+              "status": "001796115660000:00000:DEVICE",
+              "projectId": "001796115660000:00000:DEVICE",
+              "headingId": "001796115660000:00000:DEVICE",
+              "areaId": "001796115660000:00000:DEVICE",
+              "when": "001796115660000:00000:DEVICE",
+              "daypart": "001796115660000:00000:DEVICE",
+              "duration": "001796115660000:00000:DEVICE",
+              "reminder": "001796115660000:00000:DEVICE",
+              "deadline": "001796115660000:00000:DEVICE",
+              "tagIds": "001796115660000:00000:DEVICE",
+              "repeat": "001796115660000:00000:DEVICE",
+              "templateId": "001796115660000:00000:DEVICE",
+              "order": "001796115660000:00000:DEVICE",
+              "todayOrder": "001796115660000:00000:DEVICE",
+              "completedAt": "001796115660000:00000:DEVICE",
+              "assigneeId": "001796115660000:00000:DEVICE",
+              "title": "001796115660000:00000:DEVICE"
+            }
+          },
+          {
+            "entityType": "task",
+            "id": "0000000000000000000000T003",
+            "spaceId": "01MAZ0000000000000000LOCAL",
+            "data": {
+              "id": "0000000000000000000000T003",
+              "createdAt": "2026-01-05T08:00:00.000Z",
+              "deleted": false,
+              "notes": "",
+              "status": "open",
+              "projectId": null,
+              "headingId": null,
+              "areaId": "0000000000000000000000A001",
+              "when": {
+                "kind": "date",
+                "date": "2026-12-05"
+              },
+              "daypart": null,
+              "duration": null,
+              "reminder": null,
+              "deadline": null,
+              "tagIds": [],
+              "repeat": null,
+              "templateId": "0000000000000000000000T002",
+              "order": "a3",
+              "todayOrder": null,
+              "completedAt": null,
+              "assigneeId": null,
+              "title": "Task 3"
+            },
+            "fieldTs": {
+              "createdAt": "001796115660000:00000:DEVICE",
+              "deleted": "001796115660000:00000:DEVICE",
+              "notes": "001796115660000:00000:DEVICE",
+              "status": "001796115660000:00000:DEVICE",
+              "projectId": "001796115660000:00000:DEVICE",
+              "headingId": "001796115660000:00000:DEVICE",
+              "areaId": "001796115660000:00000:DEVICE",
+              "when": "001796115660000:00000:DEVICE",
+              "daypart": "001796115660000:00000:DEVICE",
+              "duration": "001796115660000:00000:DEVICE",
+              "reminder": "001796115660000:00000:DEVICE",
+              "deadline": "001796115660000:00000:DEVICE",
+              "tagIds": "001796115660000:00000:DEVICE",
+              "repeat": "001796115660000:00000:DEVICE",
+              "templateId": "001796115660000:00000:DEVICE",
+              "order": "001796115660000:00000:DEVICE",
+              "todayOrder": "001796115660000:00000:DEVICE",
+              "completedAt": "001796115660000:00000:DEVICE",
+              "assigneeId": "001796115660000:00000:DEVICE",
+              "title": "001796115660000:00000:DEVICE"
+            }
+          },
+          {
+            "entityType": "task",
+            "id": "0000000000000000000000T004",
+            "spaceId": "01MAZ0000000000000000LOCAL",
+            "data": {
+              "id": "0000000000000000000000T004",
+              "createdAt": "2026-01-05T08:00:00.000Z",
+              "deleted": false,
+              "notes": "",
+              "status": "open",
+              "projectId": null,
+              "headingId": null,
+              "areaId": "0000000000000000000000A009",
+              "when": {
+                "kind": "inbox"
+              },
+              "daypart": null,
+              "duration": null,
+              "reminder": null,
+              "deadline": null,
+              "tagIds": [],
+              "repeat": null,
+              "templateId": null,
+              "order": "a4",
+              "todayOrder": null,
+              "completedAt": null,
+              "assigneeId": null,
+              "title": "Task 4"
+            },
+            "fieldTs": {
+              "createdAt": "001796115660000:00000:DEVICE",
+              "deleted": "001796115660000:00000:DEVICE",
+              "notes": "001796115660000:00000:DEVICE",
+              "status": "001796115660000:00000:DEVICE",
+              "projectId": "001796115660000:00000:DEVICE",
+              "headingId": "001796115660000:00000:DEVICE",
+              "areaId": "001796115660000:00000:DEVICE",
+              "when": "001796115660000:00000:DEVICE",
+              "daypart": "001796115660000:00000:DEVICE",
+              "duration": "001796115660000:00000:DEVICE",
+              "reminder": "001796115660000:00000:DEVICE",
+              "deadline": "001796115660000:00000:DEVICE",
+              "tagIds": "001796115660000:00000:DEVICE",
+              "repeat": "001796115660000:00000:DEVICE",
+              "templateId": "001796115660000:00000:DEVICE",
+              "order": "001796115660000:00000:DEVICE",
+              "todayOrder": "001796115660000:00000:DEVICE",
+              "completedAt": "001796115660000:00000:DEVICE",
+              "assigneeId": "001796115660000:00000:DEVICE",
+              "title": "001796115660000:00000:DEVICE"
+            }
+          },
+          {
+            "entityType": "task",
+            "id": "0000000000000000000000T005",
+            "spaceId": "01MAZ0000000000000000LOCAL",
+            "data": {
+              "id": "0000000000000000000000T005",
+              "createdAt": "2026-01-05T08:00:00.000Z",
+              "deleted": true,
+              "notes": "",
+              "status": "open",
+              "projectId": null,
+              "headingId": null,
+              "areaId": null,
+              "when": {
+                "kind": "inbox"
+              },
+              "daypart": null,
+              "duration": null,
+              "reminder": null,
+              "deadline": null,
+              "tagIds": [],
+              "repeat": null,
+              "templateId": null,
+              "order": "a5",
+              "todayOrder": null,
+              "completedAt": null,
+              "assigneeId": null,
+              "title": "Task 5"
+            },
+            "fieldTs": {
+              "createdAt": "001796115660000:00000:DEVICE",
+              "deleted": "001796115660000:00000:DEVICE",
+              "notes": "001796115660000:00000:DEVICE",
+              "status": "001796115660000:00000:DEVICE",
+              "projectId": "001796115660000:00000:DEVICE",
+              "headingId": "001796115660000:00000:DEVICE",
+              "areaId": "001796115660000:00000:DEVICE",
+              "when": "001796115660000:00000:DEVICE",
+              "daypart": "001796115660000:00000:DEVICE",
+              "duration": "001796115660000:00000:DEVICE",
+              "reminder": "001796115660000:00000:DEVICE",
+              "deadline": "001796115660000:00000:DEVICE",
+              "tagIds": "001796115660000:00000:DEVICE",
+              "repeat": "001796115660000:00000:DEVICE",
+              "templateId": "001796115660000:00000:DEVICE",
+              "order": "001796115660000:00000:DEVICE",
+              "todayOrder": "001796115660000:00000:DEVICE",
+              "completedAt": "001796115660000:00000:DEVICE",
+              "assigneeId": "001796115660000:00000:DEVICE",
+              "title": "001796115660000:00000:DEVICE"
+            }
+          },
+          {
+            "entityType": "checklistItem",
+            "id": "0000000000000000000000C001",
+            "spaceId": "01MAZ0000000000000000LOCAL",
+            "data": {
+              "id": "0000000000000000000000C001",
+              "createdAt": "2026-01-05T08:00:00.000Z",
+              "deleted": false,
+              "done": false,
+              "order": "a1",
+              "title": "Item 1",
+              "taskId": "0000000000000000000000T001"
+            },
+            "fieldTs": {
+              "createdAt": "001796115660000:00000:DEVICE",
+              "deleted": "001796115660000:00000:DEVICE",
+              "done": "001796115660000:00000:DEVICE",
+              "order": "001796115660000:00000:DEVICE",
+              "title": "001796115660000:00000:DEVICE",
+              "taskId": "001796115660000:00000:DEVICE"
+            }
+          },
+          {
+            "entityType": "tag",
+            "id": "0000000000000000000000G001",
+            "spaceId": "01MAZ0000000000000000LOCAL",
+            "data": {
+              "id": "0000000000000000000000G001",
+              "createdAt": "2026-01-05T08:00:00.000Z",
+              "deleted": false,
+              "parentId": null,
+              "order": "a1",
+              "title": "tag 1"
+            },
+            "fieldTs": {
+              "createdAt": "001796115660000:00000:DEVICE",
+              "deleted": "001796115660000:00000:DEVICE",
+              "parentId": "001796115660000:00000:DEVICE",
+              "order": "001796115660000:00000:DEVICE",
+              "title": "001796115660000:00000:DEVICE"
+            }
+          },
+          {
+            "entityType": "tag",
+            "id": "0000000000000000000000G002",
+            "spaceId": "01MAZ0000000000000000LOCAL",
+            "data": {
+              "id": "0000000000000000000000G002",
+              "createdAt": "2026-01-05T08:00:00.000Z",
+              "deleted": false,
+              "parentId": "0000000000000000000000G001",
+              "order": "a2",
+              "title": "tag 2"
+            },
+            "fieldTs": {
+              "createdAt": "001796115660000:00000:DEVICE",
+              "deleted": "001796115660000:00000:DEVICE",
+              "parentId": "001796115660000:00000:DEVICE",
+              "order": "001796115660000:00000:DEVICE",
+              "title": "001796115660000:00000:DEVICE"
+            }
+          }
+        ],
+        "ids": [
+          "01MB0000000000000000NEW001",
+          "01MB0000000000000000NEW002",
+          "01MB0000000000000000NEW003",
+          "01MB0000000000000000NEW004",
+          "01MB0000000000000000NEW005",
+          "01MB0000000000000000NEW006",
+          "01MB0000000000000000NEW007",
+          "01MB0000000000000000NEW008",
+          "01MB0000000000000000NEW009",
+          "01MB0000000000000000NEW010"
+        ]
+      },
+      "expected": [
+        {
+          "entityType": "area",
+          "id": "01MB0000000000000000NEW001",
+          "spaceId": "01MAZ0000000000000000LOCAL",
+          "data": {
+            "id": "01MB0000000000000000NEW001",
+            "createdAt": "2026-01-05T08:00:00.000Z",
+            "deleted": false,
+            "order": "a1",
+            "icon": null,
+            "color": null,
+            "reviewedAt": null,
+            "reviewEvery": null,
+            "title": "Area 1"
+          },
+          "fieldTs": {
+            "createdAt": "001796115660000:00000:DEVICE",
+            "deleted": "001796115660000:00000:DEVICE",
+            "order": "001796115660000:00000:DEVICE",
+            "icon": "001796115660000:00000:DEVICE",
+            "color": "001796115660000:00000:DEVICE",
+            "reviewedAt": "001796115660000:00000:DEVICE",
+            "reviewEvery": "001796115660000:00000:DEVICE",
+            "title": "001796115660000:00000:DEVICE"
+          }
+        },
+        {
+          "entityType": "project",
+          "id": "01MB0000000000000000NEW002",
+          "spaceId": "01MAZ0000000000000000LOCAL",
+          "data": {
+            "id": "01MB0000000000000000NEW002",
+            "createdAt": "2026-01-05T08:00:00.000Z",
+            "deleted": false,
+            "notes": "",
+            "areaId": "01MB0000000000000000NEW001",
+            "status": "open",
+            "when": {
+              "kind": "anytime"
+            },
+            "deadline": null,
+            "tagIds": [
+              "01MB0000000000000000NEW009"
+            ],
+            "order": "a1",
+            "completedAt": null,
+            "reviewedAt": null,
+            "reviewEvery": null,
+            "title": "Project 1"
+          },
+          "fieldTs": {
+            "createdAt": "001796115660000:00000:DEVICE",
+            "deleted": "001796115660000:00000:DEVICE",
+            "notes": "001796115660000:00000:DEVICE",
+            "areaId": "001796115660000:00000:DEVICE",
+            "status": "001796115660000:00000:DEVICE",
+            "when": "001796115660000:00000:DEVICE",
+            "deadline": "001796115660000:00000:DEVICE",
+            "tagIds": "001796115660000:00000:DEVICE",
+            "order": "001796115660000:00000:DEVICE",
+            "completedAt": "001796115660000:00000:DEVICE",
+            "reviewedAt": "001796115660000:00000:DEVICE",
+            "reviewEvery": "001796115660000:00000:DEVICE",
+            "title": "001796115660000:00000:DEVICE"
+          }
+        },
+        {
+          "entityType": "heading",
+          "id": "01MB0000000000000000NEW003",
+          "spaceId": "01MAZ0000000000000000LOCAL",
+          "data": {
+            "id": "01MB0000000000000000NEW003",
+            "createdAt": "2026-01-05T08:00:00.000Z",
+            "deleted": false,
+            "order": "a1",
+            "title": "Heading 1",
+            "projectId": "01MB0000000000000000NEW002"
+          },
+          "fieldTs": {
+            "createdAt": "001796115660000:00000:DEVICE",
+            "deleted": "001796115660000:00000:DEVICE",
+            "order": "001796115660000:00000:DEVICE",
+            "title": "001796115660000:00000:DEVICE",
+            "projectId": "001796115660000:00000:DEVICE"
+          }
+        },
+        {
+          "entityType": "task",
+          "id": "01MB0000000000000000NEW004",
+          "spaceId": "01MAZ0000000000000000LOCAL",
+          "data": {
+            "id": "01MB0000000000000000NEW004",
+            "createdAt": "2026-01-05T08:00:00.000Z",
+            "deleted": false,
+            "notes": "",
+            "status": "open",
+            "projectId": "01MB0000000000000000NEW002",
+            "headingId": "01MB0000000000000000NEW003",
+            "areaId": null,
+            "when": {
+              "kind": "inbox"
+            },
+            "daypart": null,
+            "duration": null,
+            "reminder": null,
+            "deadline": null,
+            "tagIds": [
+              "01MB0000000000000000NEW010"
+            ],
+            "repeat": null,
+            "templateId": null,
+            "order": "a1",
+            "todayOrder": null,
+            "completedAt": null,
+            "assigneeId": null,
+            "title": "Task 1"
+          },
+          "fieldTs": {
+            "createdAt": "001796115660000:00000:DEVICE",
+            "deleted": "001796115660000:00000:DEVICE",
+            "notes": "001796115660000:00000:DEVICE",
+            "status": "001796115660000:00000:DEVICE",
+            "projectId": "001796115660000:00000:DEVICE",
+            "headingId": "001796115660000:00000:DEVICE",
+            "areaId": "001796115660000:00000:DEVICE",
+            "when": "001796115660000:00000:DEVICE",
+            "daypart": "001796115660000:00000:DEVICE",
+            "duration": "001796115660000:00000:DEVICE",
+            "reminder": "001796115660000:00000:DEVICE",
+            "deadline": "001796115660000:00000:DEVICE",
+            "tagIds": "001796115660000:00000:DEVICE",
+            "repeat": "001796115660000:00000:DEVICE",
+            "templateId": "001796115660000:00000:DEVICE",
+            "order": "001796115660000:00000:DEVICE",
+            "todayOrder": "001796115660000:00000:DEVICE",
+            "completedAt": "001796115660000:00000:DEVICE",
+            "assigneeId": "001796115660000:00000:DEVICE",
+            "title": "001796115660000:00000:DEVICE"
+          }
+        },
+        {
+          "entityType": "task",
+          "id": "01MB0000000000000000NEW005",
+          "spaceId": "01MAZ0000000000000000LOCAL",
+          "data": {
+            "id": "01MB0000000000000000NEW005",
+            "createdAt": "2026-01-05T08:00:00.000Z",
+            "deleted": false,
+            "notes": "",
+            "status": "open",
+            "projectId": null,
+            "headingId": null,
+            "areaId": "01MB0000000000000000NEW001",
+            "when": {
+              "kind": "inbox"
+            },
+            "daypart": null,
+            "duration": null,
+            "reminder": null,
+            "deadline": null,
+            "tagIds": [],
+            "repeat": {
+              "unit": "day",
+              "every": 1,
+              "basis": "schedule",
+              "weekdays": [],
+              "start": "2026-03-02",
+              "until": null,
+              "deadlineDays": null
+            },
+            "templateId": null,
+            "order": "a2",
+            "todayOrder": null,
+            "completedAt": null,
+            "assigneeId": null,
+            "title": "Task 2"
+          },
+          "fieldTs": {
+            "createdAt": "001796115660000:00000:DEVICE",
+            "deleted": "001796115660000:00000:DEVICE",
+            "notes": "001796115660000:00000:DEVICE",
+            "status": "001796115660000:00000:DEVICE",
+            "projectId": "001796115660000:00000:DEVICE",
+            "headingId": "001796115660000:00000:DEVICE",
+            "areaId": "001796115660000:00000:DEVICE",
+            "when": "001796115660000:00000:DEVICE",
+            "daypart": "001796115660000:00000:DEVICE",
+            "duration": "001796115660000:00000:DEVICE",
+            "reminder": "001796115660000:00000:DEVICE",
+            "deadline": "001796115660000:00000:DEVICE",
+            "tagIds": "001796115660000:00000:DEVICE",
+            "repeat": "001796115660000:00000:DEVICE",
+            "templateId": "001796115660000:00000:DEVICE",
+            "order": "001796115660000:00000:DEVICE",
+            "todayOrder": "001796115660000:00000:DEVICE",
+            "completedAt": "001796115660000:00000:DEVICE",
+            "assigneeId": "001796115660000:00000:DEVICE",
+            "title": "001796115660000:00000:DEVICE"
+          }
+        },
+        {
+          "entityType": "task",
+          "id": "01MB0000000000000000NEW006",
+          "spaceId": "01MAZ0000000000000000LOCAL",
+          "data": {
+            "id": "01MB0000000000000000NEW006",
+            "createdAt": "2026-01-05T08:00:00.000Z",
+            "deleted": false,
+            "notes": "",
+            "status": "open",
+            "projectId": null,
+            "headingId": null,
+            "areaId": "01MB0000000000000000NEW001",
+            "when": {
+              "kind": "date",
+              "date": "2026-12-05"
+            },
+            "daypart": null,
+            "duration": null,
+            "reminder": null,
+            "deadline": null,
+            "tagIds": [],
+            "repeat": null,
+            "templateId": "01MB0000000000000000NEW005",
+            "order": "a3",
+            "todayOrder": null,
+            "completedAt": null,
+            "assigneeId": null,
+            "title": "Task 3"
+          },
+          "fieldTs": {
+            "createdAt": "001796115660000:00000:DEVICE",
+            "deleted": "001796115660000:00000:DEVICE",
+            "notes": "001796115660000:00000:DEVICE",
+            "status": "001796115660000:00000:DEVICE",
+            "projectId": "001796115660000:00000:DEVICE",
+            "headingId": "001796115660000:00000:DEVICE",
+            "areaId": "001796115660000:00000:DEVICE",
+            "when": "001796115660000:00000:DEVICE",
+            "daypart": "001796115660000:00000:DEVICE",
+            "duration": "001796115660000:00000:DEVICE",
+            "reminder": "001796115660000:00000:DEVICE",
+            "deadline": "001796115660000:00000:DEVICE",
+            "tagIds": "001796115660000:00000:DEVICE",
+            "repeat": "001796115660000:00000:DEVICE",
+            "templateId": "001796115660000:00000:DEVICE",
+            "order": "001796115660000:00000:DEVICE",
+            "todayOrder": "001796115660000:00000:DEVICE",
+            "completedAt": "001796115660000:00000:DEVICE",
+            "assigneeId": "001796115660000:00000:DEVICE",
+            "title": "001796115660000:00000:DEVICE"
+          }
+        },
+        {
+          "entityType": "task",
+          "id": "01MB0000000000000000NEW007",
+          "spaceId": "01MAZ0000000000000000LOCAL",
+          "data": {
+            "id": "01MB0000000000000000NEW007",
+            "createdAt": "2026-01-05T08:00:00.000Z",
+            "deleted": false,
+            "notes": "",
+            "status": "open",
+            "projectId": null,
+            "headingId": null,
+            "areaId": "0000000000000000000000A009",
+            "when": {
+              "kind": "inbox"
+            },
+            "daypart": null,
+            "duration": null,
+            "reminder": null,
+            "deadline": null,
+            "tagIds": [],
+            "repeat": null,
+            "templateId": null,
+            "order": "a4",
+            "todayOrder": null,
+            "completedAt": null,
+            "assigneeId": null,
+            "title": "Task 4"
+          },
+          "fieldTs": {
+            "createdAt": "001796115660000:00000:DEVICE",
+            "deleted": "001796115660000:00000:DEVICE",
+            "notes": "001796115660000:00000:DEVICE",
+            "status": "001796115660000:00000:DEVICE",
+            "projectId": "001796115660000:00000:DEVICE",
+            "headingId": "001796115660000:00000:DEVICE",
+            "areaId": "001796115660000:00000:DEVICE",
+            "when": "001796115660000:00000:DEVICE",
+            "daypart": "001796115660000:00000:DEVICE",
+            "duration": "001796115660000:00000:DEVICE",
+            "reminder": "001796115660000:00000:DEVICE",
+            "deadline": "001796115660000:00000:DEVICE",
+            "tagIds": "001796115660000:00000:DEVICE",
+            "repeat": "001796115660000:00000:DEVICE",
+            "templateId": "001796115660000:00000:DEVICE",
+            "order": "001796115660000:00000:DEVICE",
+            "todayOrder": "001796115660000:00000:DEVICE",
+            "completedAt": "001796115660000:00000:DEVICE",
+            "assigneeId": "001796115660000:00000:DEVICE",
+            "title": "001796115660000:00000:DEVICE"
+          }
+        },
+        {
+          "entityType": "checklistItem",
+          "id": "01MB0000000000000000NEW008",
+          "spaceId": "01MAZ0000000000000000LOCAL",
+          "data": {
+            "id": "01MB0000000000000000NEW008",
+            "createdAt": "2026-01-05T08:00:00.000Z",
+            "deleted": false,
+            "done": false,
+            "order": "a1",
+            "title": "Item 1",
+            "taskId": "01MB0000000000000000NEW004"
+          },
+          "fieldTs": {
+            "createdAt": "001796115660000:00000:DEVICE",
+            "deleted": "001796115660000:00000:DEVICE",
+            "done": "001796115660000:00000:DEVICE",
+            "order": "001796115660000:00000:DEVICE",
+            "title": "001796115660000:00000:DEVICE",
+            "taskId": "001796115660000:00000:DEVICE"
+          }
+        },
+        {
+          "entityType": "tag",
+          "id": "01MB0000000000000000NEW009",
+          "spaceId": "01MAZ0000000000000000LOCAL",
+          "data": {
+            "id": "01MB0000000000000000NEW009",
+            "createdAt": "2026-01-05T08:00:00.000Z",
+            "deleted": false,
+            "parentId": null,
+            "order": "a1",
+            "title": "tag 1"
+          },
+          "fieldTs": {
+            "createdAt": "001796115660000:00000:DEVICE",
+            "deleted": "001796115660000:00000:DEVICE",
+            "parentId": "001796115660000:00000:DEVICE",
+            "order": "001796115660000:00000:DEVICE",
+            "title": "001796115660000:00000:DEVICE"
+          }
+        },
+        {
+          "entityType": "tag",
+          "id": "01MB0000000000000000NEW010",
+          "spaceId": "01MAZ0000000000000000LOCAL",
+          "data": {
+            "id": "01MB0000000000000000NEW010",
+            "createdAt": "2026-01-05T08:00:00.000Z",
+            "deleted": false,
+            "parentId": "01MB0000000000000000NEW009",
+            "order": "a2",
+            "title": "tag 2"
+          },
+          "fieldTs": {
+            "createdAt": "001796115660000:00000:DEVICE",
+            "deleted": "001796115660000:00000:DEVICE",
+            "parentId": "001796115660000:00000:DEVICE",
+            "order": "001796115660000:00000:DEVICE",
+            "title": "001796115660000:00000:DEVICE"
+          }
+        }
+      ]
+    }
+  ]
+}

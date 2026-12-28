@@ -5,8 +5,8 @@ use dingen_core::actions::{self, Action, MoveTarget, Write};
 use dingen_core::model::{Account, ChecklistItem, Obj, RepeatRule, Task};
 use dingen_core::record::{apply_changes, Change, Record};
 use dingen_core::{
-    dates, entities, hlc, misc, order, repeat, review, search, tag_tree, today, views, CONFORMANCE_VERSION,
-    SYNC_PROTOCOL,
+    backup, dates, entities, hlc, misc, order, repeat, review, search, tag_tree, today, views,
+    CONFORMANCE_VERSION, SYNC_PROTOCOL,
 };
 use serde_json::{json, Value};
 use std::collections::HashMap;
@@ -508,7 +508,58 @@ fn run(suite: &str, op: &str, i: &Value) -> Value {
                 .map(|h| json!({ "kind": h.kind(), "id": h.id() }))
                 .collect::<Vec<_>>()
         ),
+        ("backup", "exportFile" | "linkFile") => {
+            let records: Vec<backup::ReplicaRecord> = serde_json::from_value(i["records"].clone()).unwrap();
+            let options = backup::ExportOptions {
+                app_version: s(&i["appVersion"]).to_string(),
+                exported_at: s(&i["exportedAt"]).to_string(),
+                spaces: serde_json::from_value(i["spaces"].clone()).unwrap(),
+            };
+            let file = if op == "exportFile" {
+                backup::export_file(&records, &options)
+            } else {
+                backup::link_file(&records, &options, i["linked"] == json!(true))
+            };
+            file.to_json()
+        }
+        ("backup", "importFile") => {
+            let records: Vec<backup::ReplicaRecord> = serde_json::from_value(i["records"].clone()).unwrap();
+            let mut stamps = Given(
+                i["stamps"]
+                    .as_array()
+                    .into_iter()
+                    .flatten()
+                    .map(|v| s(v).to_string())
+                    .collect(),
+            );
+            match backup::import_file(&records, &i["file"], s(&i["spaceId"]), &mut stamps) {
+                Ok(imported) => json!({
+                    "ok": true,
+                    "records": imported.records,
+                    "counts": imported.counts_json(),
+                    "total": imported.total,
+                }),
+                // The issues are free (conformance/README.md).
+                Err(_) => json!({ "ok": false }),
+            }
+        }
+        ("backup", "reId") => {
+            let records: Vec<backup::ReplicaRecord> = serde_json::from_value(i["records"].clone()).unwrap();
+            let ids: Vec<String> = serde_json::from_value(i["ids"].clone()).unwrap();
+            json!(backup::re_id(&records, &ids).expect("enough ids"))
+        }
         _ => panic!("unknown operation {suite}/{op}"),
+    }
+}
+
+/// The stamps of a case, given out in order, for the edits that merge tags.
+struct Given(std::collections::VecDeque<String>);
+
+impl backup::Stamps for Given {
+    fn receive(&mut self, _ts: &str) {}
+
+    fn now(&mut self) -> String {
+        self.0.pop_front().expect("a stamp for every edit")
     }
 }
 

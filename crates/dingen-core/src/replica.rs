@@ -3,6 +3,10 @@
 //! (protocol.md, section 8).
 //!
 //! A replica belongs to one user on one server. Keep a file per user.
+//!
+//! A replica can also be a local profile (spec/standalone.md §2.2): no
+//! server, no session and no cursor. Its edits are applied to the records
+//! with their timestamps as always, but not queued, and it never syncs.
 
 use crate::actions::Write;
 use crate::api::{ApiError, Transport};
@@ -25,6 +29,13 @@ pub enum ReplicaError {
     Api(ApiError),
     /// The server refused a batch as malformed; it is not sent again unchanged.
     InvalidBatch(Value),
+    /// A local profile has no server to sync with (spec/standalone.md §2.2).
+    NoServer,
+    /// Only a new, empty replica can become a local profile; one with
+    /// records or a cursor belongs to an account.
+    NotEmpty,
+    /// Asked of a replica that belongs to an account, not a local profile.
+    NotLocal,
 }
 
 impl std::fmt::Display for ReplicaError {
@@ -33,6 +44,9 @@ impl std::fmt::Display for ReplicaError {
             ReplicaError::Storage(e) => write!(f, "local storage: {e}"),
             ReplicaError::Api(e) => write!(f, "{e}"),
             ReplicaError::InvalidBatch(_) => write!(f, "the server refused the changes as malformed"),
+            ReplicaError::NoServer => write!(f, "this profile has no server"),
+            ReplicaError::NotEmpty => write!(f, "the replica already holds an account's data"),
+            ReplicaError::NotLocal => write!(f, "this replica belongs to an account on a server"),
         }
     }
 }
@@ -63,9 +77,63 @@ pub struct SyncReport {
     pub changed: bool,
 }
 
+/// A profile without a server (spec/standalone.md §2.2): both ids are
+/// ULIDs made on the device. The user id names the profile and is never
+/// written into an entity or sent; the space id is the `spaceId` of every
+/// record, in place of the personal space.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct LocalProfile {
+    pub user_id: String,
+    pub space_id: String,
+}
+
+impl LocalProfile {
+    /// New ids, made on this device.
+    pub fn new() -> LocalProfile {
+        LocalProfile {
+            user_id: ids::ulid(),
+            space_id: ids::ulid(),
+        }
+    }
+}
+
+impl Default for LocalProfile {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
+/// What a copy took (spec/standalone.md §7).
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct CopyReport {
+    /// Records kept, tombstones included.
+    pub kept: usize,
+    /// Records of spaces the user does not own.
+    pub left_out: usize,
+    /// Changes had not reached the server: they are in the copy only.
+    pub unsent: bool,
+}
+
+/// The server and user a copy came from (spec/standalone.md §7).
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct LinkedBefore {
+    pub server: String,
+    pub user_id: String,
+}
+
 pub struct Replica {
     db: Connection,
     clock: Clock,
+    local: Option<LocalProfile>,
+}
+
+fn local_of(db: &Connection) -> rusqlite::Result<Option<LocalProfile>> {
+    Ok(
+        match (get_meta(db, "localUserId")?, get_meta(db, "localSpaceId")?) {
+            (Some(user_id), Some(space_id)) => Some(LocalProfile { user_id, space_id }),
+            _ => None,
+        },
+    )
 }
 
 fn json_text<T: serde::Serialize>(value: &T) -> String {
@@ -110,6 +178,10 @@ fn put_record(tx: &Connection, record: &Record, space_id: Option<&str>) -> rusql
         ],
     )?;
     Ok(())
+}
+
+fn re_ids_key(server: &str, user_id: &str) -> String {
+    format!("{} {user_id}", crate::api::normalize_server(server))
 }
 
 fn get_meta(db: &Connection, key: &str) -> rusqlite::Result<Option<String>> {
@@ -202,11 +274,270 @@ impl Replica {
                 stamps.values().for_each(|ts| clock.receive(ts));
             }
         }
-        Ok(Replica { db, clock })
+        let local = local_of(&db)?;
+        Ok(Replica { db, clock, local })
+    }
+
+    /// Makes this new, empty replica a local profile, with a new local user
+    /// id and local personal space (spec/standalone.md §2.2). A replica that
+    /// already is one keeps its profile. One with records or a cursor
+    /// belongs to an account: `NotEmpty`, and nothing changes.
+    pub fn make_local(&mut self) -> Result<LocalProfile> {
+        self.make_local_with(LocalProfile::new())
+    }
+
+    /// As [`Replica::make_local`], with ids made beforehand (an app that
+    /// names the replica's file after the local user id).
+    pub fn make_local_with(&mut self, profile: LocalProfile) -> Result<LocalProfile> {
+        if let Some(profile) = &self.local {
+            return Ok(profile.clone());
+        }
+        let records: i64 = self
+            .db
+            .query_row("SELECT count(*) FROM records", [], |row| row.get(0))?;
+        if records > 0 || self.has_synced()? || self.queue_len()? > 0 {
+            return Err(ReplicaError::NotEmpty);
+        }
+        let tx = self.db.transaction()?;
+        set_meta(&tx, "localUserId", &profile.user_id)?;
+        set_meta(&tx, "localSpaceId", &profile.space_id)?;
+        tx.commit()?;
+        self.local = Some(profile.clone());
+        Ok(profile)
+    }
+
+    /// The local profile, when this replica is one (no server).
+    pub fn local_profile(&self) -> Option<&LocalProfile> {
+        self.local.as_ref()
+    }
+
+    /// Every record with its space, deleted entities (tombstones) included,
+    /// per type and id.
+    pub fn records(&self) -> Result<Vec<(Record, Option<String>)>> {
+        let mut statement = self.db.prepare(
+            "SELECT entity_type, id, space_id, data, field_ts FROM records ORDER BY entity_type, id",
+        )?;
+        let rows = statement.query_map([], |row| {
+            Ok((
+                Record {
+                    entity_type: row.get(0)?,
+                    id: row.get(1)?,
+                    data: serde_json::from_str(&row.get::<_, String>(3)?).unwrap_or_default(),
+                    field_ts: serde_json::from_str(&row.get::<_, String>(4)?).unwrap_or_default(),
+                },
+                row.get::<_, Option<String>>(2)?,
+            ))
+        })?;
+        Ok(rows.collect::<rusqlite::Result<_>>()?)
     }
 
     pub fn client_id(&self) -> &str {
         self.clock.client_id()
+    }
+
+    /// Every record that has a space, as the back-up functions take them
+    /// (`backup`), per type and id.
+    pub fn replica_records(&self) -> Result<Vec<crate::backup::ReplicaRecord>> {
+        Ok(self
+            .records()?
+            .into_iter()
+            .filter_map(|(record, space)| {
+                Some(crate::backup::ReplicaRecord {
+                    entity_type: record.entity_type,
+                    id: record.id,
+                    space_id: space?,
+                    data: record.data,
+                    field_ts: record.field_ts,
+                })
+            })
+            .collect())
+    }
+
+    /// Where a copy came from (spec/standalone.md §7): the server and user
+    /// it was linked to before. `None` for a profile that was always
+    /// stand-alone, and for a replica of an account.
+    /// The new ids of a copy for one account (spec/standalone.md §5.4):
+    /// `<entityType>:<old id>` to the new id, kept in the profile (meta key
+    /// `reIds`, by `<server> <userId>`) until the profile goes. Empty when
+    /// the copy was never linked to that account.
+    pub fn re_ids(&self, server: &str, user_id: &str) -> Result<BTreeMap<String, String>> {
+        let all = self.all_re_ids()?;
+        Ok(all
+            .get(&re_ids_key(server, user_id))
+            .and_then(|map| serde_json::from_value(map.clone()).ok())
+            .unwrap_or_default())
+    }
+
+    /// Keeps the map of [`Replica::re_ids`] for that account; the maps of
+    /// other accounts stay.
+    pub fn keep_re_ids(&self, server: &str, user_id: &str, map: &BTreeMap<String, String>) -> Result<()> {
+        let mut all = self.all_re_ids()?;
+        all.insert(re_ids_key(server, user_id), serde_json::json!(map));
+        set_meta(&self.db, "reIds", &Value::Object(all).to_string())?;
+        Ok(())
+    }
+
+    fn all_re_ids(&self) -> Result<serde_json::Map<String, Value>> {
+        Ok(get_meta(&self.db, "reIds")?
+            .and_then(|text| serde_json::from_str(&text).ok())
+            .unwrap_or_default())
+    }
+
+    pub fn linked_before(&self) -> Result<Option<LinkedBefore>> {
+        Ok(get_meta(&self.db, "linkedBefore")?
+            .and_then(|text| serde_json::from_str::<Value>(&text).ok())
+            .and_then(|v| {
+                Some(LinkedBefore {
+                    server: v.get("server")?.as_str()?.to_string(),
+                    user_id: v.get("userId")?.as_str()?.to_string(),
+                })
+            }))
+    }
+
+    /// The spaces the user owns, from `owner` in the spaces of the last pull
+    /// (spec/standalone.md §7, step 2), so this works offline. A space
+    /// without `owner` (a server before 1.0.0-rc.5) counts as owned when it
+    /// is the personal space or the user's level there is `manage`. `None`
+    /// when no pull has named the spaces yet.
+    pub fn owned_spaces(&self) -> Result<Option<HashSet<String>>> {
+        let Some(known) = get_meta(&self.db, "spaces")?
+            .and_then(|text| serde_json::from_str::<serde_json::Map<String, Value>>(&text).ok())
+        else {
+            return Ok(None);
+        };
+        Ok(Some(
+            known
+                .into_iter()
+                .filter(|(_, v)| match v["owner"].as_bool() {
+                    Some(owner) => owner,
+                    None => v["kind"] == "personal" || v["level"] == "manage",
+                })
+                .map(|(id, _)| id)
+                .collect(),
+        ))
+    }
+
+    /// Signing out with a copy (spec/standalone.md §7): makes `target`, a new
+    /// and empty replica, a local profile with new ids that remembers
+    /// `from`, and copies into its local space the records (with `data`,
+    /// `fieldTs` and tombstones) of the spaces the user owns; the rest is
+    /// left out. Unsent changes are already in the records; the answer says
+    /// whether there were any. This replica is not changed: the caller signs
+    /// out and removes it.
+    pub fn copy_to_local(&self, target: &mut Replica, from: &LinkedBefore) -> Result<CopyReport> {
+        self.copy_to_local_with(target, LocalProfile::new(), from)
+    }
+
+    /// As [`Replica::copy_to_local`], with ids made beforehand (an app that
+    /// names the copy's file after the local user id).
+    pub fn copy_to_local_with(
+        &self,
+        target: &mut Replica,
+        profile: LocalProfile,
+        from: &LinkedBefore,
+    ) -> Result<CopyReport> {
+        if self.local.is_some() {
+            return Err(ReplicaError::NotEmpty);
+        }
+        let profile = target.make_local_with(profile)?;
+        let owned = self.owned_spaces()?;
+        let mut kept = 0;
+        let mut left_out = 0;
+        let tx = target.db.transaction()?;
+        for (record, space) in self.records()? {
+            // A record without a space lives in the personal space. Without
+            // known spaces (no pull since this version) everything is kept.
+            let keep = match (&owned, &space) {
+                (Some(owned), Some(space)) => owned.contains(space),
+                _ => true,
+            };
+            if !keep {
+                left_out += 1;
+                continue;
+            }
+            for ts in record.field_ts.values() {
+                target.clock.receive(ts);
+            }
+            put_record(&tx, &record, Some(&profile.space_id))?;
+            kept += 1;
+        }
+        let linked = serde_json::json!({ "server": from.server, "userId": from.user_id });
+        set_meta(&tx, "linkedBefore", &linked.to_string())?;
+        tx.commit()?;
+        Ok(CopyReport {
+            kept,
+            left_out,
+            unsent: self.queue_len()? > 0,
+        })
+    }
+
+    /// The back-up file of a local profile (spec/standalone.md §4.1): one
+    /// personal space, the local one. A replica of an account answers
+    /// `NotLocal`; its server exports it (`GET /api/export`).
+    pub fn export_local(&self, app_version: &str, exported_at: &str) -> Result<crate::backup::ExportFile> {
+        let options = self.local_options(app_version, exported_at)?;
+        Ok(crate::backup::export_file(&self.replica_records()?, &options))
+    }
+
+    /// The file that links this local profile to an account (§5.3, step 4):
+    /// with tombstones when it was linked before.
+    pub fn link_file(&self, app_version: &str, exported_at: &str) -> Result<crate::backup::ExportFile> {
+        let options = self.local_options(app_version, exported_at)?;
+        let linked = self.linked_before()?.is_some();
+        Ok(crate::backup::link_file(
+            &self.replica_records()?,
+            &options,
+            linked,
+        ))
+    }
+
+    fn local_options(&self, app_version: &str, exported_at: &str) -> Result<crate::backup::ExportOptions> {
+        let profile = self.local.as_ref().ok_or(ReplicaError::NotLocal)?;
+        Ok(crate::backup::ExportOptions {
+            app_version: app_version.to_string(),
+            exported_at: exported_at.to_string(),
+            spaces: vec![crate::backup::ExportSpace::personal(&profile.space_id)],
+        })
+    }
+
+    /// Reads an export file into this local profile (§4.2), in one
+    /// transaction: the outer error is the storage, the inner the file (a
+    /// refused file changes nothing). The edits that merge tags are stamped
+    /// by this replica's clock.
+    pub fn import_local(
+        &mut self,
+        file: &Value,
+    ) -> Result<std::result::Result<crate::backup::Imported, crate::backup::ImportError>> {
+        let space = self
+            .local
+            .as_ref()
+            .ok_or(ReplicaError::NotLocal)?
+            .space_id
+            .clone();
+        let records = self.replica_records()?;
+        let imported = match crate::backup::import_file(&records, file, &space, &mut self.clock) {
+            Ok(imported) => imported,
+            Err(refused) => return Ok(Err(refused)),
+        };
+        let before: std::collections::HashMap<(&str, &str), &crate::backup::ReplicaRecord> = records
+            .iter()
+            .map(|r| ((r.entity_type.as_str(), r.id.as_str()), r))
+            .collect();
+        let tx = self.db.transaction()?;
+        for record in &imported.records {
+            if before.get(&(record.entity_type.as_str(), record.id.as_str())) == Some(&record) {
+                continue;
+            }
+            let row = Record {
+                entity_type: record.entity_type.clone(),
+                id: record.id.clone(),
+                data: record.data.clone(),
+                field_ts: record.field_ts.clone(),
+            };
+            put_record(&tx, &row, Some(&record.space_id))?;
+        }
+        tx.commit()?;
+        Ok(Ok(imported))
     }
 
     pub fn cursor(&self) -> Result<Cursor> {
@@ -316,13 +647,20 @@ impl Replica {
                 .unwrap_or_else(|| (Record::empty(&change.entity_type, &change.entity_id), None));
             record.apply(&change.fields, &change.ts);
             // A move names the target space; the record takes it at once.
+            // In a local profile every record is in the local space.
             let space = change
                 .fields
                 .get("spaceId")
                 .and_then(Value::as_str)
                 .map(str::to_string)
-                .or(space);
+                .or(space)
+                .or_else(|| self.local.as_ref().map(|l| l.space_id.clone()));
             put_record(&tx, &record, space.as_deref())?;
+            // Without a server nothing is sent: the records are the whole
+            // state (spec/standalone.md §2.3), so nothing is queued.
+            if self.local.is_some() {
+                continue;
+            }
             tx.execute(
                 "INSERT INTO queue (change_id, entity_type, entity_id, change) VALUES (?1, ?2, ?3, ?4)",
                 params![
@@ -339,6 +677,9 @@ impl Replica {
 
     /// One sync round (section 8.4): push the queue, then pull what is new.
     pub fn sync(&mut self, transport: &dyn Transport) -> Result<SyncReport> {
+        if self.local.is_some() {
+            return Err(ReplicaError::NoServer);
+        }
         let mut report = SyncReport::default();
         self.push(transport, &mut report)?;
         self.pull(transport, &mut report)?;
@@ -442,6 +783,43 @@ impl Replica {
     }
 }
 
+/// Keeps the kind, level and `owner` of every space the server named (meta
+/// key `spaces`: id → `{kind, level, owner}`), for a copy that keeps the
+/// spaces the user owns, also offline (spec/standalone.md §7, step 2).
+/// Removed spaces are forgotten.
+fn remember_spaces(tx: &Transaction, spaces: &[&Value], answer: &Value) -> rusqlite::Result<()> {
+    let mut known: serde_json::Map<String, Value> = get_meta(tx, "spaces")?
+        .and_then(|text| serde_json::from_str(&text).ok())
+        .unwrap_or_default();
+    let before = known.clone();
+    for space in spaces {
+        if let Some(id) = space.get("id").and_then(Value::as_str) {
+            let kind = space.get("kind").cloned().unwrap_or(Value::Null);
+            let level = space.get("level").cloned().unwrap_or(Value::Null);
+            // From 1.0.0-rc.5; absent from older servers (protocol.md §7.2).
+            let owner = space.get("owner").cloned().unwrap_or(Value::Null);
+            known.insert(
+                id.to_string(),
+                serde_json::json!({ "kind": kind, "level": level, "owner": owner }),
+            );
+        }
+    }
+    for removed in answer
+        .get("removed")
+        .and_then(Value::as_array)
+        .into_iter()
+        .flatten()
+    {
+        if let Some(id) = removed.as_str() {
+            known.remove(id);
+        }
+    }
+    if known != before {
+        set_meta(tx, "spaces", &Value::Object(known).to_string())?;
+    }
+    Ok(())
+}
+
 /// Applies one pull answer (section 8.7), in the order the protocol gives.
 fn apply_pull(tx: &Transaction, clock: &mut Clock, answer: &Value) -> rusqlite::Result<bool> {
     let spaces: Vec<&Value> = answer
@@ -458,6 +836,7 @@ fn apply_pull(tx: &Transaction, clock: &mut Clock, answer: &Value) -> rusqlite::
             .to_string()
     };
     let mut changed = false;
+    remember_spaces(tx, &spaces, answer)?;
 
     // 1. Spaces to drop: the ones the user left, and the ones that come whole.
     let mut dropped: HashSet<String> = answer
