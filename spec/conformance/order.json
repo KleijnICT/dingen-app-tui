@@ -1,6 +1,6 @@
 {
   "suite": "order",
-  "version": 8,
+  "version": 9,
   "description": "Order keys (fractional indexing) and sorting.",
   "cases": [
     {
