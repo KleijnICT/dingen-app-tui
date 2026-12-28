@@ -3,6 +3,10 @@
 //! (protocol.md, section 8).
 //!
 //! A replica belongs to one user on one server. Keep a file per user.
+//!
+//! A replica can also be a local profile (spec/standalone.md §2.2): no
+//! server, no session and no cursor. Its edits are applied to the records
+//! with their timestamps as always, but not queued, and it never syncs.
 
 use crate::actions::Write;
 use crate::api::{ApiError, Transport};
@@ -25,6 +29,11 @@ pub enum ReplicaError {
     Api(ApiError),
     /// The server refused a batch as malformed; it is not sent again unchanged.
     InvalidBatch(Value),
+    /// A local profile has no server to sync with (spec/standalone.md §2.2).
+    NoServer,
+    /// Only a new, empty replica can become a local profile; one with
+    /// records or a cursor belongs to an account.
+    NotEmpty,
 }
 
 impl std::fmt::Display for ReplicaError {
@@ -33,6 +42,8 @@ impl std::fmt::Display for ReplicaError {
             ReplicaError::Storage(e) => write!(f, "local storage: {e}"),
             ReplicaError::Api(e) => write!(f, "{e}"),
             ReplicaError::InvalidBatch(_) => write!(f, "the server refused the changes as malformed"),
+            ReplicaError::NoServer => write!(f, "this profile has no server"),
+            ReplicaError::NotEmpty => write!(f, "the replica already holds an account's data"),
         }
     }
 }
@@ -63,9 +74,29 @@ pub struct SyncReport {
     pub changed: bool,
 }
 
+/// A profile without a server (spec/standalone.md §2.2): both ids are
+/// ULIDs made on the device. The user id names the profile and is never
+/// written into an entity or sent; the space id is the `spaceId` of every
+/// record, in place of the personal space.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct LocalProfile {
+    pub user_id: String,
+    pub space_id: String,
+}
+
 pub struct Replica {
     db: Connection,
     clock: Clock,
+    local: Option<LocalProfile>,
+}
+
+fn local_of(db: &Connection) -> rusqlite::Result<Option<LocalProfile>> {
+    Ok(
+        match (get_meta(db, "localUserId")?, get_meta(db, "localSpaceId")?) {
+            (Some(user_id), Some(space_id)) => Some(LocalProfile { user_id, space_id }),
+            _ => None,
+        },
+    )
 }
 
 fn json_text<T: serde::Serialize>(value: &T) -> String {
@@ -202,7 +233,59 @@ impl Replica {
                 stamps.values().for_each(|ts| clock.receive(ts));
             }
         }
-        Ok(Replica { db, clock })
+        let local = local_of(&db)?;
+        Ok(Replica { db, clock, local })
+    }
+
+    /// Makes this new, empty replica a local profile, with a new local user
+    /// id and local personal space (spec/standalone.md §2.2). A replica that
+    /// already is one keeps its profile. One with records or a cursor
+    /// belongs to an account: `NotEmpty`, and nothing changes.
+    pub fn make_local(&mut self) -> Result<LocalProfile> {
+        if let Some(profile) = &self.local {
+            return Ok(profile.clone());
+        }
+        let records: i64 = self
+            .db
+            .query_row("SELECT count(*) FROM records", [], |row| row.get(0))?;
+        if records > 0 || self.has_synced()? || self.queue_len()? > 0 {
+            return Err(ReplicaError::NotEmpty);
+        }
+        let profile = LocalProfile {
+            user_id: ids::ulid(),
+            space_id: ids::ulid(),
+        };
+        let tx = self.db.transaction()?;
+        set_meta(&tx, "localUserId", &profile.user_id)?;
+        set_meta(&tx, "localSpaceId", &profile.space_id)?;
+        tx.commit()?;
+        self.local = Some(profile.clone());
+        Ok(profile)
+    }
+
+    /// The local profile, when this replica is one (no server).
+    pub fn local_profile(&self) -> Option<&LocalProfile> {
+        self.local.as_ref()
+    }
+
+    /// Every record with its space, deleted entities (tombstones) included,
+    /// per type and id.
+    pub fn records(&self) -> Result<Vec<(Record, Option<String>)>> {
+        let mut statement = self.db.prepare(
+            "SELECT entity_type, id, space_id, data, field_ts FROM records ORDER BY entity_type, id",
+        )?;
+        let rows = statement.query_map([], |row| {
+            Ok((
+                Record {
+                    entity_type: row.get(0)?,
+                    id: row.get(1)?,
+                    data: serde_json::from_str(&row.get::<_, String>(3)?).unwrap_or_default(),
+                    field_ts: serde_json::from_str(&row.get::<_, String>(4)?).unwrap_or_default(),
+                },
+                row.get::<_, Option<String>>(2)?,
+            ))
+        })?;
+        Ok(rows.collect::<rusqlite::Result<_>>()?)
     }
 
     pub fn client_id(&self) -> &str {
@@ -316,13 +399,20 @@ impl Replica {
                 .unwrap_or_else(|| (Record::empty(&change.entity_type, &change.entity_id), None));
             record.apply(&change.fields, &change.ts);
             // A move names the target space; the record takes it at once.
+            // In a local profile every record is in the local space.
             let space = change
                 .fields
                 .get("spaceId")
                 .and_then(Value::as_str)
                 .map(str::to_string)
-                .or(space);
+                .or(space)
+                .or_else(|| self.local.as_ref().map(|l| l.space_id.clone()));
             put_record(&tx, &record, space.as_deref())?;
+            // Without a server nothing is sent: the records are the whole
+            // state (spec/standalone.md §2.3), so nothing is queued.
+            if self.local.is_some() {
+                continue;
+            }
             tx.execute(
                 "INSERT INTO queue (change_id, entity_type, entity_id, change) VALUES (?1, ?2, ?3, ?4)",
                 params![
@@ -339,6 +429,9 @@ impl Replica {
 
     /// One sync round (section 8.4): push the queue, then pull what is new.
     pub fn sync(&mut self, transport: &dyn Transport) -> Result<SyncReport> {
+        if self.local.is_some() {
+            return Err(ReplicaError::NoServer);
+        }
         let mut report = SyncReport::default();
         self.push(transport, &mut report)?;
         self.pull(transport, &mut report)?;
