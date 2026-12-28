@@ -201,3 +201,65 @@ fn a_replica_of_an_account_is_not_exported_here() {
         Err(ReplicaError::NotLocal)
     ));
 }
+
+#[test]
+fn an_export_reads_back_into_another_local_profile_once() {
+    let mut from = Replica::in_memory().unwrap();
+    from.make_local().unwrap();
+    from.write(&[new_task("Moved")]).unwrap();
+    let file = from
+        .export_local("1.0.0-rc.5", "2026-12-28T10:00:00.000Z")
+        .unwrap()
+        .to_json();
+
+    let mut to = Replica::in_memory().unwrap();
+    let profile = to.make_local().unwrap();
+    let first = to.import_local(&file).unwrap().unwrap();
+    assert_eq!(first.total.created, 1);
+    let records = to.replica_records().unwrap();
+    assert_eq!(records.len(), 1);
+    assert_eq!(records[0].space_id, profile.space_id, "into the local space");
+    assert_eq!(records[0].data["title"], json!("Moved"));
+    assert_eq!(to.queue_len().unwrap(), 0);
+
+    let again = to.import_local(&file).unwrap().unwrap();
+    assert_eq!(
+        (again.total.created, again.total.updated, again.total.unchanged),
+        (0, 0, 1)
+    );
+}
+
+#[test]
+fn a_refused_file_changes_nothing() {
+    let mut replica = Replica::in_memory().unwrap();
+    replica.make_local().unwrap();
+    replica.write(&[new_task("Kept")]).unwrap();
+    let before = replica.replica_records().unwrap();
+    let old = json!({ "format": "dingen-export", "version": 2, "spaces": [], "entities": {} });
+    assert!(matches!(
+        replica.import_local(&old).unwrap(),
+        Err(dingen_core::backup::ImportError::OldFormat(2))
+    ));
+    assert!(replica.import_local(&json!([1, 2])).unwrap().is_err());
+    assert_eq!(replica.replica_records().unwrap(), before);
+}
+
+#[test]
+fn a_local_profile_that_was_never_linked_leaves_tombstones_out_of_the_link_file() {
+    let mut replica = Replica::in_memory().unwrap();
+    replica.make_local().unwrap();
+    replica.write(&[new_task("Gone")]).unwrap();
+    replica
+        .write(&[Write::Change {
+            entity_type: "task".into(),
+            entity_id: TASK.into(),
+            fields: fields(json!({ "deleted": true })),
+        }])
+        .unwrap();
+    assert_eq!(replica.linked_before().unwrap(), None);
+    let file = replica
+        .link_file("1.0.0-rc.5", "2026-12-28T10:00:00.000Z")
+        .unwrap()
+        .to_json();
+    assert_eq!(file["entities"]["task"], json!([]));
+}

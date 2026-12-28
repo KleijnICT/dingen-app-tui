@@ -277,6 +277,22 @@ pub fn parse(entity_type: &str, data: &Obj) -> Option<Obj> {
     Some(entity)
 }
 
+/// Is this a whole, valid entity with no field this client does not know?
+/// As the server checks a record of an import file (api.md §5.10): absent
+/// fields must have a default, and retired fields are unknown.
+pub fn is_valid_strict(entity_type: &str, data: &Obj) -> bool {
+    let Some(schema) = schema(entity_type) else {
+        return false;
+    };
+    data.keys()
+        .all(|k| k == "id" || schema.iter().any(|f| f.name == k))
+        && data.get("id").is_some_and(is_id)
+        && schema.iter().all(|field| match data.get(field.name) {
+            Some(value) => check(field.kind, value),
+            None => field.has_default,
+        })
+}
+
 /// Would the server accept these fields as a change to `existing` (or, without
 /// it, as a create)? Unknown fields are refused.
 pub fn validate_change(entity_type: &str, entity_id: &str, fields: &Obj, existing: Option<&Obj>) -> bool {

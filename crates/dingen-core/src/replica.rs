@@ -103,6 +103,13 @@ impl Default for LocalProfile {
     }
 }
 
+/// The server and user a copy came from (spec/standalone.md §7).
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct LinkedBefore {
+    pub server: String,
+    pub user_id: String,
+}
+
 pub struct Replica {
     db: Connection,
     clock: Clock,
@@ -311,6 +318,107 @@ impl Replica {
 
     pub fn client_id(&self) -> &str {
         self.clock.client_id()
+    }
+
+    /// Every record that has a space, as the back-up functions take them
+    /// (`backup`), per type and id.
+    pub fn replica_records(&self) -> Result<Vec<crate::backup::ReplicaRecord>> {
+        Ok(self
+            .records()?
+            .into_iter()
+            .filter_map(|(record, space)| {
+                Some(crate::backup::ReplicaRecord {
+                    entity_type: record.entity_type,
+                    id: record.id,
+                    space_id: space?,
+                    data: record.data,
+                    field_ts: record.field_ts,
+                })
+            })
+            .collect())
+    }
+
+    /// Where a copy came from (spec/standalone.md §7): the server and user
+    /// it was linked to before. `None` for a profile that was always
+    /// stand-alone, and for a replica of an account.
+    pub fn linked_before(&self) -> Result<Option<LinkedBefore>> {
+        Ok(get_meta(&self.db, "linkedBefore")?
+            .and_then(|text| serde_json::from_str::<Value>(&text).ok())
+            .and_then(|v| {
+                Some(LinkedBefore {
+                    server: v.get("server")?.as_str()?.to_string(),
+                    user_id: v.get("userId")?.as_str()?.to_string(),
+                })
+            }))
+    }
+
+    /// The back-up file of a local profile (spec/standalone.md §4.1): one
+    /// personal space, the local one. A replica of an account answers
+    /// `NotLocal`; its server exports it (`GET /api/export`).
+    pub fn export_local(&self, app_version: &str, exported_at: &str) -> Result<crate::backup::ExportFile> {
+        let options = self.local_options(app_version, exported_at)?;
+        Ok(crate::backup::export_file(&self.replica_records()?, &options))
+    }
+
+    /// The file that links this local profile to an account (§5.3, step 4):
+    /// with tombstones when it was linked before.
+    pub fn link_file(&self, app_version: &str, exported_at: &str) -> Result<crate::backup::ExportFile> {
+        let options = self.local_options(app_version, exported_at)?;
+        let linked = self.linked_before()?.is_some();
+        Ok(crate::backup::link_file(
+            &self.replica_records()?,
+            &options,
+            linked,
+        ))
+    }
+
+    fn local_options(&self, app_version: &str, exported_at: &str) -> Result<crate::backup::ExportOptions> {
+        let profile = self.local.as_ref().ok_or(ReplicaError::NotLocal)?;
+        Ok(crate::backup::ExportOptions {
+            app_version: app_version.to_string(),
+            exported_at: exported_at.to_string(),
+            spaces: vec![crate::backup::ExportSpace::personal(&profile.space_id)],
+        })
+    }
+
+    /// Reads an export file into this local profile (§4.2), in one
+    /// transaction: the outer error is the storage, the inner the file (a
+    /// refused file changes nothing). The edits that merge tags are stamped
+    /// by this replica's clock.
+    pub fn import_local(
+        &mut self,
+        file: &Value,
+    ) -> Result<std::result::Result<crate::backup::Imported, crate::backup::ImportError>> {
+        let space = self
+            .local
+            .as_ref()
+            .ok_or(ReplicaError::NotLocal)?
+            .space_id
+            .clone();
+        let records = self.replica_records()?;
+        let imported = match crate::backup::import_file(&records, file, &space, &mut self.clock) {
+            Ok(imported) => imported,
+            Err(refused) => return Ok(Err(refused)),
+        };
+        let before: std::collections::HashMap<(&str, &str), &crate::backup::ReplicaRecord> = records
+            .iter()
+            .map(|r| ((r.entity_type.as_str(), r.id.as_str()), r))
+            .collect();
+        let tx = self.db.transaction()?;
+        for record in &imported.records {
+            if before.get(&(record.entity_type.as_str(), record.id.as_str())) == Some(&record) {
+                continue;
+            }
+            let row = Record {
+                entity_type: record.entity_type.clone(),
+                id: record.id.clone(),
+                data: record.data.clone(),
+                field_ts: record.field_ts.clone(),
+            };
+            put_record(&tx, &row, Some(&record.space_id))?;
+        }
+        tx.commit()?;
+        Ok(Ok(imported))
     }
 
     pub fn cursor(&self) -> Result<Cursor> {
