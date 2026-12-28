@@ -194,14 +194,17 @@ fn a_link_goes_through_its_phases_and_ends_with_the_account() {
     );
 
     let file = link::link_file_for(
+        &mut link,
         &local,
-        &link.state.server,
-        &link.state.user_id,
         "1.0.0-rc.5",
         "2026-12-28T10:00:00.000Z",
         &mut ids::ulid,
     )
     .unwrap();
+    assert_eq!(
+        link.state.ids, None,
+        "a profile that was always stand-alone keeps its ids"
+    );
     let server = Server::new(vec![pull(vec![space(
         PERSONAL,
         "personal",
@@ -234,8 +237,14 @@ fn a_link_goes_through_its_phases_and_ends_with_the_account() {
     let _ = std::fs::remove_dir_all(&dir);
 }
 
+fn state_file(name: &str) -> std::path::PathBuf {
+    let dir = std::env::temp_dir().join(format!("dingen-link-{name}-{}", std::process::id()));
+    std::fs::create_dir_all(&dir).unwrap();
+    dir.join("link.json")
+}
+
 #[test]
-fn a_copy_linked_to_another_account_on_the_same_server_gets_new_ids() {
+fn a_copy_linked_to_another_account_on_the_same_server_gets_new_ids_in_the_file_only() {
     let mut copy = Replica::in_memory().unwrap();
     account().copy_to_local(&mut copy, &from()).unwrap();
     let old: Vec<String> = copy
@@ -245,38 +254,112 @@ fn a_copy_linked_to_another_account_on_the_same_server_gets_new_ids() {
         .map(|r| r.id.clone())
         .collect();
 
-    let other = link::link_file_for(
-        &copy,
-        "http://localhost:8183/",
-        "01M83XJG2035GE7YC9AMPACXZZ",
-        "v",
-        "t",
-        &mut ids::ulid,
-    )
-    .unwrap()
-    .to_json();
-    let tasks = other["entities"]["task"].as_array().unwrap();
+    let path = state_file("reid");
+    let mut link = Link::start(&path, "http://localhost:8183/", "01M83XJG2035GE7YC9AMPACXZZ").unwrap();
+    let first = link::link_file_for(&mut link, &copy, "v", "t", &mut ids::ulid)
+        .unwrap()
+        .to_json();
+    let tasks = first["entities"]["task"].as_array().unwrap();
     assert_eq!(tasks.len(), 2, "tombstones left out");
     assert!(tasks
         .iter()
         .all(|t| !old.contains(&t["id"].as_str().unwrap().to_string())));
-
-    let own = link::link_file_for(
-        &copy,
-        "http://localhost:8183",
-        &from().user_id,
-        "v",
-        "t",
-        &mut ids::ulid,
-    )
-    .unwrap()
-    .to_json();
-    let own_ids: Vec<String> = own["entities"]["task"]
-        .as_array()
+    // The local replica keeps its own ids.
+    let kept: Vec<String> = copy
+        .replica_records()
         .unwrap()
         .iter()
-        .map(|t| t["id"].as_str().unwrap().to_string())
+        .map(|r| r.id.clone())
         .collect();
-    assert_eq!(own_ids.len(), 3, "its own account: same ids, with the tombstone");
-    assert!(own_ids.iter().all(|id| old.contains(id)));
+    assert_eq!(kept, old);
+    // The map is in the link state, keyed <type>:<old id>.
+    let saved = Link::found(&path).unwrap().state.ids.unwrap();
+    assert_eq!(saved.len(), 2);
+    assert!(saved.keys().all(|k| k.starts_with("task:")));
+
+    // A retry after a restart names the same entities; a task made after
+    // the failed attempt gets a new id, added to the map.
+    let made = "01M83XJA6GPT2FAVXC6RP7S4X9";
+    copy.write(&[Write::Create {
+        entity_type: "task".into(),
+        entity: entities::new_entity(
+            "task",
+            made,
+            "2026-12-28T10:00:00.000Z",
+            &fields(json!({ "title": "Later" })),
+        )
+        .unwrap(),
+    }])
+    .unwrap();
+    let mut again = Link::found(&path).unwrap();
+    let second = link::link_file_for(&mut again, &copy, "v", "t", &mut ids::ulid)
+        .unwrap()
+        .to_json();
+    let ids_of = |file: &Value| -> Vec<String> {
+        file["entities"]["task"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .map(|t| t["id"].as_str().unwrap().to_string())
+            .collect()
+    };
+    let (one, two) = (ids_of(&first), ids_of(&second));
+    assert_eq!(two.len(), 3);
+    assert!(one.iter().all(|id| two.contains(id)), "the same new ids");
+    let map = Link::found(&path).unwrap().state.ids.unwrap();
+    assert_eq!(map.len(), 3);
+    assert!(map.contains_key(&format!("task:{made}")));
+    again.end().unwrap();
+    assert!(Link::found(&path).is_none(), "the map goes with the state");
+
+    let path = state_file("own");
+    let mut own_link = Link::start(&path, "http://localhost:8183", &from().user_id).unwrap();
+    let own = link::link_file_for(&mut own_link, &copy, "v", "t", &mut ids::ulid)
+        .unwrap()
+        .to_json();
+    let own_ids = ids_of(&own);
+    assert_eq!(own_ids.len(), 4, "its own account: same ids, with the tombstone");
+    assert!(own_ids.iter().filter(|id| *id != made).all(|id| old.contains(id)));
+    assert_eq!(own_link.state.ids, None);
+    own_link.end().unwrap();
+}
+
+#[test]
+fn owner_decides_which_spaces_a_copy_keeps() {
+    // A rc.5 server says owner: a manage space the user does not own goes.
+    let mut replica = Replica::in_memory().unwrap();
+    let mut owned_space = space(
+        OWNED,
+        "shared",
+        "edit",
+        vec![task("01M83XJA6GPT2FAVXC6RP7S4X2", "Ours", TS, false)],
+    );
+    owned_space["owner"] = json!(true);
+    let mut managed = space(
+        SHARED,
+        "shared",
+        "manage",
+        vec![task("01M83XJA6GPT2FAVXC6RP7S4X3", "Theirs", TS, false)],
+    );
+    managed["owner"] = json!(false);
+    let mut personal = space(
+        PERSONAL,
+        "personal",
+        "manage",
+        vec![task("01M83XJA6GPT2FAVXC6RP7S4X1", "Mine", TS, false)],
+    );
+    personal["owner"] = json!(true);
+    replica
+        .sync(&Server::new(vec![pull(vec![personal, owned_space, managed])]))
+        .unwrap();
+    let mut copy = Replica::in_memory().unwrap();
+    let report = replica.copy_to_local(&mut copy, &from()).unwrap();
+    assert_eq!((report.kept, report.left_out), (2, 1));
+    let titles: Vec<String> = copy
+        .replica_records()
+        .unwrap()
+        .iter()
+        .map(|r| r.data["title"].as_str().unwrap().to_string())
+        .collect();
+    assert_eq!(titles, ["Mine", "Ours"]);
 }

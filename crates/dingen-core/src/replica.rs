@@ -363,9 +363,11 @@ impl Replica {
             }))
     }
 
-    /// The spaces the user owns, as far as this replica knows: the personal
-    /// space and the shared spaces where the user has `manage` (the owner
-    /// always has it). `None` when no pull has named the spaces yet.
+    /// The spaces the user owns, from `owner` in the spaces of the last pull
+    /// (spec/standalone.md §7, step 2), so this works offline. A space
+    /// without `owner` (a server before 1.0.0-rc.5) counts as owned when it
+    /// is the personal space or the user's level there is `manage`. `None`
+    /// when no pull has named the spaces yet.
     pub fn owned_spaces(&self) -> Result<Option<HashSet<String>>> {
         let Some(known) = get_meta(&self.db, "spaces")?
             .and_then(|text| serde_json::from_str::<serde_json::Map<String, Value>>(&text).ok())
@@ -375,7 +377,10 @@ impl Replica {
         Ok(Some(
             known
                 .into_iter()
-                .filter(|(_, v)| v["kind"] == "personal" || v["level"] == "manage")
+                .filter(|(_, v)| match v["owner"].as_bool() {
+                    Some(owner) => owner,
+                    None => v["kind"] == "personal" || v["level"] == "manage",
+                })
                 .map(|(id, _)| id)
                 .collect(),
         ))
@@ -747,9 +752,10 @@ impl Replica {
     }
 }
 
-/// Keeps the kind and level of every space the server named (meta key
-/// `spaces`: id → `{kind, level}`), for a copy that keeps the spaces the
-/// user owns (spec/standalone.md §7). Removed spaces are forgotten.
+/// Keeps the kind, level and `owner` of every space the server named (meta
+/// key `spaces`: id → `{kind, level, owner}`), for a copy that keeps the
+/// spaces the user owns, also offline (spec/standalone.md §7, step 2).
+/// Removed spaces are forgotten.
 fn remember_spaces(tx: &Transaction, spaces: &[&Value], answer: &Value) -> rusqlite::Result<()> {
     let mut known: serde_json::Map<String, Value> = get_meta(tx, "spaces")?
         .and_then(|text| serde_json::from_str(&text).ok())
@@ -759,9 +765,11 @@ fn remember_spaces(tx: &Transaction, spaces: &[&Value], answer: &Value) -> rusql
         if let Some(id) = space.get("id").and_then(Value::as_str) {
             let kind = space.get("kind").cloned().unwrap_or(Value::Null);
             let level = space.get("level").cloned().unwrap_or(Value::Null);
+            // From 1.0.0-rc.5; absent from older servers (protocol.md §7.2).
+            let owner = space.get("owner").cloned().unwrap_or(Value::Null);
             known.insert(
                 id.to_string(),
-                serde_json::json!({ "kind": kind, "level": level }),
+                serde_json::json!({ "kind": kind, "level": level, "owner": owner }),
             );
         }
     }

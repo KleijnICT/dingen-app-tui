@@ -23,13 +23,18 @@ pub enum Phase {
     Switching,
 }
 
-/// The link state, `{ server, userId, phase }`, written before each step.
+/// The link state, `{ server, userId, phase }`, written before each step,
+/// plus `ids` for a copy that gets new ids (§5.4): `<entityType>:<old id>`
+/// to the new id, so that a retry names the same entities. It goes with the
+/// state.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct LinkState {
     pub server: String,
     pub user_id: String,
     pub phase: Phase,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub ids: Option<std::collections::BTreeMap<String, String>>,
 }
 
 /// What a link needs from the server besides sync.
@@ -100,6 +105,7 @@ impl Link {
                 server: server.to_string(),
                 user_id: user_id.to_string(),
                 phase: Phase::SignedIn,
+                ids: None,
             },
         };
         link.save()?;
@@ -152,12 +158,15 @@ pub fn look(account: &mut Replica, server: &dyn Transport) -> Result<bool, LinkE
 }
 
 /// The link file of step 4 for this local profile: with tombstones for a
-/// copy, and with new ids first for a copy linked to another account on the
-/// same server (§5.4, tombstones then left out). `new_id` makes the ids.
+/// copy, and with new ids for a copy linked to another account on the same
+/// server (§5.4, tombstones then left out). The new ids exist only in the
+/// file; the local replica keeps its own. They come from the link state's
+/// `ids`, so a retry names the same entities; a record not in it yet (made
+/// after a failed attempt) gets one from `new_id`, and the map is written
+/// to the state before the file is used.
 pub fn link_file_for(
+    link: &mut Link,
     local: &Replica,
-    server: &str,
-    user_id: &str,
     app_version: &str,
     now: &str,
     new_id: &mut dyn FnMut() -> String,
@@ -165,17 +174,41 @@ pub fn link_file_for(
     let before = local.linked_before()?;
     let other_account = before
         .as_ref()
-        .is_some_and(|b| same_server(&b.server, server) && b.user_id != user_id);
+        .is_some_and(|b| same_server(&b.server, &link.state.server) && b.user_id != link.state.user_id);
     if !other_account {
         return Ok(local.link_file(app_version, now)?);
     }
     let profile = local.local_profile().ok_or(ReplicaError::NotLocal)?;
     let records = local.replica_records()?;
-    let live = records
+    // re_id takes the new ids in file order: per type, each by old id.
+    let rank = |t: &str| {
+        crate::backup::EXPORT_TYPES
+            .iter()
+            .position(|x| *x == t)
+            .unwrap_or(crate::backup::EXPORT_TYPES.len())
+    };
+    let mut live: Vec<&crate::backup::ReplicaRecord> = records
         .iter()
         .filter(|r| r.data.get("deleted").and_then(Value::as_bool) != Some(true))
-        .count();
-    let ids: Vec<String> = (0..live).map(|_| new_id()).collect();
+        .collect();
+    live.sort_by(|a, b| {
+        rank(&a.entity_type)
+            .cmp(&rank(&b.entity_type))
+            .then_with(|| a.id.cmp(&b.id))
+    });
+    let mut map = link.state.ids.clone().unwrap_or_default();
+    let ids: Vec<String> = live
+        .iter()
+        .map(|r| {
+            map.entry(format!("{}:{}", r.entity_type, r.id))
+                .or_insert_with(&mut *new_id)
+                .clone()
+        })
+        .collect();
+    if link.state.ids.as_ref() != Some(&map) {
+        link.state.ids = Some(map);
+        link.save()?;
+    }
     let fresh = crate::backup::re_id(&records, &ids).unwrap_or_default();
     let options = crate::backup::ExportOptions {
         app_version: app_version.to_string(),
