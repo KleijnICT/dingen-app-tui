@@ -1,5 +1,5 @@
 {
-  "version": 7,
+  "version": 8,
   "featureSet": "1.0",
   "syncProtocol": 4,
   "suites": [
@@ -31,7 +31,7 @@
     {
       "suite": "views",
       "file": "views.json",
-      "cases": 7
+      "cases": 11
     },
     {
       "suite": "dayparts",

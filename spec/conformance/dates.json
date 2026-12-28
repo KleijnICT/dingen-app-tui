@@ -1,6 +1,6 @@
 {
   "suite": "dates",
-  "version": 7,
+  "version": 8,
   "description": "Arithmetic with calendar dates (YYYY-MM-DD), without time zones.",
   "cases": [
     {

@@ -96,7 +96,10 @@ Rules the `lists` cases pin down:
 - Upcoming: not in Today, and a date in the future, else a deadline in the
   future. Sorted by that date, then by `order`, then by id.
 - Anytime: `when` is anytime, not in Today, and not in a project that is on
-  Someday.
+  Someday or has a date after `today` (an open project; entities.md §4.2).
+  A project's date is never copied to its tasks: a task of such a project
+  with its own date or deadline is in Today or Upcoming as usual, and from
+  the project's date on its anytime tasks are in Anytime again.
 - Someday: `when` is someday. A deadline that has come puts such a task in
   Today as well.
 - The Logbook: completed and canceled, newest `completedAt` first. The order
