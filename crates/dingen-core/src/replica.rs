@@ -389,10 +389,21 @@ impl Replica {
     /// whether there were any. This replica is not changed: the caller signs
     /// out and removes it.
     pub fn copy_to_local(&self, target: &mut Replica, from: &LinkedBefore) -> Result<CopyReport> {
+        self.copy_to_local_with(target, LocalProfile::new(), from)
+    }
+
+    /// As [`Replica::copy_to_local`], with ids made beforehand (an app that
+    /// names the copy's file after the local user id).
+    pub fn copy_to_local_with(
+        &self,
+        target: &mut Replica,
+        profile: LocalProfile,
+        from: &LinkedBefore,
+    ) -> Result<CopyReport> {
         if self.local.is_some() {
             return Err(ReplicaError::NotEmpty);
         }
-        let profile = target.make_local()?;
+        let profile = target.make_local_with(profile)?;
         let owned = self.owned_spaces()?;
         let mut kept = 0;
         let mut left_out = 0;
