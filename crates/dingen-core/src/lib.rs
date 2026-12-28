@@ -11,6 +11,7 @@ pub mod dates;
 pub mod entities;
 pub mod hlc;
 pub mod ids;
+pub mod link;
 pub mod misc;
 pub mod model;
 pub mod order;

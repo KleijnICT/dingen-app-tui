@@ -1,0 +1,282 @@
+//! Signing out with a copy and linking to an account (spec/standalone.md §5,
+//! §7), against a scripted server.
+
+use dingen_core::actions::Write;
+use dingen_core::api::{ApiError, Transport};
+use dingen_core::link::{self, Link, LinkServer, Phase};
+use dingen_core::misc::Cursor;
+use dingen_core::model::Obj;
+use dingen_core::replica::{LinkedBefore, Replica};
+use dingen_core::{entities, ids};
+use serde_json::{json, Value};
+use std::cell::RefCell;
+
+const PERSONAL: &str = "01M83XJ8801W82E44THBXM8WSS";
+const SHARED: &str = "01M83XJ8801W82E44THBXM8WST";
+const OWNED: &str = "01M83XJ8801W82E44THBXM8WSV";
+
+/// Answers pulls in turn and keeps what was imported.
+struct Server {
+    pulls: RefCell<Vec<Value>>,
+    imported: RefCell<Vec<Value>>,
+    seen: RefCell<Vec<String>>,
+}
+
+impl Server {
+    fn new(pulls: Vec<Value>) -> Server {
+        Server {
+            pulls: RefCell::new(pulls),
+            imported: RefCell::new(vec![]),
+            seen: RefCell::new(vec![]),
+        }
+    }
+}
+
+impl Transport for Server {
+    fn pull(&self, _cursor: &Cursor) -> Result<Value, ApiError> {
+        Ok(self.pulls.borrow_mut().remove(0))
+    }
+
+    fn push(&self, changes: &Value, _cursor: &Cursor) -> Result<Value, ApiError> {
+        Ok(json!({ "applied": changes.as_array().map_or(0, Vec::len), "duplicates": 0 }))
+    }
+}
+
+impl LinkServer for Server {
+    fn import_merge(&self, file: &[u8]) -> Result<Value, ApiError> {
+        self.imported
+            .borrow_mut()
+            .push(serde_json::from_slice(file).unwrap());
+        Ok(json!({ "mode": "merge" }))
+    }
+
+    fn today_seen(&self, day: &str) -> Result<(), ApiError> {
+        self.seen.borrow_mut().push(day.to_string());
+        Ok(())
+    }
+}
+
+fn fields(value: Value) -> Obj {
+    value.as_object().cloned().unwrap()
+}
+
+fn task(id: &str, title: &str, ts: &str, deleted: bool) -> Value {
+    let mut data = entities::new_entity(
+        "task",
+        id,
+        "2026-03-10T09:00:00.000Z",
+        &fields(json!({ "title": title })),
+    )
+    .unwrap();
+    data.insert("deleted".into(), json!(deleted));
+    let field_ts: serde_json::Map<String, Value> = data
+        .keys()
+        .filter(|k| *k != "id")
+        .map(|k| (k.clone(), json!(ts)))
+        .collect();
+    json!({ "entityType": "task", "id": id, "data": data, "fieldTs": field_ts })
+}
+
+fn space(id: &str, kind: &str, level: &str, entities: Vec<Value>) -> Value {
+    json!({ "id": id, "kind": kind, "level": level, "seq": 3, "changes": [], "entities": entities, "hasMore": false })
+}
+
+fn pull(spaces: Vec<Value>) -> Value {
+    let cursor: serde_json::Map<String, Value> = spaces
+        .iter()
+        .map(|s| (s["id"].as_str().unwrap().to_string(), json!(3)))
+        .collect();
+    json!({ "protocol": 4, "spaces": spaces, "removed": [], "cursor": cursor, "hasMore": false })
+}
+
+const TS: &str = "001796115660000:00000:SERVER";
+
+/// An account replica with a task in the personal space, one in a space the
+/// user owns, one in someone else's space, and a tombstone.
+fn account() -> Replica {
+    let mut replica = Replica::in_memory().unwrap();
+    // A tombstone stays in a replica when a change deletes a record it has.
+    let server = Server::new(vec![pull(vec![
+        space(
+            PERSONAL,
+            "personal",
+            "manage",
+            vec![
+                task("01M83XJA6GPT2FAVXC6RP7S4X1", "Mine", TS, false),
+                task("01M83XJA6GPT2FAVXC6RP7S4X4", "Gone", TS, false),
+            ],
+        ),
+        space(
+            OWNED,
+            "shared",
+            "manage",
+            vec![task("01M83XJA6GPT2FAVXC6RP7S4X2", "Ours", TS, false)],
+        ),
+        space(
+            SHARED,
+            "shared",
+            "edit",
+            vec![task("01M83XJA6GPT2FAVXC6RP7S4X3", "Theirs", TS, false)],
+        ),
+    ])]);
+    replica.sync(&server).unwrap();
+    replica
+        .write(&[Write::Change {
+            entity_type: "task".into(),
+            entity_id: "01M83XJA6GPT2FAVXC6RP7S4X4".into(),
+            fields: fields(json!({ "deleted": true })),
+        }])
+        .unwrap();
+    replica
+}
+
+fn from() -> LinkedBefore {
+    LinkedBefore {
+        server: "http://localhost:8183".into(),
+        user_id: "01M83XJG2035GE7YC9AMPACXG9".into(),
+    }
+}
+
+#[test]
+fn a_copy_keeps_the_owned_spaces_and_tombstones_and_drops_the_rest() {
+    let account = account();
+    assert_eq!(account.queue_len().unwrap(), 1, "the delete was not sent");
+    let mut copy = Replica::in_memory().unwrap();
+    let report = account.copy_to_local(&mut copy, &from()).unwrap();
+    assert_eq!((report.kept, report.left_out, report.unsent), (3, 1, true));
+    let profile = copy.local_profile().unwrap().clone();
+    assert_ne!(copy.client_id(), account.client_id());
+    let records = copy.replica_records().unwrap();
+    let titles: Vec<&str> = records
+        .iter()
+        .map(|r| r.data["title"].as_str().unwrap())
+        .collect();
+    assert_eq!(titles, ["Mine", "Ours", "Gone"]);
+    assert!(records.iter().all(|r| r.space_id == profile.space_id));
+    assert_eq!(copy.linked_before().unwrap(), Some(from()));
+    assert_eq!(copy.queue_len().unwrap(), 0);
+    // Linked again, a copy sends its tombstones.
+    let file = copy
+        .link_file("1.0.0-rc.5", "2026-12-28T10:00:00.000Z")
+        .unwrap()
+        .to_json();
+    assert_eq!(file["entities"]["task"].as_array().unwrap().len(), 3);
+}
+
+#[test]
+fn a_link_goes_through_its_phases_and_ends_with_the_account() {
+    let dir = std::env::temp_dir().join(format!("dingen-link-test-{}", std::process::id()));
+    std::fs::create_dir_all(&dir).unwrap();
+    let state = dir.join("link.json");
+
+    let mut local = Replica::in_memory().unwrap();
+    local.make_local().unwrap();
+    let id = ids::ulid();
+    local
+        .write(&[Write::Create {
+            entity_type: "task".into(),
+            entity: entities::new_entity(
+                "task",
+                &id,
+                "2026-12-28T10:00:00.000Z",
+                &fields(json!({ "title": "Local" })),
+            )
+            .unwrap(),
+        }])
+        .unwrap();
+
+    let mut link = Link::start(&state, "http://localhost:8183", "01M83XJG2035GE7YC9AMPACXG9").unwrap();
+    let mut target = Replica::in_memory().unwrap();
+    let empty = Server::new(vec![pull(vec![space(PERSONAL, "personal", "manage", vec![])])]);
+    assert!(
+        !link::look(&mut target, &empty).unwrap(),
+        "an empty account asks nothing"
+    );
+
+    let file = link::link_file_for(
+        &local,
+        &link.state.server,
+        &link.state.user_id,
+        "1.0.0-rc.5",
+        "2026-12-28T10:00:00.000Z",
+        &mut ids::ulid,
+    )
+    .unwrap();
+    let server = Server::new(vec![pull(vec![space(
+        PERSONAL,
+        "personal",
+        "manage",
+        vec![task(&id, "Local", TS, false)],
+    )])]);
+    link::import(&mut link, &server, &file).unwrap();
+    assert_eq!(Link::found(&state).unwrap().state.phase, Phase::Importing);
+    assert_eq!(
+        server.imported.borrow()[0]["entities"]["task"][0]["id"],
+        json!(id)
+    );
+
+    // Interrupted here, a restart finds the state and sends again.
+    let mut again = Link::found(&state).unwrap();
+    link::switch(&mut again, &mut target, &server, Some("2026-12-28")).unwrap();
+    assert_eq!(Link::found(&state).unwrap().state.phase, Phase::Switching);
+    assert_eq!(server.seen.borrow().as_slice(), ["2026-12-28"]);
+    assert_eq!(
+        target
+            .account()
+            .unwrap()
+            .task(&id)
+            .map(|t| t.title.clone())
+            .as_deref(),
+        Some("Local")
+    );
+    again.end().unwrap();
+    assert!(Link::found(&state).is_none());
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+#[test]
+fn a_copy_linked_to_another_account_on_the_same_server_gets_new_ids() {
+    let mut copy = Replica::in_memory().unwrap();
+    account().copy_to_local(&mut copy, &from()).unwrap();
+    let old: Vec<String> = copy
+        .replica_records()
+        .unwrap()
+        .iter()
+        .map(|r| r.id.clone())
+        .collect();
+
+    let other = link::link_file_for(
+        &copy,
+        "http://localhost:8183/",
+        "01M83XJG2035GE7YC9AMPACXZZ",
+        "v",
+        "t",
+        &mut ids::ulid,
+    )
+    .unwrap()
+    .to_json();
+    let tasks = other["entities"]["task"].as_array().unwrap();
+    assert_eq!(tasks.len(), 2, "tombstones left out");
+    assert!(tasks
+        .iter()
+        .all(|t| !old.contains(&t["id"].as_str().unwrap().to_string())));
+
+    let own = link::link_file_for(
+        &copy,
+        "http://localhost:8183",
+        &from().user_id,
+        "v",
+        "t",
+        &mut ids::ulid,
+    )
+    .unwrap()
+    .to_json();
+    let own_ids: Vec<String> = own["entities"]["task"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|t| t["id"].as_str().unwrap().to_string())
+        .collect();
+    assert_eq!(own_ids.len(), 3, "its own account: same ids, with the tombstone");
+    assert!(own_ids.iter().all(|id| old.contains(id)));
+}

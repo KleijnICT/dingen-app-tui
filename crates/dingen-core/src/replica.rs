@@ -103,6 +103,17 @@ impl Default for LocalProfile {
     }
 }
 
+/// What a copy took (spec/standalone.md §7).
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct CopyReport {
+    /// Records kept, tombstones included.
+    pub kept: usize,
+    /// Records of spaces the user does not own.
+    pub left_out: usize,
+    /// Changes had not reached the server: they are in the copy only.
+    pub unsent: bool,
+}
+
 /// The server and user a copy came from (spec/standalone.md §7).
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct LinkedBefore {
@@ -350,6 +361,67 @@ impl Replica {
                     user_id: v.get("userId")?.as_str()?.to_string(),
                 })
             }))
+    }
+
+    /// The spaces the user owns, as far as this replica knows: the personal
+    /// space and the shared spaces where the user has `manage` (the owner
+    /// always has it). `None` when no pull has named the spaces yet.
+    pub fn owned_spaces(&self) -> Result<Option<HashSet<String>>> {
+        let Some(known) = get_meta(&self.db, "spaces")?
+            .and_then(|text| serde_json::from_str::<serde_json::Map<String, Value>>(&text).ok())
+        else {
+            return Ok(None);
+        };
+        Ok(Some(
+            known
+                .into_iter()
+                .filter(|(_, v)| v["kind"] == "personal" || v["level"] == "manage")
+                .map(|(id, _)| id)
+                .collect(),
+        ))
+    }
+
+    /// Signing out with a copy (spec/standalone.md §7): makes `target`, a new
+    /// and empty replica, a local profile with new ids that remembers
+    /// `from`, and copies into its local space the records (with `data`,
+    /// `fieldTs` and tombstones) of the spaces the user owns; the rest is
+    /// left out. Unsent changes are already in the records; the answer says
+    /// whether there were any. This replica is not changed: the caller signs
+    /// out and removes it.
+    pub fn copy_to_local(&self, target: &mut Replica, from: &LinkedBefore) -> Result<CopyReport> {
+        if self.local.is_some() {
+            return Err(ReplicaError::NotEmpty);
+        }
+        let profile = target.make_local()?;
+        let owned = self.owned_spaces()?;
+        let mut kept = 0;
+        let mut left_out = 0;
+        let tx = target.db.transaction()?;
+        for (record, space) in self.records()? {
+            // A record without a space lives in the personal space. Without
+            // known spaces (no pull since this version) everything is kept.
+            let keep = match (&owned, &space) {
+                (Some(owned), Some(space)) => owned.contains(space),
+                _ => true,
+            };
+            if !keep {
+                left_out += 1;
+                continue;
+            }
+            for ts in record.field_ts.values() {
+                target.clock.receive(ts);
+            }
+            put_record(&tx, &record, Some(&profile.space_id))?;
+            kept += 1;
+        }
+        let linked = serde_json::json!({ "server": from.server, "userId": from.user_id });
+        set_meta(&tx, "linkedBefore", &linked.to_string())?;
+        tx.commit()?;
+        Ok(CopyReport {
+            kept,
+            left_out,
+            unsent: self.queue_len()? > 0,
+        })
     }
 
     /// The back-up file of a local profile (spec/standalone.md §4.1): one
@@ -664,6 +736,40 @@ impl Replica {
     }
 }
 
+/// Keeps the kind and level of every space the server named (meta key
+/// `spaces`: id → `{kind, level}`), for a copy that keeps the spaces the
+/// user owns (spec/standalone.md §7). Removed spaces are forgotten.
+fn remember_spaces(tx: &Transaction, spaces: &[&Value], answer: &Value) -> rusqlite::Result<()> {
+    let mut known: serde_json::Map<String, Value> = get_meta(tx, "spaces")?
+        .and_then(|text| serde_json::from_str(&text).ok())
+        .unwrap_or_default();
+    let before = known.clone();
+    for space in spaces {
+        if let Some(id) = space.get("id").and_then(Value::as_str) {
+            let kind = space.get("kind").cloned().unwrap_or(Value::Null);
+            let level = space.get("level").cloned().unwrap_or(Value::Null);
+            known.insert(
+                id.to_string(),
+                serde_json::json!({ "kind": kind, "level": level }),
+            );
+        }
+    }
+    for removed in answer
+        .get("removed")
+        .and_then(Value::as_array)
+        .into_iter()
+        .flatten()
+    {
+        if let Some(id) = removed.as_str() {
+            known.remove(id);
+        }
+    }
+    if known != before {
+        set_meta(tx, "spaces", &Value::Object(known).to_string())?;
+    }
+    Ok(())
+}
+
 /// Applies one pull answer (section 8.7), in the order the protocol gives.
 fn apply_pull(tx: &Transaction, clock: &mut Clock, answer: &Value) -> rusqlite::Result<bool> {
     let spaces: Vec<&Value> = answer
@@ -680,6 +786,7 @@ fn apply_pull(tx: &Transaction, clock: &mut Clock, answer: &Value) -> rusqlite::
             .to_string()
     };
     let mut changed = false;
+    remember_spaces(tx, &spaces, answer)?;
 
     // 1. Spaces to drop: the ones the user left, and the ones that come whole.
     let mut dropped: HashSet<String> = answer
