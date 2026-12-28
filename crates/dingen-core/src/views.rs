@@ -47,6 +47,16 @@ fn ids<T>(items: Vec<&T>, id: impl Fn(&T) -> &str) -> Vec<String> {
     items.into_iter().map(|t| id(t).to_string()).collect()
 }
 
+/// A project that waits: open, and on Someday or planned for a date after
+/// `today` (spec/entities.md §4.2). Its anytime tasks are not in Anytime.
+pub fn is_waiting_project(project: &Project, today: &str) -> bool {
+    project.is_open()
+        && match &project.when {
+            When::Someday => true,
+            when => when.date().is_some_and(|d| d > today),
+        }
+}
+
 pub fn task_lists(account: &Account, today: &str) -> TaskLists {
     let projects: HashMap<&str, &Project> = account.projects.iter().map(|p| (p.id.as_str(), p)).collect();
     // A task whose project is completed, canceled or deleted is only in the Logbook.
@@ -54,11 +64,15 @@ pub fn task_lists(account: &Account, today: &str) -> TaskLists {
         Some(p) => !p.deleted && p.is_open(),
         None => true,
     };
-    let in_someday_project = |t: &Task| {
+    // A project that waits (spec/entities.md §4.2): on Someday, or planned
+    // for a date after today. Its date is not copied to its tasks; its
+    // anytime tasks are not in Anytime until the date comes, and its tasks
+    // with their own date or deadline are in Today and Upcoming as usual.
+    let in_waiting_project = |t: &Task| {
         t.project_id
             .as_deref()
             .and_then(|id| projects.get(id))
-            .is_some_and(|p| p.when == When::Someday)
+            .is_some_and(|p| is_waiting_project(p, today))
     };
     let live: Vec<&Task> = account
         .tasks
@@ -93,7 +107,7 @@ pub fn task_lists(account: &Account, today: &str) -> TaskLists {
     let mut anytime: Vec<&Task> = open
         .iter()
         .copied()
-        .filter(|t| t.when == When::Anytime && !is_today(t) && !in_someday_project(t))
+        .filter(|t| t.when == When::Anytime && !is_today(t) && !in_waiting_project(t))
         .collect();
     anytime.sort_by(by_order);
 

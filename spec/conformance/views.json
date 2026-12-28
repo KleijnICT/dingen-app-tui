@@ -1,6 +1,6 @@
 {
   "suite": "views",
-  "version": 7,
+  "version": 8,
   "description": "The lists: which tasks and projects are in Inbox, Today, Upcoming, Anytime, Someday and the Logbook, and in which order.",
   "cases": [
     {
@@ -4626,6 +4626,1459 @@
           "upcoming": [],
           "someday": [],
           "logbook": []
+        }
+      }
+    },
+    {
+      "name": "a project planned for a date, on 2026-03-10",
+      "op": "lists",
+      "input": {
+        "today": "2026-03-10",
+        "tasks": [
+          {
+            "id": "0000000000000000000000T001",
+            "createdAt": "2026-01-05T08:00:00.000Z",
+            "deleted": false,
+            "notes": "",
+            "status": "open",
+            "projectId": "0000000000000000000000P001",
+            "headingId": null,
+            "areaId": null,
+            "when": {
+              "kind": "anytime"
+            },
+            "daypart": null,
+            "duration": null,
+            "reminder": null,
+            "deadline": null,
+            "tagIds": [],
+            "repeat": null,
+            "templateId": null,
+            "order": "a1",
+            "todayOrder": null,
+            "completedAt": null,
+            "assigneeId": null,
+            "title": "Task 1"
+          },
+          {
+            "id": "0000000000000000000000T002",
+            "createdAt": "2026-01-05T08:00:00.000Z",
+            "deleted": false,
+            "notes": "",
+            "status": "open",
+            "projectId": "0000000000000000000000P001",
+            "headingId": null,
+            "areaId": null,
+            "when": {
+              "kind": "anytime"
+            },
+            "daypart": null,
+            "duration": null,
+            "reminder": null,
+            "deadline": "2026-03-11",
+            "tagIds": [],
+            "repeat": null,
+            "templateId": null,
+            "order": "a2",
+            "todayOrder": null,
+            "completedAt": null,
+            "assigneeId": null,
+            "title": "Task 2"
+          },
+          {
+            "id": "0000000000000000000000T003",
+            "createdAt": "2026-01-05T08:00:00.000Z",
+            "deleted": false,
+            "notes": "",
+            "status": "open",
+            "projectId": "0000000000000000000000P001",
+            "headingId": null,
+            "areaId": null,
+            "when": {
+              "kind": "date",
+              "date": "2026-03-11"
+            },
+            "daypart": null,
+            "duration": null,
+            "reminder": null,
+            "deadline": null,
+            "tagIds": [],
+            "repeat": null,
+            "templateId": null,
+            "order": "a3",
+            "todayOrder": null,
+            "completedAt": null,
+            "assigneeId": null,
+            "title": "Task 3"
+          },
+          {
+            "id": "0000000000000000000000T004",
+            "createdAt": "2026-01-05T08:00:00.000Z",
+            "deleted": false,
+            "notes": "",
+            "status": "open",
+            "projectId": "0000000000000000000000P001",
+            "headingId": null,
+            "areaId": null,
+            "when": {
+              "kind": "date",
+              "date": "2026-03-10"
+            },
+            "daypart": null,
+            "duration": null,
+            "reminder": null,
+            "deadline": null,
+            "tagIds": [],
+            "repeat": null,
+            "templateId": null,
+            "order": "a4",
+            "todayOrder": null,
+            "completedAt": null,
+            "assigneeId": null,
+            "title": "Task 4"
+          },
+          {
+            "id": "0000000000000000000000T005",
+            "createdAt": "2026-01-05T08:00:00.000Z",
+            "deleted": false,
+            "notes": "",
+            "status": "open",
+            "projectId": "0000000000000000000000P001",
+            "headingId": null,
+            "areaId": null,
+            "when": {
+              "kind": "someday"
+            },
+            "daypart": null,
+            "duration": null,
+            "reminder": null,
+            "deadline": null,
+            "tagIds": [],
+            "repeat": null,
+            "templateId": null,
+            "order": "a5",
+            "todayOrder": null,
+            "completedAt": null,
+            "assigneeId": null,
+            "title": "Task 5"
+          },
+          {
+            "id": "0000000000000000000000T006",
+            "createdAt": "2026-01-05T08:00:00.000Z",
+            "deleted": false,
+            "notes": "",
+            "status": "open",
+            "projectId": "0000000000000000000000P001",
+            "headingId": null,
+            "areaId": null,
+            "when": {
+              "kind": "anytime"
+            },
+            "daypart": null,
+            "duration": null,
+            "reminder": null,
+            "deadline": "2026-03-10",
+            "tagIds": [],
+            "repeat": null,
+            "templateId": null,
+            "order": "a6",
+            "todayOrder": null,
+            "completedAt": null,
+            "assigneeId": null,
+            "title": "Task 6"
+          },
+          {
+            "id": "0000000000000000000000T007",
+            "createdAt": "2026-01-05T08:00:00.000Z",
+            "deleted": false,
+            "notes": "",
+            "status": "open",
+            "projectId": "0000000000000000000000P002",
+            "headingId": null,
+            "areaId": null,
+            "when": {
+              "kind": "anytime"
+            },
+            "daypart": null,
+            "duration": null,
+            "reminder": null,
+            "deadline": null,
+            "tagIds": [],
+            "repeat": null,
+            "templateId": null,
+            "order": "a7",
+            "todayOrder": null,
+            "completedAt": null,
+            "assigneeId": null,
+            "title": "Task 7"
+          },
+          {
+            "id": "0000000000000000000000T008",
+            "createdAt": "2026-01-05T08:00:00.000Z",
+            "deleted": false,
+            "notes": "",
+            "status": "open",
+            "projectId": null,
+            "headingId": null,
+            "areaId": null,
+            "when": {
+              "kind": "anytime"
+            },
+            "daypart": null,
+            "duration": null,
+            "reminder": null,
+            "deadline": null,
+            "tagIds": [],
+            "repeat": null,
+            "templateId": null,
+            "order": "a8",
+            "todayOrder": null,
+            "completedAt": null,
+            "assigneeId": null,
+            "title": "Task 8"
+          },
+          {
+            "id": "0000000000000000000000T009",
+            "createdAt": "2026-01-05T08:00:00.000Z",
+            "deleted": false,
+            "notes": "",
+            "status": "completed",
+            "projectId": "0000000000000000000000P001",
+            "headingId": null,
+            "areaId": null,
+            "when": {
+              "kind": "anytime"
+            },
+            "daypart": null,
+            "duration": null,
+            "reminder": null,
+            "deadline": null,
+            "tagIds": [],
+            "repeat": null,
+            "templateId": null,
+            "order": "a9",
+            "todayOrder": null,
+            "completedAt": "2026-03-10T09:30:00.000Z",
+            "assigneeId": null,
+            "title": "Task 9"
+          },
+          {
+            "id": "0000000000000000000000T010",
+            "createdAt": "2026-01-05T08:00:00.000Z",
+            "deleted": false,
+            "notes": "",
+            "status": "open",
+            "projectId": "0000000000000000000000P003",
+            "headingId": null,
+            "areaId": null,
+            "when": {
+              "kind": "anytime"
+            },
+            "daypart": null,
+            "duration": null,
+            "reminder": null,
+            "deadline": null,
+            "tagIds": [],
+            "repeat": null,
+            "templateId": null,
+            "order": "a10",
+            "todayOrder": null,
+            "completedAt": null,
+            "assigneeId": null,
+            "title": "Task 10"
+          }
+        ],
+        "projects": [
+          {
+            "id": "0000000000000000000000P001",
+            "createdAt": "2026-01-05T08:00:00.000Z",
+            "deleted": false,
+            "notes": "",
+            "areaId": null,
+            "status": "open",
+            "when": {
+              "kind": "date",
+              "date": "2026-03-12"
+            },
+            "deadline": null,
+            "tagIds": [],
+            "order": "a1",
+            "completedAt": null,
+            "reviewedAt": null,
+            "reviewEvery": null,
+            "title": "Project 1"
+          },
+          {
+            "id": "0000000000000000000000P002",
+            "createdAt": "2026-01-05T08:00:00.000Z",
+            "deleted": false,
+            "notes": "",
+            "areaId": null,
+            "status": "open",
+            "when": {
+              "kind": "date",
+              "date": "2026-03-05"
+            },
+            "deadline": null,
+            "tagIds": [],
+            "order": "a2",
+            "completedAt": null,
+            "reviewedAt": null,
+            "reviewEvery": null,
+            "title": "Project 2"
+          },
+          {
+            "id": "0000000000000000000000P003",
+            "createdAt": "2026-01-05T08:00:00.000Z",
+            "deleted": false,
+            "notes": "",
+            "areaId": null,
+            "status": "completed",
+            "when": {
+              "kind": "date",
+              "date": "2026-03-12"
+            },
+            "deadline": null,
+            "tagIds": [],
+            "order": "a3",
+            "completedAt": "2026-03-10T09:30:00.000Z",
+            "reviewedAt": null,
+            "reviewEvery": null,
+            "title": "Project 3"
+          }
+        ],
+        "areas": [],
+        "headings": [],
+        "tags": [],
+        "checklist": []
+      },
+      "expected": {
+        "tasks": {
+          "inbox": [
+            "0000000000000000000000T008"
+          ],
+          "today": [
+            "0000000000000000000000T004",
+            "0000000000000000000000T006"
+          ],
+          "upcoming": [
+            {
+              "id": "0000000000000000000000T002",
+              "date": "2026-03-11"
+            },
+            {
+              "id": "0000000000000000000000T003",
+              "date": "2026-03-11"
+            }
+          ],
+          "anytime": [
+            "0000000000000000000000T007",
+            "0000000000000000000000T008"
+          ],
+          "someday": [
+            "0000000000000000000000T005"
+          ],
+          "logbook": [
+            "0000000000000000000000T009"
+          ]
+        },
+        "projects": {
+          "today": [
+            "0000000000000000000000P002"
+          ],
+          "upcoming": [
+            {
+              "id": "0000000000000000000000P001",
+              "date": "2026-03-12"
+            }
+          ],
+          "someday": [],
+          "logbook": [
+            "0000000000000000000000P003"
+          ]
+        }
+      }
+    },
+    {
+      "name": "a project planned for a date, on 2026-03-11",
+      "op": "lists",
+      "input": {
+        "today": "2026-03-11",
+        "tasks": [
+          {
+            "id": "0000000000000000000000T001",
+            "createdAt": "2026-01-05T08:00:00.000Z",
+            "deleted": false,
+            "notes": "",
+            "status": "open",
+            "projectId": "0000000000000000000000P001",
+            "headingId": null,
+            "areaId": null,
+            "when": {
+              "kind": "anytime"
+            },
+            "daypart": null,
+            "duration": null,
+            "reminder": null,
+            "deadline": null,
+            "tagIds": [],
+            "repeat": null,
+            "templateId": null,
+            "order": "a1",
+            "todayOrder": null,
+            "completedAt": null,
+            "assigneeId": null,
+            "title": "Task 1"
+          },
+          {
+            "id": "0000000000000000000000T002",
+            "createdAt": "2026-01-05T08:00:00.000Z",
+            "deleted": false,
+            "notes": "",
+            "status": "open",
+            "projectId": "0000000000000000000000P001",
+            "headingId": null,
+            "areaId": null,
+            "when": {
+              "kind": "anytime"
+            },
+            "daypart": null,
+            "duration": null,
+            "reminder": null,
+            "deadline": "2026-03-11",
+            "tagIds": [],
+            "repeat": null,
+            "templateId": null,
+            "order": "a2",
+            "todayOrder": null,
+            "completedAt": null,
+            "assigneeId": null,
+            "title": "Task 2"
+          },
+          {
+            "id": "0000000000000000000000T003",
+            "createdAt": "2026-01-05T08:00:00.000Z",
+            "deleted": false,
+            "notes": "",
+            "status": "open",
+            "projectId": "0000000000000000000000P001",
+            "headingId": null,
+            "areaId": null,
+            "when": {
+              "kind": "date",
+              "date": "2026-03-11"
+            },
+            "daypart": null,
+            "duration": null,
+            "reminder": null,
+            "deadline": null,
+            "tagIds": [],
+            "repeat": null,
+            "templateId": null,
+            "order": "a3",
+            "todayOrder": null,
+            "completedAt": null,
+            "assigneeId": null,
+            "title": "Task 3"
+          },
+          {
+            "id": "0000000000000000000000T004",
+            "createdAt": "2026-01-05T08:00:00.000Z",
+            "deleted": false,
+            "notes": "",
+            "status": "open",
+            "projectId": "0000000000000000000000P001",
+            "headingId": null,
+            "areaId": null,
+            "when": {
+              "kind": "date",
+              "date": "2026-03-10"
+            },
+            "daypart": null,
+            "duration": null,
+            "reminder": null,
+            "deadline": null,
+            "tagIds": [],
+            "repeat": null,
+            "templateId": null,
+            "order": "a4",
+            "todayOrder": null,
+            "completedAt": null,
+            "assigneeId": null,
+            "title": "Task 4"
+          },
+          {
+            "id": "0000000000000000000000T005",
+            "createdAt": "2026-01-05T08:00:00.000Z",
+            "deleted": false,
+            "notes": "",
+            "status": "open",
+            "projectId": "0000000000000000000000P001",
+            "headingId": null,
+            "areaId": null,
+            "when": {
+              "kind": "someday"
+            },
+            "daypart": null,
+            "duration": null,
+            "reminder": null,
+            "deadline": null,
+            "tagIds": [],
+            "repeat": null,
+            "templateId": null,
+            "order": "a5",
+            "todayOrder": null,
+            "completedAt": null,
+            "assigneeId": null,
+            "title": "Task 5"
+          },
+          {
+            "id": "0000000000000000000000T006",
+            "createdAt": "2026-01-05T08:00:00.000Z",
+            "deleted": false,
+            "notes": "",
+            "status": "open",
+            "projectId": "0000000000000000000000P001",
+            "headingId": null,
+            "areaId": null,
+            "when": {
+              "kind": "anytime"
+            },
+            "daypart": null,
+            "duration": null,
+            "reminder": null,
+            "deadline": "2026-03-10",
+            "tagIds": [],
+            "repeat": null,
+            "templateId": null,
+            "order": "a6",
+            "todayOrder": null,
+            "completedAt": null,
+            "assigneeId": null,
+            "title": "Task 6"
+          },
+          {
+            "id": "0000000000000000000000T007",
+            "createdAt": "2026-01-05T08:00:00.000Z",
+            "deleted": false,
+            "notes": "",
+            "status": "open",
+            "projectId": "0000000000000000000000P002",
+            "headingId": null,
+            "areaId": null,
+            "when": {
+              "kind": "anytime"
+            },
+            "daypart": null,
+            "duration": null,
+            "reminder": null,
+            "deadline": null,
+            "tagIds": [],
+            "repeat": null,
+            "templateId": null,
+            "order": "a7",
+            "todayOrder": null,
+            "completedAt": null,
+            "assigneeId": null,
+            "title": "Task 7"
+          },
+          {
+            "id": "0000000000000000000000T008",
+            "createdAt": "2026-01-05T08:00:00.000Z",
+            "deleted": false,
+            "notes": "",
+            "status": "open",
+            "projectId": null,
+            "headingId": null,
+            "areaId": null,
+            "when": {
+              "kind": "anytime"
+            },
+            "daypart": null,
+            "duration": null,
+            "reminder": null,
+            "deadline": null,
+            "tagIds": [],
+            "repeat": null,
+            "templateId": null,
+            "order": "a8",
+            "todayOrder": null,
+            "completedAt": null,
+            "assigneeId": null,
+            "title": "Task 8"
+          },
+          {
+            "id": "0000000000000000000000T009",
+            "createdAt": "2026-01-05T08:00:00.000Z",
+            "deleted": false,
+            "notes": "",
+            "status": "completed",
+            "projectId": "0000000000000000000000P001",
+            "headingId": null,
+            "areaId": null,
+            "when": {
+              "kind": "anytime"
+            },
+            "daypart": null,
+            "duration": null,
+            "reminder": null,
+            "deadline": null,
+            "tagIds": [],
+            "repeat": null,
+            "templateId": null,
+            "order": "a9",
+            "todayOrder": null,
+            "completedAt": "2026-03-10T09:30:00.000Z",
+            "assigneeId": null,
+            "title": "Task 9"
+          },
+          {
+            "id": "0000000000000000000000T010",
+            "createdAt": "2026-01-05T08:00:00.000Z",
+            "deleted": false,
+            "notes": "",
+            "status": "open",
+            "projectId": "0000000000000000000000P003",
+            "headingId": null,
+            "areaId": null,
+            "when": {
+              "kind": "anytime"
+            },
+            "daypart": null,
+            "duration": null,
+            "reminder": null,
+            "deadline": null,
+            "tagIds": [],
+            "repeat": null,
+            "templateId": null,
+            "order": "a10",
+            "todayOrder": null,
+            "completedAt": null,
+            "assigneeId": null,
+            "title": "Task 10"
+          }
+        ],
+        "projects": [
+          {
+            "id": "0000000000000000000000P001",
+            "createdAt": "2026-01-05T08:00:00.000Z",
+            "deleted": false,
+            "notes": "",
+            "areaId": null,
+            "status": "open",
+            "when": {
+              "kind": "date",
+              "date": "2026-03-12"
+            },
+            "deadline": null,
+            "tagIds": [],
+            "order": "a1",
+            "completedAt": null,
+            "reviewedAt": null,
+            "reviewEvery": null,
+            "title": "Project 1"
+          },
+          {
+            "id": "0000000000000000000000P002",
+            "createdAt": "2026-01-05T08:00:00.000Z",
+            "deleted": false,
+            "notes": "",
+            "areaId": null,
+            "status": "open",
+            "when": {
+              "kind": "date",
+              "date": "2026-03-05"
+            },
+            "deadline": null,
+            "tagIds": [],
+            "order": "a2",
+            "completedAt": null,
+            "reviewedAt": null,
+            "reviewEvery": null,
+            "title": "Project 2"
+          },
+          {
+            "id": "0000000000000000000000P003",
+            "createdAt": "2026-01-05T08:00:00.000Z",
+            "deleted": false,
+            "notes": "",
+            "areaId": null,
+            "status": "completed",
+            "when": {
+              "kind": "date",
+              "date": "2026-03-12"
+            },
+            "deadline": null,
+            "tagIds": [],
+            "order": "a3",
+            "completedAt": "2026-03-10T09:30:00.000Z",
+            "reviewedAt": null,
+            "reviewEvery": null,
+            "title": "Project 3"
+          }
+        ],
+        "areas": [],
+        "headings": [],
+        "tags": [],
+        "checklist": []
+      },
+      "expected": {
+        "tasks": {
+          "inbox": [
+            "0000000000000000000000T008"
+          ],
+          "today": [
+            "0000000000000000000000T002",
+            "0000000000000000000000T003",
+            "0000000000000000000000T004",
+            "0000000000000000000000T006"
+          ],
+          "upcoming": [],
+          "anytime": [
+            "0000000000000000000000T007",
+            "0000000000000000000000T008"
+          ],
+          "someday": [
+            "0000000000000000000000T005"
+          ],
+          "logbook": [
+            "0000000000000000000000T009"
+          ]
+        },
+        "projects": {
+          "today": [
+            "0000000000000000000000P002"
+          ],
+          "upcoming": [
+            {
+              "id": "0000000000000000000000P001",
+              "date": "2026-03-12"
+            }
+          ],
+          "someday": [],
+          "logbook": [
+            "0000000000000000000000P003"
+          ]
+        }
+      }
+    },
+    {
+      "name": "a project planned for a date, on 2026-03-12",
+      "op": "lists",
+      "input": {
+        "today": "2026-03-12",
+        "tasks": [
+          {
+            "id": "0000000000000000000000T001",
+            "createdAt": "2026-01-05T08:00:00.000Z",
+            "deleted": false,
+            "notes": "",
+            "status": "open",
+            "projectId": "0000000000000000000000P001",
+            "headingId": null,
+            "areaId": null,
+            "when": {
+              "kind": "anytime"
+            },
+            "daypart": null,
+            "duration": null,
+            "reminder": null,
+            "deadline": null,
+            "tagIds": [],
+            "repeat": null,
+            "templateId": null,
+            "order": "a1",
+            "todayOrder": null,
+            "completedAt": null,
+            "assigneeId": null,
+            "title": "Task 1"
+          },
+          {
+            "id": "0000000000000000000000T002",
+            "createdAt": "2026-01-05T08:00:00.000Z",
+            "deleted": false,
+            "notes": "",
+            "status": "open",
+            "projectId": "0000000000000000000000P001",
+            "headingId": null,
+            "areaId": null,
+            "when": {
+              "kind": "anytime"
+            },
+            "daypart": null,
+            "duration": null,
+            "reminder": null,
+            "deadline": "2026-03-11",
+            "tagIds": [],
+            "repeat": null,
+            "templateId": null,
+            "order": "a2",
+            "todayOrder": null,
+            "completedAt": null,
+            "assigneeId": null,
+            "title": "Task 2"
+          },
+          {
+            "id": "0000000000000000000000T003",
+            "createdAt": "2026-01-05T08:00:00.000Z",
+            "deleted": false,
+            "notes": "",
+            "status": "open",
+            "projectId": "0000000000000000000000P001",
+            "headingId": null,
+            "areaId": null,
+            "when": {
+              "kind": "date",
+              "date": "2026-03-11"
+            },
+            "daypart": null,
+            "duration": null,
+            "reminder": null,
+            "deadline": null,
+            "tagIds": [],
+            "repeat": null,
+            "templateId": null,
+            "order": "a3",
+            "todayOrder": null,
+            "completedAt": null,
+            "assigneeId": null,
+            "title": "Task 3"
+          },
+          {
+            "id": "0000000000000000000000T004",
+            "createdAt": "2026-01-05T08:00:00.000Z",
+            "deleted": false,
+            "notes": "",
+            "status": "open",
+            "projectId": "0000000000000000000000P001",
+            "headingId": null,
+            "areaId": null,
+            "when": {
+              "kind": "date",
+              "date": "2026-03-10"
+            },
+            "daypart": null,
+            "duration": null,
+            "reminder": null,
+            "deadline": null,
+            "tagIds": [],
+            "repeat": null,
+            "templateId": null,
+            "order": "a4",
+            "todayOrder": null,
+            "completedAt": null,
+            "assigneeId": null,
+            "title": "Task 4"
+          },
+          {
+            "id": "0000000000000000000000T005",
+            "createdAt": "2026-01-05T08:00:00.000Z",
+            "deleted": false,
+            "notes": "",
+            "status": "open",
+            "projectId": "0000000000000000000000P001",
+            "headingId": null,
+            "areaId": null,
+            "when": {
+              "kind": "someday"
+            },
+            "daypart": null,
+            "duration": null,
+            "reminder": null,
+            "deadline": null,
+            "tagIds": [],
+            "repeat": null,
+            "templateId": null,
+            "order": "a5",
+            "todayOrder": null,
+            "completedAt": null,
+            "assigneeId": null,
+            "title": "Task 5"
+          },
+          {
+            "id": "0000000000000000000000T006",
+            "createdAt": "2026-01-05T08:00:00.000Z",
+            "deleted": false,
+            "notes": "",
+            "status": "open",
+            "projectId": "0000000000000000000000P001",
+            "headingId": null,
+            "areaId": null,
+            "when": {
+              "kind": "anytime"
+            },
+            "daypart": null,
+            "duration": null,
+            "reminder": null,
+            "deadline": "2026-03-10",
+            "tagIds": [],
+            "repeat": null,
+            "templateId": null,
+            "order": "a6",
+            "todayOrder": null,
+            "completedAt": null,
+            "assigneeId": null,
+            "title": "Task 6"
+          },
+          {
+            "id": "0000000000000000000000T007",
+            "createdAt": "2026-01-05T08:00:00.000Z",
+            "deleted": false,
+            "notes": "",
+            "status": "open",
+            "projectId": "0000000000000000000000P002",
+            "headingId": null,
+            "areaId": null,
+            "when": {
+              "kind": "anytime"
+            },
+            "daypart": null,
+            "duration": null,
+            "reminder": null,
+            "deadline": null,
+            "tagIds": [],
+            "repeat": null,
+            "templateId": null,
+            "order": "a7",
+            "todayOrder": null,
+            "completedAt": null,
+            "assigneeId": null,
+            "title": "Task 7"
+          },
+          {
+            "id": "0000000000000000000000T008",
+            "createdAt": "2026-01-05T08:00:00.000Z",
+            "deleted": false,
+            "notes": "",
+            "status": "open",
+            "projectId": null,
+            "headingId": null,
+            "areaId": null,
+            "when": {
+              "kind": "anytime"
+            },
+            "daypart": null,
+            "duration": null,
+            "reminder": null,
+            "deadline": null,
+            "tagIds": [],
+            "repeat": null,
+            "templateId": null,
+            "order": "a8",
+            "todayOrder": null,
+            "completedAt": null,
+            "assigneeId": null,
+            "title": "Task 8"
+          },
+          {
+            "id": "0000000000000000000000T009",
+            "createdAt": "2026-01-05T08:00:00.000Z",
+            "deleted": false,
+            "notes": "",
+            "status": "completed",
+            "projectId": "0000000000000000000000P001",
+            "headingId": null,
+            "areaId": null,
+            "when": {
+              "kind": "anytime"
+            },
+            "daypart": null,
+            "duration": null,
+            "reminder": null,
+            "deadline": null,
+            "tagIds": [],
+            "repeat": null,
+            "templateId": null,
+            "order": "a9",
+            "todayOrder": null,
+            "completedAt": "2026-03-10T09:30:00.000Z",
+            "assigneeId": null,
+            "title": "Task 9"
+          },
+          {
+            "id": "0000000000000000000000T010",
+            "createdAt": "2026-01-05T08:00:00.000Z",
+            "deleted": false,
+            "notes": "",
+            "status": "open",
+            "projectId": "0000000000000000000000P003",
+            "headingId": null,
+            "areaId": null,
+            "when": {
+              "kind": "anytime"
+            },
+            "daypart": null,
+            "duration": null,
+            "reminder": null,
+            "deadline": null,
+            "tagIds": [],
+            "repeat": null,
+            "templateId": null,
+            "order": "a10",
+            "todayOrder": null,
+            "completedAt": null,
+            "assigneeId": null,
+            "title": "Task 10"
+          }
+        ],
+        "projects": [
+          {
+            "id": "0000000000000000000000P001",
+            "createdAt": "2026-01-05T08:00:00.000Z",
+            "deleted": false,
+            "notes": "",
+            "areaId": null,
+            "status": "open",
+            "when": {
+              "kind": "date",
+              "date": "2026-03-12"
+            },
+            "deadline": null,
+            "tagIds": [],
+            "order": "a1",
+            "completedAt": null,
+            "reviewedAt": null,
+            "reviewEvery": null,
+            "title": "Project 1"
+          },
+          {
+            "id": "0000000000000000000000P002",
+            "createdAt": "2026-01-05T08:00:00.000Z",
+            "deleted": false,
+            "notes": "",
+            "areaId": null,
+            "status": "open",
+            "when": {
+              "kind": "date",
+              "date": "2026-03-05"
+            },
+            "deadline": null,
+            "tagIds": [],
+            "order": "a2",
+            "completedAt": null,
+            "reviewedAt": null,
+            "reviewEvery": null,
+            "title": "Project 2"
+          },
+          {
+            "id": "0000000000000000000000P003",
+            "createdAt": "2026-01-05T08:00:00.000Z",
+            "deleted": false,
+            "notes": "",
+            "areaId": null,
+            "status": "completed",
+            "when": {
+              "kind": "date",
+              "date": "2026-03-12"
+            },
+            "deadline": null,
+            "tagIds": [],
+            "order": "a3",
+            "completedAt": "2026-03-10T09:30:00.000Z",
+            "reviewedAt": null,
+            "reviewEvery": null,
+            "title": "Project 3"
+          }
+        ],
+        "areas": [],
+        "headings": [],
+        "tags": [],
+        "checklist": []
+      },
+      "expected": {
+        "tasks": {
+          "inbox": [
+            "0000000000000000000000T008"
+          ],
+          "today": [
+            "0000000000000000000000T002",
+            "0000000000000000000000T003",
+            "0000000000000000000000T004",
+            "0000000000000000000000T006"
+          ],
+          "upcoming": [],
+          "anytime": [
+            "0000000000000000000000T001",
+            "0000000000000000000000T007",
+            "0000000000000000000000T008"
+          ],
+          "someday": [
+            "0000000000000000000000T005"
+          ],
+          "logbook": [
+            "0000000000000000000000T009"
+          ]
+        },
+        "projects": {
+          "today": [
+            "0000000000000000000000P001",
+            "0000000000000000000000P002"
+          ],
+          "upcoming": [],
+          "someday": [],
+          "logbook": [
+            "0000000000000000000000P003"
+          ]
+        }
+      }
+    },
+    {
+      "name": "a project planned for a date, on 2026-03-13",
+      "op": "lists",
+      "input": {
+        "today": "2026-03-13",
+        "tasks": [
+          {
+            "id": "0000000000000000000000T001",
+            "createdAt": "2026-01-05T08:00:00.000Z",
+            "deleted": false,
+            "notes": "",
+            "status": "open",
+            "projectId": "0000000000000000000000P001",
+            "headingId": null,
+            "areaId": null,
+            "when": {
+              "kind": "anytime"
+            },
+            "daypart": null,
+            "duration": null,
+            "reminder": null,
+            "deadline": null,
+            "tagIds": [],
+            "repeat": null,
+            "templateId": null,
+            "order": "a1",
+            "todayOrder": null,
+            "completedAt": null,
+            "assigneeId": null,
+            "title": "Task 1"
+          },
+          {
+            "id": "0000000000000000000000T002",
+            "createdAt": "2026-01-05T08:00:00.000Z",
+            "deleted": false,
+            "notes": "",
+            "status": "open",
+            "projectId": "0000000000000000000000P001",
+            "headingId": null,
+            "areaId": null,
+            "when": {
+              "kind": "anytime"
+            },
+            "daypart": null,
+            "duration": null,
+            "reminder": null,
+            "deadline": "2026-03-11",
+            "tagIds": [],
+            "repeat": null,
+            "templateId": null,
+            "order": "a2",
+            "todayOrder": null,
+            "completedAt": null,
+            "assigneeId": null,
+            "title": "Task 2"
+          },
+          {
+            "id": "0000000000000000000000T003",
+            "createdAt": "2026-01-05T08:00:00.000Z",
+            "deleted": false,
+            "notes": "",
+            "status": "open",
+            "projectId": "0000000000000000000000P001",
+            "headingId": null,
+            "areaId": null,
+            "when": {
+              "kind": "date",
+              "date": "2026-03-11"
+            },
+            "daypart": null,
+            "duration": null,
+            "reminder": null,
+            "deadline": null,
+            "tagIds": [],
+            "repeat": null,
+            "templateId": null,
+            "order": "a3",
+            "todayOrder": null,
+            "completedAt": null,
+            "assigneeId": null,
+            "title": "Task 3"
+          },
+          {
+            "id": "0000000000000000000000T004",
+            "createdAt": "2026-01-05T08:00:00.000Z",
+            "deleted": false,
+            "notes": "",
+            "status": "open",
+            "projectId": "0000000000000000000000P001",
+            "headingId": null,
+            "areaId": null,
+            "when": {
+              "kind": "date",
+              "date": "2026-03-10"
+            },
+            "daypart": null,
+            "duration": null,
+            "reminder": null,
+            "deadline": null,
+            "tagIds": [],
+            "repeat": null,
+            "templateId": null,
+            "order": "a4",
+            "todayOrder": null,
+            "completedAt": null,
+            "assigneeId": null,
+            "title": "Task 4"
+          },
+          {
+            "id": "0000000000000000000000T005",
+            "createdAt": "2026-01-05T08:00:00.000Z",
+            "deleted": false,
+            "notes": "",
+            "status": "open",
+            "projectId": "0000000000000000000000P001",
+            "headingId": null,
+            "areaId": null,
+            "when": {
+              "kind": "someday"
+            },
+            "daypart": null,
+            "duration": null,
+            "reminder": null,
+            "deadline": null,
+            "tagIds": [],
+            "repeat": null,
+            "templateId": null,
+            "order": "a5",
+            "todayOrder": null,
+            "completedAt": null,
+            "assigneeId": null,
+            "title": "Task 5"
+          },
+          {
+            "id": "0000000000000000000000T006",
+            "createdAt": "2026-01-05T08:00:00.000Z",
+            "deleted": false,
+            "notes": "",
+            "status": "open",
+            "projectId": "0000000000000000000000P001",
+            "headingId": null,
+            "areaId": null,
+            "when": {
+              "kind": "anytime"
+            },
+            "daypart": null,
+            "duration": null,
+            "reminder": null,
+            "deadline": "2026-03-10",
+            "tagIds": [],
+            "repeat": null,
+            "templateId": null,
+            "order": "a6",
+            "todayOrder": null,
+            "completedAt": null,
+            "assigneeId": null,
+            "title": "Task 6"
+          },
+          {
+            "id": "0000000000000000000000T007",
+            "createdAt": "2026-01-05T08:00:00.000Z",
+            "deleted": false,
+            "notes": "",
+            "status": "open",
+            "projectId": "0000000000000000000000P002",
+            "headingId": null,
+            "areaId": null,
+            "when": {
+              "kind": "anytime"
+            },
+            "daypart": null,
+            "duration": null,
+            "reminder": null,
+            "deadline": null,
+            "tagIds": [],
+            "repeat": null,
+            "templateId": null,
+            "order": "a7",
+            "todayOrder": null,
+            "completedAt": null,
+            "assigneeId": null,
+            "title": "Task 7"
+          },
+          {
+            "id": "0000000000000000000000T008",
+            "createdAt": "2026-01-05T08:00:00.000Z",
+            "deleted": false,
+            "notes": "",
+            "status": "open",
+            "projectId": null,
+            "headingId": null,
+            "areaId": null,
+            "when": {
+              "kind": "anytime"
+            },
+            "daypart": null,
+            "duration": null,
+            "reminder": null,
+            "deadline": null,
+            "tagIds": [],
+            "repeat": null,
+            "templateId": null,
+            "order": "a8",
+            "todayOrder": null,
+            "completedAt": null,
+            "assigneeId": null,
+            "title": "Task 8"
+          },
+          {
+            "id": "0000000000000000000000T009",
+            "createdAt": "2026-01-05T08:00:00.000Z",
+            "deleted": false,
+            "notes": "",
+            "status": "completed",
+            "projectId": "0000000000000000000000P001",
+            "headingId": null,
+            "areaId": null,
+            "when": {
+              "kind": "anytime"
+            },
+            "daypart": null,
+            "duration": null,
+            "reminder": null,
+            "deadline": null,
+            "tagIds": [],
+            "repeat": null,
+            "templateId": null,
+            "order": "a9",
+            "todayOrder": null,
+            "completedAt": "2026-03-10T09:30:00.000Z",
+            "assigneeId": null,
+            "title": "Task 9"
+          },
+          {
+            "id": "0000000000000000000000T010",
+            "createdAt": "2026-01-05T08:00:00.000Z",
+            "deleted": false,
+            "notes": "",
+            "status": "open",
+            "projectId": "0000000000000000000000P003",
+            "headingId": null,
+            "areaId": null,
+            "when": {
+              "kind": "anytime"
+            },
+            "daypart": null,
+            "duration": null,
+            "reminder": null,
+            "deadline": null,
+            "tagIds": [],
+            "repeat": null,
+            "templateId": null,
+            "order": "a10",
+            "todayOrder": null,
+            "completedAt": null,
+            "assigneeId": null,
+            "title": "Task 10"
+          }
+        ],
+        "projects": [
+          {
+            "id": "0000000000000000000000P001",
+            "createdAt": "2026-01-05T08:00:00.000Z",
+            "deleted": false,
+            "notes": "",
+            "areaId": null,
+            "status": "open",
+            "when": {
+              "kind": "date",
+              "date": "2026-03-12"
+            },
+            "deadline": null,
+            "tagIds": [],
+            "order": "a1",
+            "completedAt": null,
+            "reviewedAt": null,
+            "reviewEvery": null,
+            "title": "Project 1"
+          },
+          {
+            "id": "0000000000000000000000P002",
+            "createdAt": "2026-01-05T08:00:00.000Z",
+            "deleted": false,
+            "notes": "",
+            "areaId": null,
+            "status": "open",
+            "when": {
+              "kind": "date",
+              "date": "2026-03-05"
+            },
+            "deadline": null,
+            "tagIds": [],
+            "order": "a2",
+            "completedAt": null,
+            "reviewedAt": null,
+            "reviewEvery": null,
+            "title": "Project 2"
+          },
+          {
+            "id": "0000000000000000000000P003",
+            "createdAt": "2026-01-05T08:00:00.000Z",
+            "deleted": false,
+            "notes": "",
+            "areaId": null,
+            "status": "completed",
+            "when": {
+              "kind": "date",
+              "date": "2026-03-12"
+            },
+            "deadline": null,
+            "tagIds": [],
+            "order": "a3",
+            "completedAt": "2026-03-10T09:30:00.000Z",
+            "reviewedAt": null,
+            "reviewEvery": null,
+            "title": "Project 3"
+          }
+        ],
+        "areas": [],
+        "headings": [],
+        "tags": [],
+        "checklist": []
+      },
+      "expected": {
+        "tasks": {
+          "inbox": [
+            "0000000000000000000000T008"
+          ],
+          "today": [
+            "0000000000000000000000T002",
+            "0000000000000000000000T003",
+            "0000000000000000000000T004",
+            "0000000000000000000000T006"
+          ],
+          "upcoming": [],
+          "anytime": [
+            "0000000000000000000000T001",
+            "0000000000000000000000T007",
+            "0000000000000000000000T008"
+          ],
+          "someday": [
+            "0000000000000000000000T005"
+          ],
+          "logbook": [
+            "0000000000000000000000T009"
+          ]
+        },
+        "projects": {
+          "today": [
+            "0000000000000000000000P001",
+            "0000000000000000000000P002"
+          ],
+          "upcoming": [],
+          "someday": [],
+          "logbook": [
+            "0000000000000000000000P003"
+          ]
         }
       }
     },

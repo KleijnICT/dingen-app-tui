@@ -1,6 +1,6 @@
 {
   "suite": "actions",
-  "version": 7,
+  "version": 8,
   "description": "What the app writes when the user does something: completing, deleting, moving, repeating.",
   "cases": [
     {
