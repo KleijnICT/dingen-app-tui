@@ -87,6 +87,22 @@ pub struct LocalProfile {
     pub space_id: String,
 }
 
+impl LocalProfile {
+    /// New ids, made on this device.
+    pub fn new() -> LocalProfile {
+        LocalProfile {
+            user_id: ids::ulid(),
+            space_id: ids::ulid(),
+        }
+    }
+}
+
+impl Default for LocalProfile {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
 pub struct Replica {
     db: Connection,
     clock: Clock,
@@ -245,6 +261,12 @@ impl Replica {
     /// already is one keeps its profile. One with records or a cursor
     /// belongs to an account: `NotEmpty`, and nothing changes.
     pub fn make_local(&mut self) -> Result<LocalProfile> {
+        self.make_local_with(LocalProfile::new())
+    }
+
+    /// As [`Replica::make_local`], with ids made beforehand (an app that
+    /// names the replica's file after the local user id).
+    pub fn make_local_with(&mut self, profile: LocalProfile) -> Result<LocalProfile> {
         if let Some(profile) = &self.local {
             return Ok(profile.clone());
         }
@@ -254,10 +276,6 @@ impl Replica {
         if records > 0 || self.has_synced()? || self.queue_len()? > 0 {
             return Err(ReplicaError::NotEmpty);
         }
-        let profile = LocalProfile {
-            user_id: ids::ulid(),
-            space_id: ids::ulid(),
-        };
         let tx = self.db.transaction()?;
         set_meta(&tx, "localUserId", &profile.user_id)?;
         set_meta(&tx, "localSpaceId", &profile.space_id)?;
