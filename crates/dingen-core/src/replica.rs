@@ -180,6 +180,10 @@ fn put_record(tx: &Connection, record: &Record, space_id: Option<&str>) -> rusql
     Ok(())
 }
 
+fn re_ids_key(server: &str, user_id: &str) -> String {
+    format!("{} {user_id}", crate::api::normalize_server(server))
+}
+
 fn get_meta(db: &Connection, key: &str) -> rusqlite::Result<Option<String>> {
     db.query_row("SELECT value FROM meta WHERE key = ?1", [key], |row| row.get(0))
         .optional()
@@ -352,6 +356,33 @@ impl Replica {
     /// Where a copy came from (spec/standalone.md §7): the server and user
     /// it was linked to before. `None` for a profile that was always
     /// stand-alone, and for a replica of an account.
+    /// The new ids of a copy for one account (spec/standalone.md §5.4):
+    /// `<entityType>:<old id>` to the new id, kept in the profile (meta key
+    /// `reIds`, by `<server> <userId>`) until the profile goes. Empty when
+    /// the copy was never linked to that account.
+    pub fn re_ids(&self, server: &str, user_id: &str) -> Result<BTreeMap<String, String>> {
+        let all = self.all_re_ids()?;
+        Ok(all
+            .get(&re_ids_key(server, user_id))
+            .and_then(|map| serde_json::from_value(map.clone()).ok())
+            .unwrap_or_default())
+    }
+
+    /// Keeps the map of [`Replica::re_ids`] for that account; the maps of
+    /// other accounts stay.
+    pub fn keep_re_ids(&self, server: &str, user_id: &str, map: &BTreeMap<String, String>) -> Result<()> {
+        let mut all = self.all_re_ids()?;
+        all.insert(re_ids_key(server, user_id), serde_json::json!(map));
+        set_meta(&self.db, "reIds", &Value::Object(all).to_string())?;
+        Ok(())
+    }
+
+    fn all_re_ids(&self) -> Result<serde_json::Map<String, Value>> {
+        Ok(get_meta(&self.db, "reIds")?
+            .and_then(|text| serde_json::from_str(&text).ok())
+            .unwrap_or_default())
+    }
+
     pub fn linked_before(&self) -> Result<Option<LinkedBefore>> {
         Ok(get_meta(&self.db, "linkedBefore")?
             .and_then(|text| serde_json::from_str::<Value>(&text).ok())

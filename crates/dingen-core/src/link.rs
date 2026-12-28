@@ -5,10 +5,11 @@
 //! interrupted link restarts safely.
 
 use crate::api::{Api, ApiError, Transport};
-use crate::backup::ExportFile;
+use crate::backup::{ExportFile, ReplicaRecord};
 use crate::replica::{Replica, ReplicaError};
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
+use std::collections::HashSet;
 use std::path::{Path, PathBuf};
 
 /// How far a link got (§5.3).
@@ -23,18 +24,14 @@ pub enum Phase {
     Switching,
 }
 
-/// The link state, `{ server, userId, phase }`, written before each step,
-/// plus `ids` for a copy that gets new ids (§5.4): `<entityType>:<old id>`
-/// to the new id, so that a retry names the same entities. It goes with the
-/// state.
+/// The link state, `{ server, userId, phase }`, written before each step.
+/// (The new ids of a copy are kept in the profile, §5.4.)
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct LinkState {
     pub server: String,
     pub user_id: String,
     pub phase: Phase,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub ids: Option<std::collections::BTreeMap<String, String>>,
 }
 
 /// What a link needs from the server besides sync.
@@ -105,7 +102,6 @@ impl Link {
                 server: server.to_string(),
                 user_id: user_id.to_string(),
                 phase: Phase::SignedIn,
-                ids: None,
             },
         };
         link.save()?;
@@ -157,27 +153,73 @@ pub fn look(account: &mut Replica, server: &dyn Transport) -> Result<bool, LinkE
     Ok(has_data)
 }
 
+/// Whether the app asks the question of §6 after [`look`]: when `account`
+/// has a live entity that the link file of `local` will not send, under its
+/// own id or under the new id of the copy's map (§5.4). An account that holds
+/// only this device's data (an import of an earlier attempt that reached the
+/// server) is merged without asking.
+pub fn must_ask(account: &Replica, local: &Replica, link: &Link) -> Result<bool, LinkError> {
+    let sent = sent_ids(local, link)?;
+    Ok(account
+        .replica_records()?
+        .iter()
+        .filter(|r| !is_deleted(r))
+        .any(|r| !sent.contains(&(r.entity_type.clone(), r.id.clone()))))
+}
+
+/// The entities the link file will name, as far as they are known before it
+/// is built: new ids not made yet cannot be in the account anyway.
+fn sent_ids(local: &Replica, link: &Link) -> Result<HashSet<(String, String)>, LinkError> {
+    let records = local.replica_records()?;
+    let linked = local.linked_before()?.is_some();
+    if !gets_new_ids(local, link)? {
+        return Ok(records
+            .iter()
+            .filter(|r| linked || !is_deleted(r))
+            .map(|r| (r.entity_type.clone(), r.id.clone()))
+            .collect());
+    }
+    let map = local.re_ids(&link.state.server, &link.state.user_id)?;
+    Ok(records
+        .iter()
+        .filter_map(|r| {
+            let new = map.get(&format!("{}:{}", r.entity_type, r.id))?;
+            Some((r.entity_type.clone(), new.clone()))
+        })
+        .collect())
+}
+
+/// A copy linked to another account on the same server than its first
+/// (§5.4). Its own first account, or another server, keeps the ids.
+fn gets_new_ids(local: &Replica, link: &Link) -> Result<bool, LinkError> {
+    Ok(local
+        .linked_before()?
+        .is_some_and(|b| same_server(&b.server, &link.state.server) && b.user_id != link.state.user_id))
+}
+
+fn is_deleted(record: &ReplicaRecord) -> bool {
+    record.data.get("deleted").and_then(Value::as_bool) == Some(true)
+}
+
 /// The link file of step 4 for this local profile: with tombstones for a
 /// copy, and with new ids for a copy linked to another account on the same
-/// server (§5.4, tombstones then left out). The new ids exist only in the
-/// file; the local replica keeps its own. They come from the link state's
-/// `ids`, so a retry names the same entities; a record not in it yet (made
-/// after a failed attempt) gets one from `new_id`, and the map is written
-/// to the state before the file is used.
+/// server (§5.4). The new ids exist only in the file; the local replica
+/// keeps its own. They come from the copy's map for that account, kept in
+/// the profile, so every later link to that account names the same
+/// entities; a record not in it yet gets one from `new_id`, and the map is
+/// kept before the file is used. A record in the map that was deleted since
+/// goes as its tombstone under the new id; other tombstones are left out.
 pub fn link_file_for(
-    link: &mut Link,
     local: &Replica,
+    link: &Link,
     app_version: &str,
     now: &str,
     new_id: &mut dyn FnMut() -> String,
 ) -> Result<ExportFile, LinkError> {
-    let before = local.linked_before()?;
-    let other_account = before
-        .as_ref()
-        .is_some_and(|b| same_server(&b.server, &link.state.server) && b.user_id != link.state.user_id);
-    if !other_account {
+    if !gets_new_ids(local, link)? {
         return Ok(local.link_file(app_version, now)?);
     }
+    let (server, user_id) = (&link.state.server, &link.state.user_id);
     let profile = local.local_profile().ok_or(ReplicaError::NotLocal)?;
     let records = local.replica_records()?;
     // re_id takes the new ids in file order: per type, each by old id.
@@ -187,16 +229,14 @@ pub fn link_file_for(
             .position(|x| *x == t)
             .unwrap_or(crate::backup::EXPORT_TYPES.len())
     };
-    let mut live: Vec<&crate::backup::ReplicaRecord> = records
-        .iter()
-        .filter(|r| r.data.get("deleted").and_then(Value::as_bool) != Some(true))
-        .collect();
+    let mut live: Vec<&ReplicaRecord> = records.iter().filter(|r| !is_deleted(r)).collect();
     live.sort_by(|a, b| {
         rank(&a.entity_type)
             .cmp(&rank(&b.entity_type))
             .then_with(|| a.id.cmp(&b.id))
     });
-    let mut map = link.state.ids.clone().unwrap_or_default();
+    let kept = local.re_ids(server, user_id)?;
+    let mut map = kept.clone();
     let ids: Vec<String> = live
         .iter()
         .map(|r| {
@@ -205,17 +245,25 @@ pub fn link_file_for(
                 .clone()
         })
         .collect();
-    if link.state.ids.as_ref() != Some(&map) {
-        link.state.ids = Some(map);
-        link.save()?;
+    if map != kept {
+        local.keep_re_ids(server, user_id, &map)?;
     }
-    let fresh = crate::backup::re_id(&records, &ids).unwrap_or_default();
+    let mut fresh = crate::backup::re_id(&records, &ids).unwrap_or_default();
+    // Deleted since an earlier attempt: deleted in the account too.
+    for record in records.iter().filter(|r| is_deleted(r)) {
+        if let Some(new) = map.get(&format!("{}:{}", record.entity_type, record.id)) {
+            let mut tombstone = record.clone();
+            tombstone.id = new.clone();
+            tombstone.data.insert("id".into(), Value::String(new.clone()));
+            fresh.push(tombstone);
+        }
+    }
     let options = crate::backup::ExportOptions {
         app_version: app_version.to_string(),
         exported_at: now.to_string(),
         spaces: vec![crate::backup::ExportSpace::personal(&profile.space_id)],
     };
-    Ok(crate::backup::link_file(&fresh, &options, false))
+    Ok(crate::backup::link_file(&fresh, &options, true))
 }
 
 fn same_server(a: &str, b: &str) -> bool {
